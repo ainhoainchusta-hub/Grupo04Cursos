@@ -58,6 +58,5 @@ namespace MD
                 this.dni = value;
             }
         }
-
     }
 }

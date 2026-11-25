@@ -6,7 +6,13 @@ using System.Threading.Tasks;
 
 namespace Persistencia
 {
-    internal class Persistencia
+    public class Persistencia
     {
+        private static Transformadores transformadores;
+        
+        public static void Create(Alumno a)
+        {
+            BD.TablaAlumnos.Add(transformadores.AAlumnoDato(a));
+        }
     }
 }

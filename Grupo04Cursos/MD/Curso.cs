@@ -6,12 +6,12 @@ using System.Threading.Tasks;
 
 namespace MD
 {
-    public class Curso
+    public class Curso : IEquatable<Curso>
     {
         private string codigo;
         private string titulo;
         private int numeroHoras;
-        private double precio;
+        private decimal precio;
         private bool habilitado;
 
         public Curso()
@@ -19,7 +19,7 @@ namespace MD
 
         }
 
-        public Curso(string codigo, string titulo, int numeroHoras, double precio, bool habilitado)
+        public Curso(string codigo, string titulo, int numeroHoras, decimal precio, bool habilitado)
         {
             this.codigo = codigo;
             this.titulo = titulo;
@@ -33,10 +33,6 @@ namespace MD
             get
             {
                 return this.codigo;
-            }
-            set
-            {
-                this.codigo = value;
             }
         }
 
@@ -64,7 +60,7 @@ namespace MD
             }
         }
 
-        public double Precio
+        public decimal Precio
         {
             get
             {
@@ -85,6 +81,11 @@ namespace MD
             {
                 this.habilitado = value;
             }
+        }
+
+        public bool Equals(Curso other)
+        {
+            
         }
     }
 }

@@ -9,19 +9,18 @@ namespace Persistencia
 {
     internal class BD
     {
-        private static Tabla<string, CursoDato> tabla curso;
+        private static Tabla<string, CursoDato> tablaCursos;
             // por cada tabla
-
-            internal static ConditionalWeakTable<String, CursoDato> tablaCurso
+        internal static Tabla<String, CursoDato> TablaCursos
         {
             get
             {
-                if (tablaCurso == null)
+                if (tablaCursos == null)
                 {
-                    tablaCurso =
+                    tablaCursos = new Tabla<String, CursoDato>();
                 }
+                return (tablaCursos);
             }
         }
     }
-
 }
