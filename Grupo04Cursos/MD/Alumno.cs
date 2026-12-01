@@ -11,8 +11,7 @@ namespace MD
         private string codigoAlumno;
         private string nombre;
         private string dni;
-
-
+        
         public Alumno()
         {
 
