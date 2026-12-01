@@ -14,5 +14,6 @@ namespace Persistencia
         {
             BD.TablaAlumnos.Add(transformadores.AAlumnoDato(a));
         }
+
     }
 }
