@@ -8,12 +8,11 @@ namespace Persistencia
 {
     public class Persistencia
     {
-        private static Transformadores transformadores;
+        private static Transformadores transformadores = new Transformadores();
         
         public static void Create(Alumno a)
         {
-            BD.TablaAlumnos.Add(transformadores.AAlumnoDato(a));
+            BD.TablaAlumno.Add(transformadores.AAlumnoDato(a));
         }
-
     }
 }

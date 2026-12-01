@@ -21,11 +21,21 @@ namespace Persistencia
             }
             else
             {
-                AlumnoDato alumno= new AlumnoDato();
-                alumno.CodigoAlumno = a.CodigoAlumno;
-                alumno.Nombre = a.Nombre;
-                alumno.Dni = a.Dni;
+                AlumnoDato alumno= new AlumnoDato(a.CodigoAlumno, a.Nombre, a.Dni);
                 return (alumno);
+            }
+        }
+
+        internal CursoDato CursoDatoCurso(Curso c)
+        {
+            if (c == null)
+            {
+                return (null);
+            }
+            else
+            {
+                CursoDato curso = new CursoDato(c.Codigo, c.Titulo, c.NumeroHoras, c.Precio, c.Habilitado, c.IdGestor);
+                return (curso);
             }
         }
     }

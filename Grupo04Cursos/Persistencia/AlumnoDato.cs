@@ -6,35 +6,17 @@ using System.Threading.Tasks;
 
 namespace Persistencia
 {
-    internal class AlumnoDato
+    internal class AlumnoDato : Entity<String>
     {
-        private string codigoAlumno;
         private string nombre;
         private string dni;
-        
-        public AlumnoDato()
-        {
 
-        }
-        public AlumnoDato(string codigoAlumno, string nombre, string dni)
+        public AlumnoDato(string codigoAlumno, string nombre, string dni) : base(codigoAlumno)
         {
-            this.codigoAlumno = codigoAlumno;
             this.nombre = nombre;
             this.dni = dni;
         }
 
-        public string CodigoAlumno
-        {
-            get
-            {
-                return this.codigoAlumno;
-            }
-            set
-            {
-                this.codigoAlumno = value;
-            }
-
-        }
         public string Nombre
         {
             get

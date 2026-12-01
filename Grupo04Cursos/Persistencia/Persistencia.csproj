@@ -46,8 +46,10 @@
     <Compile Include="CursoDato.cs" />
     <Compile Include="Entity.cs" />
     <Compile Include="Persistencia.cs" />
+    <Compile Include="ProfesorDato.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tabla.cs" />
+    <Compile Include="TrabajadorDato.cs" />
     <Compile Include="Transformadores.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
