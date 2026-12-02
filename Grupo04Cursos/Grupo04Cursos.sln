@@ -17,6 +17,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LN_C", "LN_C\LN_C.csproj", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LN_P", "LN_P\LN_P.csproj", "{3BB16F32-7299-4312-B329-9C371264E7CA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Principal", "Principal\Principal.csproj", "{807C5C5F-8D1D-4EA9-BC8C-6AD73C66CB3F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Presentacion_windows", "Presentacion_windows\Presentacion_windows.csproj", "{677EB5D8-6CBE-4E03-82A7-C49640C4F74E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,6 +55,14 @@ Global
 		{3BB16F32-7299-4312-B329-9C371264E7CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3BB16F32-7299-4312-B329-9C371264E7CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3BB16F32-7299-4312-B329-9C371264E7CA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{807C5C5F-8D1D-4EA9-BC8C-6AD73C66CB3F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{807C5C5F-8D1D-4EA9-BC8C-6AD73C66CB3F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{807C5C5F-8D1D-4EA9-BC8C-6AD73C66CB3F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{807C5C5F-8D1D-4EA9-BC8C-6AD73C66CB3F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{677EB5D8-6CBE-4E03-82A7-C49640C4F74E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{677EB5D8-6CBE-4E03-82A7-C49640C4F74E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{677EB5D8-6CBE-4E03-82A7-C49640C4F74E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{677EB5D8-6CBE-4E03-82A7-C49640C4F74E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
