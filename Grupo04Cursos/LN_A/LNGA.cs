@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using CapaPersistencia;
 using MD;
+using Persistencia;
 
 namespace LN_A
 {
@@ -38,14 +38,14 @@ namespace LN_A
             if (string.IsNullOrWhiteSpace(dni))
                 throw new ArgumentException("El DNI del alumno es obligatorio.", nameof(dni));
 
-            if (persistencia.obtenerAlumno(codigoAlumno) != null)
+            if (persistencia.ReadAlumno(codigoAlumno) != null)
                 throw new InvalidOperationException("Ya existe un alumno registrado con ese código.");
 
-            if (persistencia.existeAlumnoPorDni(dni))
+            if (persistencia.ExisteAlumnoPorDni(dni))
                 throw new InvalidOperationException("Ya existe un alumno registrado con ese DNI.");
 
             Alumno nuevoAlumno = new Alumno(codigoAlumno, nombre, dni);
-            persistencia.insertarAlumno(nuevoAlumno);
+            persistencia.Create(nuevoAlumno);
         }
 
         /// <summary>
@@ -59,10 +59,10 @@ namespace LN_A
             if (string.IsNullOrWhiteSpace(codigoAlumno))
                 throw new ArgumentException("El código del alumno no puede estar vacío.", nameof(codigoAlumno));
 
-            if (persistencia.obtenerAlumno(codigoAlumno) == null)
+            if (persistencia.ReadAlumno(codigoAlumno) == null)
                 throw new InvalidOperationException("No existe ningún alumno registrado con ese código.");
 
-            persistencia.eliminarAlumno(codigoAlumno);
+            persistencia.DeleteAlumno(codigoAlumno);
         }
 
         /// <summary>
@@ -72,7 +72,7 @@ namespace LN_A
         /// <pos>Devuelve una lista con todos los alumnos registrados.</pos>
         public List<Alumno> ObtenerTodosLosAlumnos()
         {
-            return persistencia.obtenerTodosLosAlumnos();
+            return persistencia.ReadAllAlumnos();
         }
 
         /// <summary>
@@ -92,7 +92,7 @@ namespace LN_A
             if (gestor == null)
                 throw new ArgumentNullException(nameof(gestor));
 
-            Curso curso = persistencia.obtenerCurso(codigoCurso);
+            Curso curso = persistencia.ReadCurso(codigoCurso);
             if (curso == null)
                 throw new InvalidOperationException("No existe ningún curso con el código indicado.");
 
@@ -102,15 +102,19 @@ namespace LN_A
                 throw new InvalidOperationException("El alumno no está matriculado en este curso.");
 
             curso.DesmatricularAlumno(codigoAlumno);
-            persistencia.desmatricularAlumnoDeCurso(codigoAlumno, codigoCurso);
+            persistencia.DesmatricularAlumnoDeCurso(codigoAlumno, codigoCurso);
         }
 
         /// <summary>
         /// Verifica que el gestor sea el gestor responsable del curso.
         /// </summary>
-        protected override void ValidarPermisoSobreCurso(Curso curso, Empleado trabajador)
+        /// <param name="curso">Curso sobre el que se realiza la operación.</param>
+        /// <param name="empleado">Empleado que solicita la operación.</param>
+        /// <pre>curso y empleado no deben ser null.</pre>
+        /// <pos>Finaliza normalmente si es el gestor responsable; lanza InvalidOperationException en caso contrario.</pos>
+        protected override void ValidarPermisoSobreCurso(Curso curso, Empleado empleado)
         {
-            if (!curso.EsGestorResponsable(trabajador.Login))
+            if (!curso.EsGestorResponsable(empleado.Login))
                 throw new InvalidOperationException("Solo el gestor responsable del curso puede gestionar sus matrículas.");
         }
     }

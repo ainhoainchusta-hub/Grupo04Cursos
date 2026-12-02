@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using CapaPersistencia;
 using MD;
+using Persistencia;
 
 namespace LN_A
 {
@@ -35,7 +35,7 @@ namespace LN_A
             if (profesor == null)
                 throw new ArgumentNullException(nameof(profesor));
 
-            Curso curso = persistencia.obtenerCurso(codigoCurso);
+            Curso curso = persistencia.ReadCurso(codigoCurso);
             if (curso == null)
                 throw new InvalidOperationException("No existe ningún curso con el código indicado.");
 
@@ -47,11 +47,14 @@ namespace LN_A
         /// <summary>
         /// Verifica que el profesor imparta el curso sobre el que intenta operar.
         /// </summary>
-        protected override void ValidarPermisoSobreCurso(Curso curso, Empleado trabajador)
+        /// <param name="curso">Curso sobre el que se realiza la operación.</param>
+        /// <param name="empleado">Empleado que solicita la operación.</param>
+        /// <pre>curso y empleado no deben ser null.</pre>
+        /// <pos>Finaliza normalmente si imparte el curso; lanza InvalidOperationException en caso contrario.</pos>
+        protected override void ValidarPermisoSobreCurso(Curso curso, Empleado empleado)
         {
-            if (!curso.ImparteProfesor(trabajador.Login))
+            if (!curso.ImparteProfesor(empleado.Login))
                 throw new InvalidOperationException("Solo los profesores asignados al curso pueden matricular o consultar alumnos en él.");
         }
     }
 }
-

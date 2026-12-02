@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using CapaPersistencia;
 using MD;
+using Persistencia;
 
 namespace LN_P
 {
@@ -44,14 +44,14 @@ namespace LN_P
             if (string.IsNullOrWhiteSpace(especialidad))
                 throw new ArgumentException("La especialidad del profesor es obligatoria.", nameof(especialidad));
 
-            if (persistencia.obtenerTrabajadorPorLogin(login) != null)
-                throw new InvalidOperationException("Ya existe un trabajador registrado con ese login.");
+            if (persistencia.ReadEmpleado(login) != null)
+                throw new InvalidOperationException("Ya existe un empleado registrado con ese login.");
 
-            if (persistencia.existeProfesorPorNss(nss))
+            if (persistencia.ExisteProfesorPorNss(nss))
                 throw new InvalidOperationException("Ya existe un profesor registrado con ese NSS.");
 
             Profesor nuevoProfesor = new Profesor(login, password, nombre, nss, especialidad);
-            persistencia.insertarTrabajador(nuevoProfesor);
+            persistencia.Create(nuevoProfesor);
         }
 
         /// <summary>
@@ -65,11 +65,11 @@ namespace LN_P
             if (string.IsNullOrWhiteSpace(loginProfesor))
                 throw new ArgumentException("El login del profesor no puede estar vacío.", nameof(loginProfesor));
 
-            Profesor profesor = persistencia.obtenerTrabajadorPorLogin(loginProfesor) as Profesor;
+            Profesor profesor = persistencia.ReadEmpleado(loginProfesor) as Profesor;
             if (profesor == null)
                 throw new InvalidOperationException("No existe ningún profesor registrado con ese login.");
 
-            List<Curso> cursosImpartidos = persistencia.obtenerCursosDeProfesor(loginProfesor);
+            List<Curso> cursosImpartidos = persistencia.ReadCursosDeProfesor(loginProfesor);
             foreach (Curso curso in cursosImpartidos)
             {
                 if (curso.Profesores.Count <= 1)
@@ -77,7 +77,7 @@ namespace LN_P
                         string.Format("No se puede dar de baja al profesor porque es el único docente asignado al curso '{0}'.", curso.Codigo));
             }
 
-            persistencia.eliminarTrabajador(loginProfesor);
+            persistencia.DeleteEmpleado(loginProfesor);
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace LN_P
             if (string.IsNullOrWhiteSpace(loginProfesor))
                 throw new ArgumentException("El login del profesor no puede estar vacío.", nameof(loginProfesor));
 
-            return persistencia.obtenerTrabajadorPorLogin(loginProfesor) as Profesor;
+            return persistencia.ReadEmpleado(loginProfesor) as Profesor;
         }
 
         /// <summary>
@@ -101,7 +101,7 @@ namespace LN_P
         /// <pos>Devuelve una lista con todos los profesores registrados.</pos>
         public List<Profesor> ObtenerTodosLosProfesores()
         {
-            return persistencia.obtenerTodosLosProfesores();
+            return persistencia.ReadAllProfesores();
         }
 
         /// <summary>
@@ -115,11 +115,11 @@ namespace LN_P
             if (string.IsNullOrWhiteSpace(loginProfesor))
                 throw new ArgumentException("El login del profesor no puede estar vacío.", nameof(loginProfesor));
 
-            Profesor profesor = persistencia.obtenerTrabajadorPorLogin(loginProfesor) as Profesor;
+            Profesor profesor = persistencia.ReadEmpleado(loginProfesor) as Profesor;
             if (profesor == null)
                 throw new InvalidOperationException("No existe ningún profesor registrado con ese login.");
 
-            return persistencia.obtenerCursosDeProfesor(loginProfesor);
+            return persistencia.ReadCursosDeProfesor(loginProfesor);
         }
 
         /// <summary>
@@ -139,11 +139,11 @@ namespace LN_P
             if (gestor == null)
                 throw new ArgumentNullException(nameof(gestor));
 
-            Profesor profesor = persistencia.obtenerTrabajadorPorLogin(loginProfesor) as Profesor;
+            Profesor profesor = persistencia.ReadEmpleado(loginProfesor) as Profesor;
             if (profesor == null)
                 throw new InvalidOperationException("El profesor debe estar dado de alta en el sistema antes de asignarlo a un curso.");
 
-            Curso curso = persistencia.obtenerCurso(codigoCurso);
+            Curso curso = persistencia.ReadCurso(codigoCurso);
             if (curso == null)
                 throw new InvalidOperationException("No existe ningún curso con el código indicado.");
 
@@ -154,7 +154,7 @@ namespace LN_P
                 throw new InvalidOperationException("El profesor ya está asignado a este curso.");
 
             curso.AsignarProfesor(profesor);
-            persistencia.asignarProfesorACurso(loginProfesor, codigoCurso);
+            persistencia.AsignarProfesorACurso(loginProfesor, codigoCurso);
         }
 
         /// <summary>
@@ -174,7 +174,7 @@ namespace LN_P
             if (gestor == null)
                 throw new ArgumentNullException(nameof(gestor));
 
-            Curso curso = persistencia.obtenerCurso(codigoCurso);
+            Curso curso = persistencia.ReadCurso(codigoCurso);
             if (curso == null)
                 throw new InvalidOperationException("No existe ningún curso con el código indicado.");
 
@@ -185,8 +185,7 @@ namespace LN_P
                 throw new InvalidOperationException("El profesor indicado no imparte este curso.");
 
             curso.QuitarProfesor(loginProfesor);
-            persistencia.desasignarProfesorDeCurso(loginProfesor, codigoCurso);
+            persistencia.DesasignarProfesorDeCurso(loginProfesor, codigoCurso);
         }
     }
 }
-

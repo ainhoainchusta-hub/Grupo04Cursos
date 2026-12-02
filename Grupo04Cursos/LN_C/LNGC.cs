@@ -1,135 +1,170 @@
 ﻿using System;
 using System.Collections.Generic;
-using CapaPersistencia;
 using MD;
+using Persistencia;
 
 namespace LN_C
 {
     /// <summary>
-    /// Lógica de negocio base para consultas y filtrado de cursos accesibles por cualquier trabajador autenticado.
+    /// Lógica de negocio de cursos específica para el rol Gestor.
+    /// Gestiona altas, bajas, habilitación/deshabilitación y cálculo de rentabilidad de cursos.
     /// </summary>
-    public class LNEC
+    public class LNGC : LNEC
     {
-        protected readonly IPersistencia persistencia;
-
         /// <summary>
-        /// Inicializa el módulo de lógica de negocio de cursos con la persistencia inyectada.
+        /// Inicializa el módulo de cursos para el rol Gestor.
         /// </summary>
         /// <param name="persistencia">Implementación de la capa de persistencia.</param>
         /// <pre>El parámetro persistencia no debe ser null.</pre>
-        /// <pos>La instancia queda lista para operar contra la persistencia.</pos>
-        public LNEC(IPersistencia persistencia)
+        /// <pos>La instancia queda lista para ejecutar operaciones de gestor sobre cursos.</pos>
+        public LNGC(IPersistencia persistencia) : base(persistencia)
         {
-            if (persistencia == null)
-                throw new ArgumentNullException(nameof(persistencia));
-
-            this.persistencia = persistencia;
         }
 
         /// <summary>
-        /// Obtiene la información detallada de un curso concreto si el trabajador tiene acceso a él.
+        /// Obtiene todos los cursos registrados en el sistema (acceso global del gestor).
+        /// </summary>
+        /// <param name="empleado">Gestor autenticado en la sesión.</param>
+        /// <pre>El parámetro empleado no debe ser null.</pre>
+        /// <pos>Devuelve la lista completa de cursos del sistema.</pos>
+        public override List<Curso> ObtenerCursos(Empleado empleado)
+        {
+            if (empleado == null)
+                throw new ArgumentNullException(nameof(empleado));
+
+            return persistencia.ReadAllCursos();
+        }
+
+        /// <summary>
+        /// Permite el acceso de lectura global a cualquier curso para el rol Gestor.
+        /// </summary>
+        /// <param name="curso">Curso a consultar.</param>
+        /// <param name="empleado">Gestor que solicita la consulta.</param>
+        /// <pre>curso y empleado no deben ser null.</pre>
+        /// <pos>Permite el acceso de consulta sin restricciones para el rol Gestor.</pos>
+        protected override void ValidarAccesoLectura(Curso curso, Empleado empleado)
+        {
+        }
+
+        /// <summary>
+        /// Da de alta un nuevo curso bajo la responsabilidad del gestor actual y con un profesor inicial asignado.
+        /// </summary>
+        /// <param name="codigo">Código identificador único del curso.</param>
+        /// <param name="titulo">Título descriptivo del curso.</param>
+        /// <param name="numeroHoras">Número total de horas lectivas (mayor que 0).</param>
+        /// <param name="precio">Precio económico del curso (mayor o igual que 0).</param>
+        /// <param name="loginProfesorInicial">Login del profesor dado de alta que impartirá inicialmente el curso.</param>
+        /// <param name="gestor">Gestor responsable que da de alta el curso.</param>
+        /// <pre>El código no debe existir previamente, el profesor inicial debe estar dado de alta, numeroHoras > 0, precio >= 0 y gestor no debe ser null.</pre>
+        /// <pos>El curso queda persistido junto con su gestor responsable y su profesor inicial.</pos>
+        public void DarAltaCurso(string codigo, string titulo, int numeroHoras, double precio, string loginProfesorInicial, Gestor gestor)
+        {
+            if (string.IsNullOrWhiteSpace(codigo))
+                throw new ArgumentException("El código del curso es obligatorio.", nameof(codigo));
+            if (string.IsNullOrWhiteSpace(titulo))
+                throw new ArgumentException("El título del curso es obligatorio.", nameof(titulo));
+            if (numeroHoras <= 0)
+                throw new ArgumentOutOfRangeException(nameof(numeroHoras), "El número de horas debe ser mayor que 0.");
+            if (precio < 0)
+                throw new ArgumentOutOfRangeException(nameof(precio), "El precio no puede ser negativo.");
+            if (string.IsNullOrWhiteSpace(loginProfesorInicial))
+                throw new ArgumentException("Debe indicar un profesor inicial para el curso.", nameof(loginProfesorInicial));
+            if (gestor == null)
+                throw new ArgumentNullException(nameof(gestor));
+
+            if (persistencia.ReadCurso(codigo) != null)
+                throw new InvalidOperationException("Ya existe un curso registrado con ese código.");
+
+            Profesor profesorInicial = persistencia.ReadEmpleado(loginProfesorInicial) as Profesor;
+            if (profesorInicial == null)
+                throw new InvalidOperationException("El profesor inicial debe estar previamente dado de alta en el sistema.");
+
+            Curso nuevoCurso = new Curso(codigo, titulo, numeroHoras, precio, gestor, profesorInicial);
+            persistencia.Create(nuevoCurso);
+        }
+
+        /// <summary>
+        /// Da de baja un curso existente del que el gestor es responsable.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador único del curso a eliminar.</param>
+        /// <param name="gestor">Gestor autenticado que solicita la baja.</param>
+        /// <pre>El curso debe existir y el gestor debe ser su gestor responsable.</pre>
+        /// <pos>El curso, sus capítulos, materiales y relaciones asociadas quedan eliminados de la persistencia.</pos>
+        public void DarBajaCurso(string codigoCurso, Gestor gestor)
+        {
+            Curso curso = ObtenerCursoValidandoGestor(codigoCurso, gestor);
+            persistencia.DeleteCurso(curso.Codigo);
+        }
+
+        /// <summary>
+        /// Habilita un curso del que el gestor es responsable.
         /// </summary>
         /// <param name="codigoCurso">Código identificador único del curso.</param>
-        /// <param name="trabajador">Trabajador autenticado que solicita la consulta.</param>
-        /// <pre>codigoCurso no debe estar vacío y trabajador no debe ser null.</pre>
-        /// <pos>Devuelve el objeto Curso correspondiente o null si no existe; lanza InvalidOperationException si el trabajador no tiene acceso.</pos>
-        public Curso ConsultarCurso(string codigoCurso, Empleado trabajador)
+        /// <param name="gestor">Gestor autenticado que solicita la habilitación.</param>
+        /// <pre>El curso debe existir, estar deshabilitado y pertenecer al gestor indicado.</pre>
+        /// <pos>El estado de habilitación pasa a true y se actualiza en persistencia.</pos>
+        public void HabilitarCurso(string codigoCurso, Gestor gestor)
+        {
+            Curso curso = ObtenerCursoValidandoGestor(codigoCurso, gestor);
+
+            if (curso.Habilitado)
+                throw new InvalidOperationException("El curso ya se encuentra habilitado.");
+
+            curso.Habilitar(gestor);
+            persistencia.Update(curso);
+        }
+
+        /// <summary>
+        /// Deshabilita un curso del que el gestor es responsable.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador único del curso.</param>
+        /// <param name="gestor">Gestor autenticado que solicita la deshabilitación.</param>
+        /// <pre>El curso debe existir, estar habilitado y pertenecer al gestor indicado.</pre>
+        /// <pos>El estado de habilitación pasa a false y se actualiza en persistencia.</pos>
+        public void DeshabilitarCurso(string codigoCurso, Gestor gestor)
+        {
+            Curso curso = ObtenerCursoValidandoGestor(codigoCurso, gestor);
+
+            if (!curso.Habilitado)
+                throw new InvalidOperationException("El curso ya se encuentra deshabilitado.");
+
+            curso.Deshabilitar(gestor);
+            persistencia.Update(curso);
+        }
+
+        /// <summary>
+        /// Calcula la rentabilidad económica de un curso existente.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador único del curso.</param>
+        /// <pre>El codigoCurso no debe estar vacío y el curso debe existir en el sistema.</pre>
+        /// <pos>Devuelve el resultado de calcular la rentabilidad económica del curso.</pos>
+        public double CalcularRentabilidadCurso(string codigoCurso)
         {
             if (string.IsNullOrWhiteSpace(codigoCurso))
                 throw new ArgumentException("El código del curso no puede estar vacío.", nameof(codigoCurso));
-            if (trabajador == null)
-                throw new ArgumentNullException(nameof(trabajador));
 
-            Curso curso = persistencia.obtenerCurso(codigoCurso);
+            Curso curso = persistencia.ReadCurso(codigoCurso);
             if (curso == null)
-                return null;
+                throw new InvalidOperationException("No existe ningún curso con el código indicado.");
 
-            ValidarAccesoLectura(curso, trabajador);
+            return curso.CalcularRentabilidad();
+        }
+
+        private Curso ObtenerCursoValidandoGestor(string codigoCurso, Gestor gestor)
+        {
+            if (string.IsNullOrWhiteSpace(codigoCurso))
+                throw new ArgumentException("El código del curso no puede estar vacío.", nameof(codigoCurso));
+            if (gestor == null)
+                throw new ArgumentNullException(nameof(gestor));
+
+            Curso curso = persistencia.ReadCurso(codigoCurso);
+            if (curso == null)
+                throw new InvalidOperationException("No existe ningún curso con el código indicado.");
+
+            if (!curso.EsGestorResponsable(gestor.Login))
+                throw new InvalidOperationException("Solo el gestor responsable del curso puede realizar esta operación.");
+
             return curso;
-        }
-
-        /// <summary>
-        /// Obtiene el estado concreto de habilitación de un curso accesible por el trabajador.
-        /// </summary>
-        /// <param name="codigoCurso">Código identificador único del curso.</param>
-        /// <param name="trabajador">Trabajador autenticado que solicita la consulta.</param>
-        /// <pre>El curso debe existir en el sistema y ser accesible por el trabajador.</pre>
-        /// <pos>Devuelve true si el curso está habilitado o false si está deshabilitado.</pos>
-        public bool ObtenerEstadoCurso(string codigoCurso, Empleado trabajador)
-        {
-            Curso curso = ConsultarCurso(codigoCurso, trabajador);
-            if (curso == null)
-                throw new InvalidOperationException("No existe ningún curso con el código indicado.");
-
-            return curso.Habilitado;
-        }
-
-        /// <summary>
-        /// Obtiene el listado de cursos visibles para el trabajador según su rol.
-        /// </summary>
-        /// <param name="trabajador">Trabajador autenticado en la sesión.</param>
-        /// <pre>El parámetro trabajador no debe ser null.</pre>
-        /// <pos>Devuelve todos los cursos si es Gestor o únicamente los que imparte si es Profesor.</pos>
-        public virtual List<Curso> ObtenerCursos(Empleado trabajador)
-        {
-            if (trabajador == null)
-                throw new ArgumentNullException(nameof(trabajador));
-
-            if (trabajador is Gestor)
-                return persistencia.obtenerTodosLosCursos();
-
-            if (trabajador is Profesor)
-                return persistencia.obtenerCursosDeProfesor(trabajador.Login);
-
-            throw new InvalidOperationException("Rol de trabajador no reconocido.");
-        }
-
-        /// <summary>
-        /// Obtiene un listado filtrado de cursos accesibles por el trabajador mediante un predicado.
-        /// </summary>
-        /// <param name="criterio">Predicado que define la condición de filtrado.</param>
-        /// <param name="trabajador">Trabajador autenticado en la sesión.</param>
-        /// <pre>criterio y trabajador no deben ser null.</pre>
-        /// <pos>Devuelve una lista con los cursos accesibles que cumplen el criterio indicado.</pos>
-        public List<Curso> FiltrarCursos(Predicate<Curso> criterio, Empleado trabajador)
-        {
-            if (criterio == null)
-                throw new ArgumentNullException(nameof(criterio));
-            if (trabajador == null)
-                throw new ArgumentNullException(nameof(trabajador));
-
-            List<Curso> cursosAccesibles = ObtenerCursos(trabajador);
-            return cursosAccesibles.FindAll(criterio);
-        }
-
-        /// <summary>
-        /// Obtiene los materiales marcados como disponibles para alumnos de un curso concreto.
-        /// </summary>
-        /// <param name="codigoCurso">Código identificador único del curso.</param>
-        /// <param name="trabajador">Trabajador autenticado que solicita la consulta.</param>
-        /// <pre>El curso debe existir y ser accesible por el trabajador.</pre>
-        /// <pos>Devuelve la lista de objetos Material cuya propiedad Disponible es true.</pos>
-        public List<Material> ConsultarMaterialesDisponibles(string codigoCurso, Empleado trabajador)
-        {
-            Curso curso = ConsultarCurso(codigoCurso, trabajador);
-            if (curso == null)
-                throw new InvalidOperationException("No existe ningún curso con el código indicado.");
-
-            return curso.ObtenerMaterialesDisponibles();
-        }
-
-        /// <summary>
-        /// Valida si el trabajador tiene permiso de lectura sobre el curso indicado.
-        /// </summary>
-        /// <param name="curso">Curso a consultar.</param>
-        /// <param name="trabajador">Trabajador que solicita el acceso.</param>
-        /// <pre>curso y trabajador no deben ser null.</pre>
-        /// <pos>Finaliza normalmente si tiene acceso; lanza InvalidOperationException en caso contrario.</pos>
-        protected virtual void ValidarAccesoLectura(Curso curso, Empleado trabajador)
-        {
-            if (trabajador is Profesor && !curso.ImparteProfesor(trabajador.Login))
-                throw new InvalidOperationException("Un profesor solo puede acceder a la información de los cursos que imparte.");
         }
     }
 }
-

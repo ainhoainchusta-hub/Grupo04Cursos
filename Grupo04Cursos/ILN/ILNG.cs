@@ -1,16 +1,11 @@
-﻿using MD;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using MD;
 
 namespace ILN
 {
     /// <summary>
     /// Interfaz de Lógica de Negocio con las operaciones exclusivas del rol Gestor.
     /// </summary>
-
     public interface ILNG : ILNE
     {
         /// <summary>
@@ -74,7 +69,6 @@ namespace ILN
         /// <pos>El profesor deja de estar asignado al curso y el cambio se persiste.</pos>
         void quitarProfesorDeCurso(string loginProfesor, string codigoCurso);
 
-
         /// <summary>
         /// Da de alta a un nuevo alumno en el sistema para que pueda ser matriculado posteriormente.
         /// </summary>
@@ -108,8 +102,6 @@ namespace ILN
         /// <pre>El alumno y el curso deben existir, el alumno debe estar matriculado en el curso y el gestor actual debe ser el gestor responsable del curso.</pre>
         /// <pos>El alumno queda desmatriculado del curso y el cambio se persiste.</pos>
         void desmatricularAlumno(string codigoAlumno, string codigoCurso);
-
-
 
         /// <summary>
         /// Da de alta un nuevo curso en el sistema bajo la responsabilidad del gestor actual y con un profesor inicial asignado.
@@ -154,6 +146,5 @@ namespace ILN
         /// <pre>El curso debe existir en el sistema.</pre>
         /// <pos>Retorna un valor double que representa la rentabilidad económica calculada del curso.</pos>
         double calcularRentabilidadCurso(string codigoCurso);
-
     }
 }

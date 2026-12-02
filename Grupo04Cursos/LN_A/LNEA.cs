@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using CapaPersistencia;
 using MD;
+using Persistencia;
 
 namespace LN_A
 {
     /// <summary>
-    /// Lógica de negocio base para la gestión y consulta de alumnos accesible por cualquier trabajador autenticado.
+    /// Lógica de negocio base para la gestión y consulta de alumnos accesible por cualquier empleado autenticado.
     /// </summary>
     public class LNEA
     {
@@ -37,7 +37,7 @@ namespace LN_A
             if (string.IsNullOrWhiteSpace(codigoAlumno))
                 throw new ArgumentException("El código del alumno no puede estar vacío.", nameof(codigoAlumno));
 
-            return persistencia.obtenerAlumno(codigoAlumno);
+            return persistencia.ReadAlumno(codigoAlumno);
         }
 
         /// <summary>
@@ -51,11 +51,11 @@ namespace LN_A
             if (string.IsNullOrWhiteSpace(codigoAlumno))
                 throw new ArgumentException("El código del alumno no puede estar vacío.", nameof(codigoAlumno));
 
-            Alumno alumno = persistencia.obtenerAlumno(codigoAlumno);
+            Alumno alumno = persistencia.ReadAlumno(codigoAlumno);
             if (alumno == null)
                 throw new InvalidOperationException("No existe ningún alumno con el código indicado.");
 
-            return persistencia.obtenerCursosDeAlumno(codigoAlumno);
+            return persistencia.ReadCursosDeAlumno(codigoAlumno);
         }
 
         /// <summary>
@@ -63,50 +63,49 @@ namespace LN_A
         /// </summary>
         /// <param name="codigoAlumno">Código identificador único del alumno.</param>
         /// <param name="codigoCurso">Código identificador único del curso.</param>
-        /// <param name="trabajador">Trabajador autenticado que solicita la matriculación.</param>
-        /// <pre>El alumno y el curso deben existir, el alumno no debe estar ya matriculado en el curso y el trabajador debe tener permiso sobre ese curso.</pre>
+        /// <param name="empleado">Empleado autenticado que solicita la matriculación.</param>
+        /// <pre>El alumno y el curso deben existir, el alumno no debe estar ya matriculado en el curso y el empleado debe tener permiso sobre ese curso.</pre>
         /// <pos>El alumno queda matriculado en el curso y la matrícula se guarda en la persistencia.</pos>
-        public void MatricularAlumno(string codigoAlumno, string codigoCurso, Empleado trabajador)
+        public void MatricularAlumno(string codigoAlumno, string codigoCurso, Empleado empleado)
         {
             if (string.IsNullOrWhiteSpace(codigoAlumno))
                 throw new ArgumentException("El código del alumno no puede estar vacío.", nameof(codigoAlumno));
             if (string.IsNullOrWhiteSpace(codigoCurso))
                 throw new ArgumentException("El código del curso no puede estar vacío.", nameof(codigoCurso));
-            if (trabajador == null)
-                throw new ArgumentNullException(nameof(trabajador));
+            if (empleado == null)
+                throw new ArgumentNullException(nameof(empleado));
 
-            Alumno alumno = persistencia.obtenerAlumno(codigoAlumno);
+            Alumno alumno = persistencia.ReadAlumno(codigoAlumno);
             if (alumno == null)
                 throw new InvalidOperationException("El alumno debe estar dado de alta en el sistema antes de matricularse.");
 
-            Curso curso = persistencia.obtenerCurso(codigoCurso);
+            Curso curso = persistencia.ReadCurso(codigoCurso);
             if (curso == null)
                 throw new InvalidOperationException("No existe ningún curso con el código indicado.");
 
-            ValidarPermisoSobreCurso(curso, trabajador);
+            ValidarPermisoSobreCurso(curso, empleado);
 
             if (curso.EstaMatriculado(codigoAlumno))
                 throw new InvalidOperationException("El alumno ya se encuentra matriculado en este curso.");
 
             curso.MatricularAlumno(alumno);
-            persistencia.matricularAlumnoEnCurso(codigoAlumno, codigoCurso);
+            persistencia.MatricularAlumnoEnCurso(codigoAlumno, codigoCurso);
         }
 
         /// <summary>
-        /// Comprueba si el trabajador tiene permiso para gestionar matrículas en el curso indicado.
+        /// Comprueba si el empleado tiene permiso para gestionar matrículas en el curso indicado.
         /// </summary>
         /// <param name="curso">Curso sobre el que se realiza la operación.</param>
-        /// <param name="trabajador">Trabajador que intenta realizar la operación.</param>
-        /// <pre>curso y trabajador no deben ser null.</pre>
+        /// <param name="empleado">Empleado que intenta realizar la operación.</param>
+        /// <pre>curso y empleado no deben ser null.</pre>
         /// <pos>Finaliza normalmente si tiene permiso; de lo contrario lanza InvalidOperationException.</pos>
-        protected virtual void ValidarPermisoSobreCurso(Curso curso, Empleado trabajador)
+        protected virtual void ValidarPermisoSobreCurso(Curso curso, Empleado empleado)
         {
-            bool esGestorResponsable = curso.EsGestorResponsable(trabajador.Login);
-            bool esProfesorDelCurso = curso.ImparteProfesor(trabajador.Login);
+            bool esGestorResponsable = curso.EsGestorResponsable(empleado.Login);
+            bool esProfesorDelCurso = curso.ImparteProfesor(empleado.Login);
 
             if (!esGestorResponsable && !esProfesorDelCurso)
                 throw new InvalidOperationException("Solo el gestor responsable o un profesor del curso pueden matricular alumnos en él.");
         }
     }
 }
-

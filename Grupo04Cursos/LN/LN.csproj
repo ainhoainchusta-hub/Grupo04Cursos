@@ -47,9 +47,29 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\ILN\ILN.csproj">
+      <Project>{A58A939C-0E71-4C8C-B32F-131EBF023D20}</Project>
+      <Name>ILN</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LN_A\LN_A.csproj">
+      <Project>{94AAF2D9-ECBD-457D-B4E3-2265A758D3B8}</Project>
+      <Name>LN_A</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LN_C\LN_C.csproj">
+      <Project>{863F04B8-E5CB-4786-ADE1-75EFA9CA5E9D}</Project>
+      <Name>LN_C</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LN_P\LN_P.csproj">
+      <Project>{3BB16F32-7299-4312-B329-9C371264E7CA}</Project>
+      <Name>LN_P</Name>
+    </ProjectReference>
     <ProjectReference Include="..\MD\MD.csproj">
       <Project>{180FB007-D49A-4A2D-AF7C-92824AE4986D}</Project>
       <Name>MD</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Persistencia\Persistencia.csproj">
+      <Project>{6AFDA4B3-7977-4E69-B35F-7C329305074D}</Project>
+      <Name>Persistencia</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

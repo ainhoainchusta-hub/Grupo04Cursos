@@ -48,6 +48,7 @@
     <Compile Include="Entity.cs" />
     <Compile Include="GestorDato.cs" />
     <Compile Include="ImparteDato.cs" />
+    <Compile Include="IPersistencia.cs" />
     <Compile Include="MaterialDato.cs" />
     <Compile Include="MatriculadoDato.cs" />
     <Compile Include="Persistencia.cs" />

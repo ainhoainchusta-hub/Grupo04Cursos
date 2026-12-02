@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using CapaPersistencia;
 using MD;
+using Persistencia;
 
 namespace LN_C
 {
@@ -24,23 +24,27 @@ namespace LN_C
         /// <summary>
         /// Obtiene únicamente los cursos que imparte el profesor autenticado.
         /// </summary>
-        /// <param name="trabajador">Profesor autenticado en la sesión.</param>
-        /// <pre>El parámetro trabajador no debe ser null.</pre>
+        /// <param name="empleado">Profesor autenticado en la sesión.</param>
+        /// <pre>El parámetro empleado no debe ser null.</pre>
         /// <pos>Devuelve la lista de cursos asignados al profesor.</pos>
-        public override List<Curso> ObtenerCursos(Empleado trabajador)
+        public override List<Curso> ObtenerCursos(Empleado empleado)
         {
-            if (trabajador == null)
-                throw new ArgumentNullException(nameof(trabajador));
+            if (empleado == null)
+                throw new ArgumentNullException(nameof(empleado));
 
-            return persistencia.obtenerCursosDeProfesor(trabajador.Login);
+            return persistencia.ReadCursosDeProfesor(empleado.Login);
         }
 
         /// <summary>
         /// Verifica que el profesor imparta el curso al que intenta acceder.
         /// </summary>
-        protected override void ValidarAccesoLectura(Curso curso, Empleado trabajador)
+        /// <param name="curso">Curso a consultar.</param>
+        /// <param name="empleado">Profesor que solicita el acceso.</param>
+        /// <pre>curso y empleado no deben ser null.</pre>
+        /// <pos>Finaliza normalmente si imparte el curso; lanza InvalidOperationException en caso contrario.</pos>
+        protected override void ValidarAccesoLectura(Curso curso, Empleado empleado)
         {
-            if (!curso.ImparteProfesor(trabajador.Login))
+            if (!curso.ImparteProfesor(empleado.Login))
                 throw new InvalidOperationException("Solo puede acceder a la información de los cursos que imparte.");
         }
 
@@ -51,7 +55,7 @@ namespace LN_C
         /// <param name="numero">Número único del capítulo dentro del curso (mayor que 0).</param>
         /// <param name="titulo">Título descriptivo del capítulo.</param>
         /// <param name="profesor">Profesor autenticado que solicita la operación.</param>
-        /// <pre>El curso debe existir, el profesor debe impartirlo, numero > 0, titulo no vacío y el número no debe estar repetido en el curso.</pre>
+        /// <pre>El curso debe existir, el profesor debe impartirlo, numero mayor que 0, titulo no vacío y el número no debe estar repetido en el curso.</pre>
         /// <pos>El capítulo queda añadido al curso y persistido.</pos>
         public void CrearCapitulo(string codigoCurso, int numero, string titulo, Profesor profesor)
         {
@@ -67,7 +71,7 @@ namespace LN_C
 
             Capitulo nuevoCapitulo = new Capitulo(numero, titulo);
             curso.AgregarCapitulo(nuevoCapitulo);
-            persistencia.insertarCapitulo(codigoCurso, nuevoCapitulo);
+            persistencia.CreateCapitulo(codigoCurso, nuevoCapitulo);
         }
 
         /// <summary>
@@ -91,7 +95,7 @@ namespace LN_C
                 throw new InvalidOperationException("No existe ningún capítulo con ese número en el curso.");
 
             curso.ModificarCapitulo(numero, nuevoTitulo);
-            persistencia.actualizarCapitulo(codigoCurso, capitulo);
+            persistencia.UpdateCapitulo(codigoCurso, capitulo);
         }
 
         /// <summary>
@@ -110,7 +114,7 @@ namespace LN_C
                 throw new InvalidOperationException("No existe ningún capítulo con ese número en el curso.");
 
             curso.EliminarCapitulo(numero);
-            persistencia.eliminarCapitulo(codigoCurso, numero);
+            persistencia.DeleteCapitulo(codigoCurso, numero);
         }
 
         /// <summary>
@@ -134,7 +138,7 @@ namespace LN_C
         /// <param name="descripcion">Descripción del material.</param>
         /// <param name="disponible">Indica si el material es visible para los alumnos.</param>
         /// <param name="nombreArchivo">Nombre único del archivo dentro del capítulo.</param>
-        /// <param name="formato">Formato permitido del archivo (Pdf, Mp4, Mp3, Jpg).</param>
+        /// <param name="formato">Formato permitido del archivo (pdf, mp4, mp3, jpg).</param>
         /// <param name="profesor">Profesor autenticado que solicita la operación.</param>
         /// <pre>El profesor debe impartir el curso, el capítulo debe existir, descripcion y nombreArchivo no vacíos, y nombreArchivo no duplicado en el capítulo.</pre>
         /// <pos>El material queda añadido al capítulo y persistido.</pos>
@@ -156,7 +160,7 @@ namespace LN_C
 
             Material nuevoMaterial = new Material(descripcion, disponible, nombreArchivo, formato);
             curso.AnadirMaterialACapitulo(numeroCapitulo, nuevoMaterial);
-            persistencia.insertarMaterial(codigoCurso, numeroCapitulo, nuevoMaterial);
+            persistencia.CreateMaterial(codigoCurso, numeroCapitulo, nuevoMaterial);
         }
 
         /// <summary>
@@ -188,7 +192,7 @@ namespace LN_C
                 throw new InvalidOperationException("No existe ningún material con ese nombre de archivo en el capítulo.");
 
             curso.ModificarMaterialDeCapitulo(numeroCapitulo, nombreArchivo, descripcion, disponible);
-            persistencia.actualizarMaterial(codigoCurso, numeroCapitulo, material);
+            persistencia.UpdateMaterial(codigoCurso, numeroCapitulo, material);
         }
 
         /// <summary>
@@ -217,7 +221,7 @@ namespace LN_C
                 throw new InvalidOperationException("No existe ningún material con ese nombre de archivo en el capítulo.");
 
             capitulo.CambiarDisponibilidadMaterial(nombreArchivo, disponible);
-            persistencia.actualizarMaterial(codigoCurso, numeroCapitulo, material);
+            persistencia.UpdateMaterial(codigoCurso, numeroCapitulo, material);
         }
 
         /// <summary>
@@ -244,7 +248,7 @@ namespace LN_C
                 throw new InvalidOperationException("No existe ningún material con ese nombre de archivo en el capítulo.");
 
             curso.EliminarMaterialDeCapitulo(numeroCapitulo, nombreArchivo);
-            persistencia.eliminarMaterial(codigoCurso, numeroCapitulo, nombreArchivo);
+            persistencia.DeleteMaterial(codigoCurso, numeroCapitulo, nombreArchivo);
         }
 
         /// <summary>
@@ -266,6 +270,13 @@ namespace LN_C
             return new List<Material>(capitulo.Materiales);
         }
 
+        /// <summary>
+        /// Recupera un curso verificando que exista y que sea impartido por el profesor indicado.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador del curso.</param>
+        /// <param name="profesor">Profesor autenticado que solicita la operación.</param>
+        /// <pre>codigoCurso no debe estar vacío y profesor no debe ser null.</pre>
+        /// <pos>Devuelve el objeto Curso si existe y es impartido por el profesor; en caso contrario, lanza una excepción.</pos>
         private Curso ObtenerCursoValidandoProfesor(string codigoCurso, Profesor profesor)
         {
             if (string.IsNullOrWhiteSpace(codigoCurso))
@@ -273,7 +284,7 @@ namespace LN_C
             if (profesor == null)
                 throw new ArgumentNullException(nameof(profesor));
 
-            Curso curso = persistencia.obtenerCurso(codigoCurso);
+            Curso curso = persistencia.ReadCurso(codigoCurso);
             if (curso == null)
                 throw new InvalidOperationException("No existe ningún curso con el código indicado.");
 
@@ -284,4 +295,3 @@ namespace LN_C
         }
     }
 }
-

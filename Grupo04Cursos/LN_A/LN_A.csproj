@@ -53,6 +53,10 @@
       <Project>{180FB007-D49A-4A2D-AF7C-92824AE4986D}</Project>
       <Name>MD</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Persistencia\Persistencia.csproj">
+      <Project>{6AFDA4B3-7977-4E69-B35F-7C329305074D}</Project>
+      <Name>Persistencia</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

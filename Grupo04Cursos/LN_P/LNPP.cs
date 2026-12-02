@@ -1,6 +1,6 @@
 ﻿using System;
-using CapaPersistencia;
 using MD;
+using Persistencia;
 
 namespace LN_P
 {
@@ -31,7 +31,7 @@ namespace LN_P
             if (profesor == null)
                 throw new ArgumentNullException(nameof(profesor));
 
-            Profesor actualizado = persistencia.obtenerTrabajadorPorLogin(profesor.Login) as Profesor;
+            Profesor actualizado = persistencia.ReadEmpleado(profesor.Login) as Profesor;
             if (actualizado == null)
                 throw new InvalidOperationException("No se encontró la información del profesor autenticado.");
 
@@ -39,4 +39,3 @@ namespace LN_P
         }
     }
 }
-
