@@ -43,8 +43,13 @@
   <ItemGroup>
     <Compile Include="AlumnoDato.cs" />
     <Compile Include="BD.cs" />
+    <Compile Include="CapituloDato.cs" />
     <Compile Include="CursoDato.cs" />
     <Compile Include="Entity.cs" />
+    <Compile Include="GestorDato.cs" />
+    <Compile Include="ImparteDato.cs" />
+    <Compile Include="MaterialDato.cs" />
+    <Compile Include="MatriculadoDato.cs" />
     <Compile Include="Persistencia.cs" />
     <Compile Include="ProfesorDato.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
