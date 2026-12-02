@@ -52,5 +52,11 @@
     <Compile Include="TrabajadorDato.cs" />
     <Compile Include="Transformadores.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MD\MD.csproj">
+      <Project>{180FB007-D49A-4A2D-AF7C-92824AE4986D}</Project>
+      <Name>MD</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
