@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using CapaPersistencia;
 using ILN;
 using LN_A;
 using LN_C;
 using LN_P;
 using MD;
+using Persistencia;
 
 namespace LN
 {
@@ -26,7 +26,7 @@ namespace LN
         /// <pos>Devuelve la instancia de Gestor correspondiente al trabajador actual.</pos>
         public Gestor GestorActual
         {
-            get { return (Gestor)this.TrabajadorActual; }
+            get { return (Gestor)this.EmpleadoActual; }
         }
 
         /// <summary>

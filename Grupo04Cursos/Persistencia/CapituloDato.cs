@@ -70,4 +70,4 @@ namespace Persistencia
             set { this.titulo = value; }
         }
     }
-}}
+}

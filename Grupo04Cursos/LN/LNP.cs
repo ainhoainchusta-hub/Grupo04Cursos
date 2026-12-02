@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using CapaPersistencia;
 using ILN;
 using LN_A;
 using LN_C;
 using LN_P;
 using MD;
+using Persistencia;
 
 namespace LN
 {
@@ -26,7 +26,7 @@ namespace LN
         /// <pos>Devuelve la instancia de Profesor correspondiente al trabajador actual.</pos>
         public Profesor ProfesorActual
         {
-            get { return (Profesor)this.TrabajadorActual; }
+            get { return (Profesor)this.EmpleadoActual; }
         }
 
         /// <summary>
