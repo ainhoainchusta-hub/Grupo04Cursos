@@ -27,7 +27,7 @@ namespace LN_C
         /// <param name="trabajador">Profesor autenticado en la sesión.</param>
         /// <pre>El parámetro trabajador no debe ser null.</pre>
         /// <pos>Devuelve la lista de cursos asignados al profesor.</pos>
-        public override List<Curso> ObtenerCursos(Trabajador trabajador)
+        public override List<Curso> ObtenerCursos(Empleado trabajador)
         {
             if (trabajador == null)
                 throw new ArgumentNullException(nameof(trabajador));
@@ -38,7 +38,7 @@ namespace LN_C
         /// <summary>
         /// Verifica que el profesor imparta el curso al que intenta acceder.
         /// </summary>
-        protected override void ValidarAccesoLectura(Curso curso, Trabajador trabajador)
+        protected override void ValidarAccesoLectura(Curso curso, Empleado trabajador)
         {
             if (!curso.ImparteProfesor(trabajador.Login))
                 throw new InvalidOperationException("Solo puede acceder a la información de los cursos que imparte.");

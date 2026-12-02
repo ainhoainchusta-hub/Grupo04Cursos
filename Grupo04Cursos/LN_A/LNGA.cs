@@ -108,7 +108,7 @@ namespace LN_A
         /// <summary>
         /// Verifica que el gestor sea el gestor responsable del curso.
         /// </summary>
-        protected override void ValidarPermisoSobreCurso(Curso curso, Trabajador trabajador)
+        protected override void ValidarPermisoSobreCurso(Curso curso, Empleado trabajador)
         {
             if (!curso.EsGestorResponsable(trabajador.Login))
                 throw new InvalidOperationException("Solo el gestor responsable del curso puede gestionar sus matrículas.");

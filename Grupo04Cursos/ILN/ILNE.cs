@@ -17,7 +17,7 @@ namespace ILN
         /// </summary>
         /// <pre>Debe haberse completado una autenticación válida previamente.</pre>
         /// <pos>Devuelve la instancia de Trabajador (Gestor o Profesor) activa en la sesión, o null si no hay sesión iniciada.</pos>
-        Trabajador TrabajadorActual { get; }
+        Empleado TrabajadorActual { get; }
 
         /// <summary>
         /// Valida las credenciales del usuario y devuelve el objeto correspondiente (Gestor o Profesor) para determinar sus permisos en la interfaz de presentación.
@@ -26,7 +26,7 @@ namespace ILN
         /// <param name="password">Contraseña de acceso asociada al trabajador.</param>
         /// <pre>El login y la contraseña deben estar inicializados y no ser vacíos.</pre>
         /// <pos>Establece la sesión activa y devuelve una instancia de Trabajador (Gestor o Profesor) si las credenciales son válidas; de lo contrario, lanza una excepción de autenticación.</pos>
-        Trabajador autenticar(string login, string password);
+        Empleado autenticar(string login, string password);
 
         /// <summary>
         /// Devuelve el rol activo del trabajador autenticado en el sistema.

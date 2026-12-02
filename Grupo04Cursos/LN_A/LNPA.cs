@@ -47,7 +47,7 @@ namespace LN_A
         /// <summary>
         /// Verifica que el profesor imparta el curso sobre el que intenta operar.
         /// </summary>
-        protected override void ValidarPermisoSobreCurso(Curso curso, Trabajador trabajador)
+        protected override void ValidarPermisoSobreCurso(Curso curso, Empleado trabajador)
         {
             if (!curso.ImparteProfesor(trabajador.Login))
                 throw new InvalidOperationException("Solo los profesores asignados al curso pueden matricular o consultar alumnos en él.");

@@ -33,7 +33,7 @@ namespace LN_C
         /// <param name="trabajador">Trabajador autenticado que solicita la consulta.</param>
         /// <pre>codigoCurso no debe estar vacío y trabajador no debe ser null.</pre>
         /// <pos>Devuelve el objeto Curso correspondiente o null si no existe; lanza InvalidOperationException si el trabajador no tiene acceso.</pos>
-        public Curso ConsultarCurso(string codigoCurso, Trabajador trabajador)
+        public Curso ConsultarCurso(string codigoCurso, Empleado trabajador)
         {
             if (string.IsNullOrWhiteSpace(codigoCurso))
                 throw new ArgumentException("El código del curso no puede estar vacío.", nameof(codigoCurso));
@@ -55,7 +55,7 @@ namespace LN_C
         /// <param name="trabajador">Trabajador autenticado que solicita la consulta.</param>
         /// <pre>El curso debe existir en el sistema y ser accesible por el trabajador.</pre>
         /// <pos>Devuelve true si el curso está habilitado o false si está deshabilitado.</pos>
-        public bool ObtenerEstadoCurso(string codigoCurso, Trabajador trabajador)
+        public bool ObtenerEstadoCurso(string codigoCurso, Empleado trabajador)
         {
             Curso curso = ConsultarCurso(codigoCurso, trabajador);
             if (curso == null)
@@ -70,7 +70,7 @@ namespace LN_C
         /// <param name="trabajador">Trabajador autenticado en la sesión.</param>
         /// <pre>El parámetro trabajador no debe ser null.</pre>
         /// <pos>Devuelve todos los cursos si es Gestor o únicamente los que imparte si es Profesor.</pos>
-        public virtual List<Curso> ObtenerCursos(Trabajador trabajador)
+        public virtual List<Curso> ObtenerCursos(Empleado trabajador)
         {
             if (trabajador == null)
                 throw new ArgumentNullException(nameof(trabajador));
@@ -91,7 +91,7 @@ namespace LN_C
         /// <param name="trabajador">Trabajador autenticado en la sesión.</param>
         /// <pre>criterio y trabajador no deben ser null.</pre>
         /// <pos>Devuelve una lista con los cursos accesibles que cumplen el criterio indicado.</pos>
-        public List<Curso> FiltrarCursos(Predicate<Curso> criterio, Trabajador trabajador)
+        public List<Curso> FiltrarCursos(Predicate<Curso> criterio, Empleado trabajador)
         {
             if (criterio == null)
                 throw new ArgumentNullException(nameof(criterio));
@@ -109,7 +109,7 @@ namespace LN_C
         /// <param name="trabajador">Trabajador autenticado que solicita la consulta.</param>
         /// <pre>El curso debe existir y ser accesible por el trabajador.</pre>
         /// <pos>Devuelve la lista de objetos Material cuya propiedad Disponible es true.</pos>
-        public List<Material> ConsultarMaterialesDisponibles(string codigoCurso, Trabajador trabajador)
+        public List<Material> ConsultarMaterialesDisponibles(string codigoCurso, Empleado trabajador)
         {
             Curso curso = ConsultarCurso(codigoCurso, trabajador);
             if (curso == null)
@@ -125,7 +125,7 @@ namespace LN_C
         /// <param name="trabajador">Trabajador que solicita el acceso.</param>
         /// <pre>curso y trabajador no deben ser null.</pre>
         /// <pos>Finaliza normalmente si tiene acceso; lanza InvalidOperationException en caso contrario.</pos>
-        protected virtual void ValidarAccesoLectura(Curso curso, Trabajador trabajador)
+        protected virtual void ValidarAccesoLectura(Curso curso, Empleado trabajador)
         {
             if (trabajador is Profesor && !curso.ImparteProfesor(trabajador.Login))
                 throw new InvalidOperationException("Un profesor solo puede acceder a la información de los cursos que imparte.");

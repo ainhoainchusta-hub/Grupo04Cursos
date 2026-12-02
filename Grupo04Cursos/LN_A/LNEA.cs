@@ -66,7 +66,7 @@ namespace LN_A
         /// <param name="trabajador">Trabajador autenticado que solicita la matriculación.</param>
         /// <pre>El alumno y el curso deben existir, el alumno no debe estar ya matriculado en el curso y el trabajador debe tener permiso sobre ese curso.</pre>
         /// <pos>El alumno queda matriculado en el curso y la matrícula se guarda en la persistencia.</pos>
-        public void MatricularAlumno(string codigoAlumno, string codigoCurso, Trabajador trabajador)
+        public void MatricularAlumno(string codigoAlumno, string codigoCurso, Empleado trabajador)
         {
             if (string.IsNullOrWhiteSpace(codigoAlumno))
                 throw new ArgumentException("El código del alumno no puede estar vacío.", nameof(codigoAlumno));
@@ -99,7 +99,7 @@ namespace LN_A
         /// <param name="trabajador">Trabajador que intenta realizar la operación.</param>
         /// <pre>curso y trabajador no deben ser null.</pre>
         /// <pos>Finaliza normalmente si tiene permiso; de lo contrario lanza InvalidOperationException.</pos>
-        protected virtual void ValidarPermisoSobreCurso(Curso curso, Trabajador trabajador)
+        protected virtual void ValidarPermisoSobreCurso(Curso curso, Empleado trabajador)
         {
             bool esGestorResponsable = curso.EsGestorResponsable(trabajador.Login);
             bool esProfesorDelCurso = curso.ImparteProfesor(trabajador.Login);

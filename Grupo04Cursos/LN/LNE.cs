@@ -25,7 +25,7 @@ namespace LN
         /// </summary>
         /// <pre>Debe haberse completado una autenticación válida o haberse inyectado en el constructor.</pre>
         /// <pos>Devuelve la instancia de Trabajador activa, o null si aún no se ha iniciado sesión.</pos>
-        public Trabajador TrabajadorActual { get; protected set; }
+        public Empleado TrabajadorActual { get; protected set; }
 
         /// <summary>
         /// Inicializa una instancia de LNE para realizar la autenticación y operaciones comunes.
@@ -48,7 +48,7 @@ namespace LN
         /// <param name="lnCurso">Módulo de lógica de negocio de cursos (LNEC, LNGC o LNPC).</param>
         /// <pre>persistencia, lnAlumno, lnProfesor y lnCurso no deben ser null.</pre>
         /// <pos>La instancia queda configurada con sus módulos correspondientes y la sesión del trabajador.</pos>
-        protected LNE(IPersistencia persistencia, Trabajador trabajadorActual, LNEA lnAlumno, LNEP lnProfesor, LNEC lnCurso)
+        protected LNE(IPersistencia persistencia, Empleado trabajadorActual, LNEA lnAlumno, LNEP lnProfesor, LNEC lnCurso)
         {
             if (persistencia == null)
                 throw new ArgumentNullException(nameof(persistencia));
@@ -73,9 +73,9 @@ namespace LN
         /// <param name="password">Contraseña de acceso asociada al trabajador.</param>
         /// <pre>El login y la contraseña no deben ser nulos ni vacíos.</pre>
         /// <pos>Asigna TrabajadorActual y devuelve la instancia de Gestor o Profesor; si las credenciales no son válidas, lanza InvalidOperationException.</pos>
-        public Trabajador autenticar(string login, string password)
+        public Empleado autenticar(string login, string password)
         {
-            Trabajador trabajador = lnProfesor.Autenticar(login, password);
+            Empleado trabajador = lnProfesor.Autenticar(login, password);
             this.TrabajadorActual = trabajador;
             return trabajador;
         }

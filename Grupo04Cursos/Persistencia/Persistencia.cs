@@ -17,7 +17,7 @@ namespace Persistencia
         /// <param name="t">Instancia de Trabajador del modelo de dominio que se desea almacenar.</param>
         /// <pre>El parámetro t no debe ser null y su login no debe existir previamente en BD.TablaTrabajadores.</pre>
         /// <pos>El trabajador queda transformado a TrabajadorDato y almacenado en BD.TablaTrabajadores.</pos>
-        public static void Create(Trabajador t)
+        public static void Create(Empleado t)
         {
             if (t == null) throw new ArgumentNullException(nameof(t));
             BD.TablaTrabajadores.Add(transformadores.ATrabajadorDato(t));
@@ -29,7 +29,7 @@ namespace Persistencia
         /// <param name="login">Identificador único de acceso del trabajador.</param>
         /// <pre>El parámetro login debe estar inicializado.</pre>
         /// <pos>Devuelve la instancia de Gestor o Profesor correspondiente si existe; en caso contrario, devuelve null.</pos>
-        public static Trabajador ReadTrabajador(string login)
+        public static Empleado ReadTrabajador(string login)
         {
             if (!BD.TablaTrabajadores.Contains(login))
                 return null;
@@ -59,7 +59,7 @@ namespace Persistencia
         /// <param name="t">Instancia de Trabajador con los datos actualizados.</param>
         /// <pre>El parámetro t no debe ser null y debe existir previamente un registro con t.Login en BD.TablaTrabajadores.</pre>
         /// <pos>El nombre, la contraseña y, si es Profesor, la especialidad quedan actualizados en BD.TablaTrabajadores.</pos>
-        public static void Update(Trabajador t)
+        public static void Update(Empleado t)
         {
             if (t == null) throw new ArgumentNullException(nameof(t));
             if (!BD.TablaTrabajadores.Contains(t.Login))
