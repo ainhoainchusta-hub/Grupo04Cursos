@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace Presentacion_windows
 {
-    public partial class Form2 : Form
+    public partial class FPrincipal : Form
     {
-        public Form2()
+        public FPrincipal()
         {
             InitializeComponent();
         }
