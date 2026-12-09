@@ -1,4 +1,6 @@
-﻿using System;
+﻿using LN;
+using MD;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,6 +14,8 @@ namespace Presentacion_windows
 {
     public partial class FLogin : Form
     {
+        private LNE ln;
+        private Empleado empleadoA;
         public FLogin()
         {
             InitializeComponent();
@@ -33,7 +37,32 @@ namespace Presentacion_windows
                 this.textBox2.Focus();
                 return;
             }
-            this.DialogResult = DialogResult.OK;
+
+            try
+            {
+                empleadoA = ln.autenticar(textBox1.Text, textBox2.Text);
+                if (radioButton1.Checked && empleadoA is Gestor)
+                {
+                    
+                } else if (radioButton2.Checked && empleadoA is Profesor)
+                {
+                    
+                }
+                else
+                {
+                    
+                }
+            } catch (InvalidOperationException ex) {
+                MessageBox.Show(ex.Message, "Error de autenticación");
+            }
+        }
+
+        public Empleado empleadoAutenticado
+        {
+            get
+            {
+                return (this.empleadoA);
+            }
         }
     }
 }
