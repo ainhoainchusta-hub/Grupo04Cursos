@@ -7,7 +7,6 @@ namespace Presentacion_windows
 {
     public partial class FConfigurarCapitulo : Form
     {
-        private readonly bool esEdicion;
         public int NumeroCapitulo { get; private set; }
         public string TituloCapitulo => tbTitulo.Text.Trim();
         public List<Material> MaterialesNuevos { get; } = new List<Material>();
@@ -20,7 +19,6 @@ namespace Presentacion_windows
         public FConfigurarCapitulo(string codigoCurso) : this()
         {
             this.Text = "Añadir capítulo a curso";
-            this.esEdicion = false;
             this.tbCurso.Text = codigoCurso;
             this.AcceptButton = this.btnAceptar;
             this.CancelButton = this.btnCancelar;
@@ -29,7 +27,6 @@ namespace Presentacion_windows
         public FConfigurarCapitulo(string codigoCurso, Capitulo cap) : this()
         {
             this.Text = "Configurar capítulo";
-            this.esEdicion = true;
             this.tbCurso.Text = codigoCurso;
             this.tbNumero.Text = cap.Numero.ToString();
             this.tbNumero.ReadOnly = true;

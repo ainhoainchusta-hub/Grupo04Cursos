@@ -246,7 +246,7 @@ namespace MD
         /// <pos>El alumno queda añadido a la colección de alumnos matriculados.</pos>
         public void MatricularAlumno(Alumno alumno)
         {
-            if (alumno == null)
+if (alumno == null)
                 throw new ArgumentNullException(nameof(alumno));
             if (this.alumnos.Contains(alumno.CodigoAlumno))
                 throw new InvalidOperationException("El alumno ya está matriculado en este curso.");

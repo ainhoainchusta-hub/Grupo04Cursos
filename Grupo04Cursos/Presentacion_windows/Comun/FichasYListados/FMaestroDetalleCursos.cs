@@ -16,6 +16,12 @@ namespace Presentacion_windows
         public FMaestroDetalleCursos()
         {
             InitializeComponent();
+            dgvCursos.ReadOnly = true;
+            dgvCursos.AllowUserToAddRows = false;
+            dgvCursos.AllowUserToDeleteRows = false;
+            dgvDetalle.ReadOnly = true;
+            dgvDetalle.AllowUserToAddRows = false;
+            dgvDetalle.AllowUserToDeleteRows = false;
         }
 
         public FMaestroDetalleCursos(IEnumerable<Curso> listaCursos, string titulo, string dataMemberDetalle = null) : this()

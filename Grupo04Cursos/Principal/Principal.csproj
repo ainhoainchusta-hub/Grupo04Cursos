@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -66,7 +66,7 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-  </ItemGroup>
+  <Compile Include="DatosPrueba.cs" /></ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
@@ -75,6 +75,6 @@
       <Project>{677eb5d8-6cbe-4e03-82a7-c49640c4f74e}</Project>
       <Name>Presentacion_windows</Name>
     </ProjectReference>
-  </ItemGroup>
+  <ProjectReference Include="..\ILN\ILN.csproj"><Project>{A58A939C-0E71-4C8C-B32F-131EBF023D20}</Project><Name>ILN</Name></ProjectReference><ProjectReference Include="..\LN\LN.csproj"><Project>{51CFEC98-0EF0-49AC-91A9-B11B386B3CC2}</Project><Name>LN</Name></ProjectReference><ProjectReference Include="..\LN_A\LN_A.csproj"><Project>{94AAF2D9-ECBD-457D-B4E3-2265A758D3B8}</Project><Name>LN_A</Name></ProjectReference><ProjectReference Include="..\LN_C\LN_C.csproj"><Project>{863F04B8-E5CB-4786-ADE1-75EFA9CA5E9D}</Project><Name>LN_C</Name></ProjectReference><ProjectReference Include="..\LN_P\LN_P.csproj"><Project>{3BB16F32-7299-4312-B329-9C371264E7CA}</Project><Name>LN_P</Name></ProjectReference><ProjectReference Include="..\MD\MD.csproj"><Project>{180FB007-D49A-4A2D-AF7C-92824AE4986D}</Project><Name>MD</Name></ProjectReference><ProjectReference Include="..\Persistencia\Persistencia.csproj"><Project>{6AFDA4B3-7977-4E69-B35F-7C329305074D}</Project><Name>Persistencia</Name></ProjectReference></ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

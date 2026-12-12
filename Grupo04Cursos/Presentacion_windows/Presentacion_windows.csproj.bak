@@ -5,7 +5,7 @@
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{677EB5D8-6CBE-4E03-82A7-C49640C4F74E}</ProjectGuid>
-    <OutputType>WinExe</OutputType>
+    <OutputType>Library</OutputType>
     <RootNamespace>Presentacion_windows</RootNamespace>
     <AssemblyName>Presentacion_windows</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
@@ -31,6 +31,9 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -82,12 +85,6 @@
     <Compile Include="FFiltrarCursos.Designer.cs">
       <DependentUpon>FFiltrarCursos.cs</DependentUpon>
     </Compile>
-    <Compile Include="FGestor.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FGestor.Designer.cs">
-      <DependentUpon>FGestor.cs</DependentUpon>
-    </Compile>
     <Compile Include="FListadoOrdenadoAlumnos.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -118,12 +115,6 @@
     <Compile Include="FPrincipal.Designer.cs">
       <DependentUpon>FPrincipal.cs</DependentUpon>
     </Compile>
-    <Compile Include="FProfesor.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FProfesor.Designer.cs">
-      <DependentUpon>FProfesor.cs</DependentUpon>
-    </Compile>
     <Compile Include="FRecorridoAlumnos.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -145,6 +136,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FListadoOrdenadoAlumnos.resx">
       <DependentUpon>FListadoOrdenadoAlumnos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FListadoOrdenadoProfesores.resx">
+      <DependentUpon>FListadoOrdenadoProfesores.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FLogin.resx">
       <DependentUpon>FLogin.cs</DependentUpon>
@@ -175,6 +169,42 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="FDatosProfesor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FDatosProfesor.Designer.cs">
+      <DependentUpon>FDatosProfesor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FListadoOrdenadoProfesores.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FListadoOrdenadoProfesores.Designer.cs">
+      <DependentUpon>FListadoOrdenadoProfesores.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRecorridoProfesores.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRecorridoProfesores.Designer.cs">
+      <DependentUpon>FRecorridoProfesores.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FAsignarProfesorCurso.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FAsignarProfesorCurso.Designer.cs">
+      <DependentUpon>FAsignarProfesorCurso.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FGestor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FGestor.Designer.cs">
+      <DependentUpon>FGestor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FProfesor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FProfesor.Designer.cs">
+      <DependentUpon>FProfesor.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>

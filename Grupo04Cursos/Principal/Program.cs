@@ -1,23 +1,59 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using ILN;
+using LN;
+using MD;
+using Persistencia;
 using Presentacion_windows;
+using System;
+using System.Windows.Forms;
 
 namespace Principal
 {
-    internal static class Program
+    static class Program
     {
-        /// <summary>
-        /// Punto de entrada principal para la aplicación.
-        /// </summary>
         [STAThread]
         static void Main()
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FLogin());
+
+            // 1. Instanciar Persistencia y poblar datos iniciales
+            IPersistencia persistencia = new Persistencia.Persistencia();
+            DatosPrueba.Poblar(persistencia);
+
+            // 2. Arrancar flujo de Login -> Menú principal (con soporte para Cambio de usuario)
+            bool continuar = true;
+            while (continuar)
+            {
+                continuar = false;
+                ILNE lne = new LNE(persistencia);
+
+                using (FLogin fLogin = new FLogin(lne))
+                {
+                    if (fLogin.ShowDialog() == DialogResult.OK && fLogin.empleadoAutenticado != null)
+                    {
+                        Empleado emp = fLogin.empleadoAutenticado;
+                        FPrincipal fPrincipal = null;
+
+                        if (emp is Gestor gestor)
+                        {
+                            ILNG lng = new LNG(persistencia, gestor);
+                            fPrincipal = new FGestor(lng);
+                        }
+                        else if (emp is Profesor profesor)
+                        {
+                            ILNP lnp = new LNP(persistencia, profesor);
+                            fPrincipal = new FProfesor(lnp);
+                        }
+
+                        if (fPrincipal != null)
+                        {
+                            Application.Run(fPrincipal);
+                            continuar = fPrincipal.CambioUsuarioSolicitado;
+                            fPrincipal.Dispose();
+                        }
+                    }
+                }
+            }
         }
     }
 }

@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{677EB5D8-6CBE-4E03-82A7-C49640C4F74E}</ProjectGuid>
-    <OutputType>WinExe</OutputType>
+    <OutputType>Library</OutputType>
     <RootNamespace>Presentacion_windows</RootNamespace>
     <AssemblyName>Presentacion_windows</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
@@ -32,6 +32,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -46,116 +49,107 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="FAlumno.cs">
+    <Compile Include="Comun\FichasYListados\FAlumno.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FAlumno.Designer.cs">
+    <Compile Include="Comun\FichasYListados\FAlumno.Designer.cs">
       <DependentUpon>FAlumno.cs</DependentUpon>
     </Compile>
-    <Compile Include="FAnadirMaterial.cs">
+    <Compile Include="Profesor\FAnadirMaterial.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FAnadirMaterial.Designer.cs">
+    <Compile Include="Profesor\FAnadirMaterial.Designer.cs">
       <DependentUpon>FAnadirMaterial.cs</DependentUpon>
     </Compile>
-    <Compile Include="FClave.cs">
+    <Compile Include="Comun\Base\FClave.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FClave.Designer.cs">
+    <Compile Include="Comun\Base\FClave.Designer.cs">
       <DependentUpon>FClave.cs</DependentUpon>
     </Compile>
-    <Compile Include="FConfigurarCapitulo.cs">
+    <Compile Include="Profesor\FConfigurarCapitulo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FConfigurarCapitulo.Designer.cs">
+    <Compile Include="Profesor\FConfigurarCapitulo.Designer.cs">
       <DependentUpon>FConfigurarCapitulo.cs</DependentUpon>
     </Compile>
-    <Compile Include="FCurso.cs">
+    <Compile Include="Comun\FichasYListados\FCurso.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FCurso.Designer.cs">
+    <Compile Include="Comun\FichasYListados\FCurso.Designer.cs">
       <DependentUpon>FCurso.cs</DependentUpon>
     </Compile>
-    <Compile Include="FFiltrarCursos.cs">
+    <Compile Include="Comun\FichasYListados\FFiltrarCursos.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FFiltrarCursos.Designer.cs">
+    <Compile Include="Comun\FichasYListados\FFiltrarCursos.Designer.cs">
       <DependentUpon>FFiltrarCursos.cs</DependentUpon>
     </Compile>
-    <Compile Include="FGestor.cs">
+    <Compile Include="Comun\FichasYListados\FListadoOrdenadoAlumnos.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FGestor.Designer.cs">
-      <DependentUpon>FGestor.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FListadoOrdenadoAlumnos.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FListadoOrdenadoAlumnos.Designer.cs">
+    <Compile Include="Comun\FichasYListados\FListadoOrdenadoAlumnos.Designer.cs">
       <DependentUpon>FListadoOrdenadoAlumnos.cs</DependentUpon>
     </Compile>
-    <Compile Include="FLogin.cs">
+    <Compile Include="Comun\Base\FLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FLogin.Designer.cs">
+    <Compile Include="Comun\Base\FLogin.Designer.cs">
       <DependentUpon>FLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FMaestroDetalleCursos.cs">
+    <Compile Include="Comun\FichasYListados\FMaestroDetalleCursos.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FMaestroDetalleCursos.Designer.cs">
+    <Compile Include="Comun\FichasYListados\FMaestroDetalleCursos.Designer.cs">
       <DependentUpon>FMaestroDetalleCursos.cs</DependentUpon>
     </Compile>
-    <Compile Include="FMatricula.cs">
+    <Compile Include="Gestor\FMatricula.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FMatricula.Designer.cs">
+    <Compile Include="Gestor\FMatricula.Designer.cs">
       <DependentUpon>FMatricula.cs</DependentUpon>
     </Compile>
-    <Compile Include="FPrincipal.cs">
+    <Compile Include="Comun\Base\FPrincipal.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FPrincipal.Designer.cs">
+    <Compile Include="Comun\Base\FPrincipal.Designer.cs">
       <DependentUpon>FPrincipal.cs</DependentUpon>
     </Compile>
-    <Compile Include="FProfesor.cs">
+    <Compile Include="Gestor\FRecorridoAlumnos.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FProfesor.Designer.cs">
-      <DependentUpon>FProfesor.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRecorridoAlumnos.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRecorridoAlumnos.Designer.cs">
+    <Compile Include="Gestor\FRecorridoAlumnos.Designer.cs">
       <DependentUpon>FRecorridoAlumnos.cs</DependentUpon>
     </Compile>
-    <Compile Include="FSeleccionCombo.cs">
+    <Compile Include="Comun\Base\FSeleccionCombo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FSeleccionCombo.Designer.cs">
+    <Compile Include="Comun\Base\FSeleccionCombo.Designer.cs">
       <DependentUpon>FSeleccionCombo.cs</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="FAlumno.resx">
+    <EmbeddedResource Include="Comun\FichasYListados\FAlumno.resx">
       <DependentUpon>FAlumno.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FClave.resx">
+    <EmbeddedResource Include="Comun\Base\FClave.resx">
       <DependentUpon>FClave.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FListadoOrdenadoAlumnos.resx">
+    <EmbeddedResource Include="Comun\FichasYListados\FListadoOrdenadoAlumnos.resx">
       <DependentUpon>FListadoOrdenadoAlumnos.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FLogin.resx">
+    <EmbeddedResource Include="Gestor\FListadoOrdenadoProfesores.resx">
+      <DependentUpon>FListadoOrdenadoProfesores.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Comun\Base\FLogin.resx">
       <DependentUpon>FLogin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FPrincipal.resx">
+    <EmbeddedResource Include="Comun\Base\FPrincipal.resx">
       <DependentUpon>FPrincipal.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FRecorridoAlumnos.resx">
+    <EmbeddedResource Include="Gestor\FRecorridoAlumnos.resx">
       <DependentUpon>FRecorridoAlumnos.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FSeleccionCombo.resx">
+    <EmbeddedResource Include="Comun\Base\FSeleccionCombo.resx">
       <DependentUpon>FSeleccionCombo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -176,6 +170,42 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="Comun\FichasYListados\FDatosProfesor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Comun\FichasYListados\FDatosProfesor.Designer.cs">
+      <DependentUpon>FDatosProfesor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Gestor\FListadoOrdenadoProfesores.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Gestor\FListadoOrdenadoProfesores.Designer.cs">
+      <DependentUpon>FListadoOrdenadoProfesores.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Gestor\FRecorridoProfesores.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Gestor\FRecorridoProfesores.Designer.cs">
+      <DependentUpon>FRecorridoProfesores.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Gestor\FAsignarProfesorCurso.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Gestor\FAsignarProfesorCurso.Designer.cs">
+      <DependentUpon>FAsignarProfesorCurso.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Gestor\FGestor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Gestor\FGestor.Designer.cs">
+      <DependentUpon>FGestor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Profesor\FProfesor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Profesor\FProfesor.Designer.cs">
+      <DependentUpon>FProfesor.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -184,10 +214,6 @@
     <ProjectReference Include="..\ILN\ILN.csproj">
       <Project>{a58a939c-0e71-4c8c-b32f-131ebf023d20}</Project>
       <Name>ILN</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LN\LN.csproj">
-      <Project>{51cfec98-0ef0-49ac-91a9-b11b386b3cc2}</Project>
-      <Name>LN</Name>
     </ProjectReference>
     <ProjectReference Include="..\MD\MD.csproj">
       <Project>{180fb007-d49a-4a2d-af7c-92824ae4986d}</Project>

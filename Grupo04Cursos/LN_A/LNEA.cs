@@ -89,6 +89,8 @@ namespace LN_A
                 throw new InvalidOperationException("El alumno ya se encuentra matriculado en este curso.");
 
             curso.MatricularAlumno(alumno);
+            if (!curso.Habilitado)
+                throw new InvalidOperationException("No se puede matricular un alumno en un curso deshabilitado.");
             persistencia.MatricularAlumnoEnCurso(codigoAlumno, codigoCurso);
         }
 

@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -41,22 +41,22 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AlumnoDato.cs" />
-    <Compile Include="BD.cs" />
-    <Compile Include="CapituloDato.cs" />
-    <Compile Include="CursoDato.cs" />
-    <Compile Include="Entity.cs" />
-    <Compile Include="GestorDato.cs" />
-    <Compile Include="ImparteDato.cs" />
-    <Compile Include="IPersistencia.cs" />
-    <Compile Include="MaterialDato.cs" />
-    <Compile Include="MatriculadoDato.cs" />
+    <Compile Include="EntidadesDato\AlumnoDato.cs" />
+    <Compile Include="Infraestructura\BD.cs" />
+    <Compile Include="EntidadesDato\CapituloDato.cs" />
+    <Compile Include="EntidadesDato\CursoDato.cs" />
+    <Compile Include="Infraestructura\Entity.cs" />
+    <Compile Include="EntidadesDato\GestorDato.cs" />
+    <Compile Include="RelacionesDato\ImparteDato.cs" />
+    <Compile Include="Contratos\IPersistencia.cs" />
+    <Compile Include="EntidadesDato\MaterialDato.cs" />
+    <Compile Include="RelacionesDato\MatriculadoDato.cs" />
     <Compile Include="Persistencia.cs" />
-    <Compile Include="ProfesorDato.cs" />
+    <Compile Include="EntidadesDato\ProfesorDato.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Tabla.cs" />
-    <Compile Include="EmpleadoDato.cs" />
-    <Compile Include="Transformadores.cs" />
+    <Compile Include="Infraestructura\Tabla.cs" />
+    <Compile Include="EntidadesDato\EmpleadoDato.cs" />
+    <Compile Include="Mapeadores\Transformadores.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MD\MD.csproj">

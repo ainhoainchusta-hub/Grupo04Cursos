@@ -1,25 +1,25 @@
-﻿using LN;
+﻿using ILN;
 using MD;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Presentacion_windows
 {
     public partial class FLogin : Form
     {
-        private LNE ln;
+        private readonly ILNE ln;
         private Empleado empleadoA;
+
         public FLogin()
         {
             InitializeComponent();
             this.Text = "Loguearse";
+        }
+
+        public FLogin(ILNE ln) : this()
+        {
+            this.ln = ln ?? throw new ArgumentNullException(nameof(ln));
+            this.AcceptButton = this.button1;
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -38,40 +38,41 @@ namespace Presentacion_windows
                 return;
             }
 
+            if (!radioButton1.Checked && !radioButton2.Checked)
+            {
+                MessageBox.Show("Debe seleccionar el tipo de empleado (Gestor o Profesor).", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             try
             {
-                empleadoA = ln.autenticar(textBox1.Text, textBox2.Text);
-                if (radioButton1.Checked && empleadoA is Gestor)
+                Empleado candidato = ln.autenticar(textBox1.Text.Trim(), textBox2.Text);
+
+                if ((radioButton1.Checked && candidato is Gestor) ||
+                    (radioButton2.Checked && candidato is Profesor))
                 {
-                    FGestor formulario = new FGestor((LNG)ln);
-                    this.Hide();
-                    formulario.ShowDialog();
-                    this.Show();
-                } else if (radioButton2.Checked && empleadoA is Profesor)
-                {
-                    FProfesor formulario = new FProfesor((LNP)ln);
-                    this.Hide();
-                    formulario.ShowDialog();
-                    this.Show();
+                    this.empleadoA = candidato;
+                    this.DialogResult = DialogResult.OK;
+                    this.Close();
                 }
                 else
                 {
+                    this.empleadoA = null;
                     MessageBox.Show("El usuario no corresponde con el tipo seleccionado.",
                         "Error de autenticación",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
                 }
-            } catch (InvalidOperationException ex) {
-                MessageBox.Show(ex.Message, "Error de autenticación");
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Error de autenticación", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         public Empleado empleadoAutenticado
         {
-            get
-            {
-                return (this.empleadoA);
-            }
+            get { return this.empleadoA; }
         }
     }
 }

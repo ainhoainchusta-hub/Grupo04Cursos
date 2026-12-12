@@ -421,42 +421,116 @@ namespace Persistencia
 
         public void CreateCapitulo(string codigoCurso, Capitulo cap)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrWhiteSpace(codigoCurso))
+                throw new ArgumentException("El código del curso no puede estar vacío.", nameof(codigoCurso));
+            if (cap == null)
+                throw new ArgumentNullException(nameof(cap));
+
+            BD.TablaCapitulos.Add(transformadores.ACapituloDato(codigoCurso, cap));
+
+            if (cap.Materiales != null)
+            {
+                foreach (Material m in cap.Materiales)
+                    CreateMaterial(codigoCurso, cap.Numero, m);
+            }
         }
 
         public List<Capitulo> ReadCapitulosDeCurso(string codigoCurso)
         {
-            throw new NotImplementedException();
+            List<Capitulo> lista = new List<Capitulo>();
+            if (string.IsNullOrWhiteSpace(codigoCurso))
+                return lista;
+
+            foreach (CapituloDato cd in BD.TablaCapitulos)
+            {
+                if (cd.CodigoCurso == codigoCurso)
+                {
+                    Capitulo cap = transformadores.ACapitulo(cd);
+                    foreach (Material m in ReadMaterialesDeCapitulo(codigoCurso, cd.Numero))
+                        cap.AgregarMaterial(m);
+                    lista.Add(cap);
+                }
+            }
+            return lista;
         }
 
         public void UpdateCapitulo(string codigoCurso, Capitulo cap)
         {
-            throw new NotImplementedException();
+            if (cap == null)
+                throw new ArgumentNullException(nameof(cap));
+
+            string clave = CapituloDato.GenerarClave(codigoCurso, cap.Numero);
+            if (!BD.TablaCapitulos.Contains(clave))
+                throw new InvalidOperationException("El capítulo no existe.");
+
+            BD.TablaCapitulos[clave].Titulo = cap.Titulo;
         }
 
         public void DeleteCapitulo(string codigoCurso, int numeroCapitulo)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrWhiteSpace(codigoCurso))
+                return;
+
+            List<string> clavesMat = new List<string>();
+            foreach (MaterialDato md in BD.TablaMateriales)
+            {
+                if (md.CodigoCurso == codigoCurso && md.NumeroCapitulo == numeroCapitulo)
+                    clavesMat.Add(md.Id);
+            }
+            foreach (string claveMat in clavesMat)
+                BD.TablaMateriales.Remove(claveMat);
+
+            string clave = CapituloDato.GenerarClave(codigoCurso, numeroCapitulo);
+            if (BD.TablaCapitulos.Contains(clave))
+                BD.TablaCapitulos.Remove(clave);
         }
 
         public void CreateMaterial(string codigoCurso, int numeroCapitulo, Material m)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrWhiteSpace(codigoCurso))
+                throw new ArgumentException("El código del curso no puede estar vacío.", nameof(codigoCurso));
+            if (m == null)
+                throw new ArgumentNullException(nameof(m));
+
+            BD.TablaMateriales.Add(transformadores.AMaterialDato(codigoCurso, numeroCapitulo, m));
         }
 
         public List<Material> ReadMaterialesDeCapitulo(string codigoCurso, int numeroCapitulo)
         {
-            throw new NotImplementedException();
+            List<Material> lista = new List<Material>();
+            if (string.IsNullOrWhiteSpace(codigoCurso))
+                return lista;
+
+            foreach (MaterialDato md in BD.TablaMateriales)
+            {
+                if (md.CodigoCurso == codigoCurso && md.NumeroCapitulo == numeroCapitulo)
+                    lista.Add(transformadores.AMaterial(md));
+            }
+            return lista;
         }
 
         public void UpdateMaterial(string codigoCurso, int numeroCapitulo, Material m)
         {
-            throw new NotImplementedException();
+            if (m == null)
+                throw new ArgumentNullException(nameof(m));
+
+            string clave = MaterialDato.GenerarClave(codigoCurso, numeroCapitulo, m.NombreArchivo);
+            if (!BD.TablaMateriales.Contains(clave))
+                throw new InvalidOperationException("El material no existe.");
+
+            MaterialDato md = BD.TablaMateriales[clave];
+            md.Descripcion = m.Descripcion;
+            md.Disponible = m.Disponible;
         }
 
         public void DeleteMaterial(string codigoCurso, int numeroCapitulo, string nombreArchivo)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrWhiteSpace(codigoCurso) || string.IsNullOrWhiteSpace(nombreArchivo))
+                return;
+
+            string clave = MaterialDato.GenerarClave(codigoCurso, numeroCapitulo, nombreArchivo);
+            if (BD.TablaMateriales.Contains(clave))
+                BD.TablaMateriales.Remove(clave);
         }
 
         /// <summary>
