@@ -64,6 +64,12 @@
     <Compile Include="FGestor.Designer.cs">
       <DependentUpon>FGestor.cs</DependentUpon>
     </Compile>
+    <Compile Include="FListadoOrdenadoAlumnos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FListadoOrdenadoAlumnos.Designer.cs">
+      <DependentUpon>FListadoOrdenadoAlumnos.cs</DependentUpon>
+    </Compile>
     <Compile Include="FLogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -98,6 +104,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FGestor.resx">
       <DependentUpon>FGestor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FListadoOrdenadoAlumnos.resx">
+      <DependentUpon>FListadoOrdenadoAlumnos.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FLogin.resx">
       <DependentUpon>FLogin.cs</DependentUpon>
