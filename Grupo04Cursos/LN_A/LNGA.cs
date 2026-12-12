@@ -92,6 +92,9 @@ namespace LN_A
             if (gestor == null)
                 throw new ArgumentNullException(nameof(gestor));
 
+            if (persistencia.ReadAlumno(codigoAlumno) == null)
+                throw new InvalidOperationException("No existe ningún alumno registrado con el código indicado.");
+
             Curso curso = persistencia.ReadCurso(codigoCurso);
             if (curso == null)
                 throw new InvalidOperationException("No existe ningún curso con el código indicado.");
