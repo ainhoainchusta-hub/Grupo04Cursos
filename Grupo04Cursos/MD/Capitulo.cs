@@ -43,8 +43,17 @@ namespace MD
         /// Obtiene o establece el título descriptivo del capítulo.
         /// </summary>
         /// <pre>Al asignar un nuevo valor, este debe estar inicializado y no ser vacío.</pre>
-        /// <pos>Devuelve o actualiza el título del capítulo.</pos>
-        public string Titulo { get { return this.titulo; } set { this.titulo = value; } }
+        /// <pos>Devuelve o actualiza el título del capítulo; si es nulo o vacío lanza ArgumentException.</pos>
+        public string Titulo
+        {
+            get { return this.titulo; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("El título del capítulo no puede estar vacío.", nameof(value));
+                this.titulo = value;
+            }
+        }
 
         /// <summary>
         /// Obtiene una vista de solo lectura de todos los materiales pertenecientes al capítulo.

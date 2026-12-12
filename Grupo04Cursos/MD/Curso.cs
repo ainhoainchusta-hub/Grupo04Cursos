@@ -28,9 +28,10 @@ namespace MD
         /// <param name="precio">Precio económico del curso (mayor o igual que 0).</param>
         /// <param name="gestor">Gestor responsable de la administración del curso.</param>
         /// <param name="profesorInicial">Profesor inicial asignado al curso.</param>
+        /// <param name="habilitado">Estado inicial de habilitación del curso (por defecto false).</param>
         /// <pre>codigo y titulo no deben ser vacíos, numeroHoras > 0, precio >= 0, y gestor y profesorInicial no deben ser null.</pre>
-        /// <pos>El curso queda inicializado en estado deshabilitado, bajo la responsabilidad de gestor y con profesorInicial asignado.</pos>
-        public Curso(string codigo, string titulo, int numeroHoras, double precio, Gestor gestor, Profesor profesorInicial)
+        /// <pos>El curso queda inicializado con el estado indicado, bajo la responsabilidad de gestor y con profesorInicial asignado.</pos>
+        public Curso(string codigo, string titulo, int numeroHoras, double precio, Gestor gestor, Profesor profesorInicial, bool habilitado = false)
         {
             if (string.IsNullOrWhiteSpace(codigo))
                 throw new ArgumentException("El código del curso es obligatorio.", nameof(codigo));
@@ -49,7 +50,7 @@ namespace MD
             this.titulo = titulo;
             this.numeroHoras = numeroHoras;
             this.precio = precio;
-            this.habilitado = false;
+            this.habilitado = habilitado;
             this.gestorResponsable = gestor;
             this.profesores = new ColeccionProfesores();
             this.alumnos = new ColeccionAlumnos();
@@ -69,22 +70,49 @@ namespace MD
         /// Obtiene o establece el título descriptivo del curso.
         /// </summary>
         /// <pre>Al asignar un nuevo valor, este debe estar inicializado y no ser vacío.</pre>
-        /// <pos>Devuelve o actualiza el título del curso.</pos>
-        public string Titulo { get { return this.titulo; } set { this.titulo = value; } }
+        /// <pos>Devuelve o actualiza el título del curso; si es nulo o vacío lanza ArgumentException.</pos>
+        public string Titulo
+        {
+            get { return this.titulo; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("El título del curso no puede estar vacío.", nameof(value));
+                this.titulo = value;
+            }
+        }
 
         /// <summary>
         /// Obtiene o establece el número de horas lectivas del curso.
         /// </summary>
         /// <pre>Al asignar un nuevo valor, debe ser mayor que 0.</pre>
-        /// <pos>Devuelve o actualiza el número de horas del curso.</pos>
-        public int NumeroHoras { get { return this.numeroHoras; } set { this.numeroHoras = value; } }
+        /// <pos>Devuelve o actualiza el número de horas del curso; si es menor o igual a 0 lanza ArgumentOutOfRangeException.</pos>
+        public int NumeroHoras
+        {
+            get { return this.numeroHoras; }
+            set
+            {
+                if (value <= 0)
+                    throw new ArgumentOutOfRangeException(nameof(value), "El número de horas debe ser mayor que 0.");
+                this.numeroHoras = value;
+            }
+        }
 
         /// <summary>
         /// Obtiene o establece el precio económico del curso.
         /// </summary>
         /// <pre>Al asignar un nuevo valor, debe ser mayor o igual que 0.</pre>
-        /// <pos>Devuelve o actualiza el precio del curso.</pos>
-        public double Precio { get { return this.precio; } set { this.precio = value; } }
+        /// <pos>Devuelve o actualiza el precio del curso; si es negativo lanza ArgumentOutOfRangeException.</pos>
+        public double Precio
+        {
+            get { return this.precio; }
+            set
+            {
+                if (value < 0)
+                    throw new ArgumentOutOfRangeException(nameof(value), "El precio no puede ser negativo.");
+                this.precio = value;
+            }
+        }
 
         /// <summary>
         /// Obtiene el estado actual de habilitación del curso.
@@ -136,12 +164,14 @@ namespace MD
         /// Habilita el curso para su funcionamiento normal.
         /// </summary>
         /// <param name="gestor">Gestor que solicita la habilitación.</param>
-        /// <pre>gestor no debe ser null y debe ser el gestor responsable del curso.</pre>
-        /// <pos>La propiedad Habilitado pasa a true; si el gestor no es el responsable, lanza InvalidOperationException.</pos>
+        /// <pre>gestor no debe ser null, debe ser el gestor responsable del curso y el curso debe estar deshabilitado.</pre>
+        /// <pos>La propiedad Habilitado pasa a true; si el gestor no es responsable o ya estaba habilitado, lanza InvalidOperationException.</pos>
         public void Habilitar(Gestor gestor)
         {
             if (gestor == null || !EsGestorResponsable(gestor.Login))
                 throw new InvalidOperationException("Solo el gestor responsable del curso puede habilitarlo.");
+            if (this.habilitado)
+                throw new InvalidOperationException("El curso ya se encuentra habilitado.");
 
             this.habilitado = true;
         }
@@ -150,12 +180,14 @@ namespace MD
         /// Deshabilita temporalmente el curso.
         /// </summary>
         /// <param name="gestor">Gestor que solicita la deshabilitación.</param>
-        /// <pre>gestor no debe ser null y debe ser el gestor responsable del curso.</pre>
-        /// <pos>La propiedad Habilitado pasa a false; si el gestor no es el responsable, lanza InvalidOperationException.</pos>
+        /// <pre>gestor no debe ser null, debe ser el gestor responsable del curso y el curso debe estar habilitado.</pre>
+        /// <pos>La propiedad Habilitado pasa a false; si el gestor no es responsable o ya estaba deshabilitado, lanza InvalidOperationException.</pos>
         public void Deshabilitar(Gestor gestor)
         {
             if (gestor == null || !EsGestorResponsable(gestor.Login))
                 throw new InvalidOperationException("Solo el gestor responsable del curso puede deshabilitarlo.");
+            if (!this.habilitado)
+                throw new InvalidOperationException("El curso ya se encuentra deshabilitado.");
 
             this.habilitado = false;
         }
@@ -278,8 +310,6 @@ namespace MD
             Capitulo cap = ObtenerCapitulo(numero);
             if (cap == null)
                 throw new InvalidOperationException("No existe ningún capítulo con ese número en el curso.");
-            if (string.IsNullOrWhiteSpace(nuevoTitulo))
-                throw new ArgumentException("El título del capítulo no puede estar vacío.", nameof(nuevoTitulo));
 
             cap.Titulo = nuevoTitulo;
         }

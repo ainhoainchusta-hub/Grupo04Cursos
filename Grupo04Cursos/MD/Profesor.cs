@@ -43,11 +43,16 @@ namespace MD
         /// Obtiene o establece la especialidad del profesor.
         /// </summary>
         /// <pre>Al asignar un nuevo valor, este debe estar inicializado y no ser vacío.</pre>
-        /// <pos>Devuelve o actualiza la especialidad del profesor.</pos>
+        /// <pos>Devuelve o actualiza la especialidad del profesor; si es nula o vacía lanza ArgumentException.</pos>
         public string Especialidad
         {
             get { return this.especialidad; }
-            set { this.especialidad = value; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("La especialidad no puede estar vacía.", nameof(value));
+                this.especialidad = value;
+            }
         }
 
         /// <summary>

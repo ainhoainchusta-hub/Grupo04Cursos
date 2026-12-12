@@ -4,7 +4,7 @@ using MD;
 namespace Persistencia
 {
     /// <summary>
-    /// Interfaz de la capa de Persistencia que define las operaciones CRUD y de gestión de relaciones sobre el almacenamiento del sistema.
+    /// Define el contrato de operaciones CRUD y de gestión de relaciones para el almacenamiento persistente del sistema.
     /// </summary>
     public interface IPersistencia
     {
@@ -247,14 +247,15 @@ namespace Persistencia
         /// <pos>Devuelve la lista de objetos Material pertenecientes al capítulo.</pos>
         List<Material> ReadMaterialesDeCapitulo(string codigoCurso, int numeroCapitulo);
 
+
         /// <summary>
-        /// Actualiza los atributos de un material existente identificado por su clave compuesta.
+        /// Actualiza los atributos mutables de un material existente identificado por su clave compuesta, manteniendo inmutables su nombre de archivo y formato.
         /// </summary>
         /// <param name="codigoCurso">Código del curso al que pertenece el material.</param>
         /// <param name="numeroCapitulo">Número del capítulo al que pertenece el material.</param>
         /// <param name="m">Instancia de Material con los datos modificados.</param>
-        /// <pre>m no debe ser null y el material debe existir previamente.</pre>
-        /// <pos>La descripción, disponibilidad y formato del material quedan actualizados en la persistencia.</pos>
+        /// <pre>m no debe ser null y el material debe existir previamente en el capítulo indicado.</pre>
+        /// <pos>La descripción y la disponibilidad del material quedan actualizadas en la persistencia.</pos>
         void UpdateMaterial(string codigoCurso, int numeroCapitulo, Material m);
 
         /// <summary>

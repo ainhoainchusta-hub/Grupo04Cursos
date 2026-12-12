@@ -9,31 +9,18 @@ namespace MD
     {
         private string descripcion;
         private bool disponible;
-        private string nombreArchivo;
-        private FormatoArchivo formato;
-
-        /// <summary>
-        /// Inicializa una nueva instancia vacía de la clase Material con valores por defecto.
-        /// </summary>
-        /// <pre>Ninguna.</pre>
-        /// <pos>El material queda inicializado con cadenas vacías, no disponible y formato pdf por defecto.</pos>
-        public Material()
-        {
-            this.descripcion = "";
-            this.disponible = false;
-            this.nombreArchivo = "";
-            this.formato = FormatoArchivo.pdf;
-        }
+        private readonly string nombreArchivo;
+        private readonly FormatoArchivo formato;
 
         /// <summary>
         /// Inicializa una nueva instancia de la clase Material con todos sus datos.
         /// </summary>
         /// <param name="descripcion">Descripción del contenido del material.</param>
         /// <param name="disponible">Indica si el material es visible para los alumnos del curso.</param>
-        /// <param name="nombreArchivo">Nombre identificador del archivo del material.</param>
+        /// <param name="nombreArchivo">Nombre identificador único del archivo del material dentro del capítulo.</param>
         /// <param name="formato">Formato de archivo perteneciente a la enumeración FormatoArchivo.</param>
         /// <pre>descripcion y nombreArchivo no deben ser nulos, vacíos ni contener solo espacios.</pre>
-        /// <pos>La instancia de Material queda creada con todos sus atributos validados.</pos>
+        /// <pos>La instancia de Material queda creada con todos sus atributos validados y su clave y formato inmutables.</pos>
         public Material(string descripcion, bool disponible, string nombreArchivo, FormatoArchivo formato)
         {
             if (string.IsNullOrWhiteSpace(descripcion))
@@ -50,9 +37,18 @@ namespace MD
         /// <summary>
         /// Obtiene o establece la descripción del material didáctico.
         /// </summary>
-        /// <pre>Al asignar un nuevo valor, este debe estar inicializado.</pre>
-        /// <pos>Devuelve o actualiza la descripción del material.</pos>
-        public string Descripcion { get { return this.descripcion; } set { this.descripcion = value; } }
+        /// <pre>Al asignar un nuevo valor, este debe estar inicializado y no ser vacío.</pre>
+        /// <pos>Devuelve o actualiza la descripción del material; si es vacía lanza ArgumentException.</pos>
+        public string Descripcion
+        {
+            get { return this.descripcion; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("La descripción no puede estar vacía.", nameof(value));
+                this.descripcion = value;
+            }
+        }
 
         /// <summary>
         /// Obtiene o establece si el material está disponible para los alumnos del curso.
@@ -94,26 +90,7 @@ namespace MD
         /// <pos>La descripción del material queda actualizada; si es inválida lanza ArgumentException.</pos>
         public void ActualizarDescripcion(string nuevaDescripcion)
         {
-            if (string.IsNullOrWhiteSpace(nuevaDescripcion))
-                throw new ArgumentException("La descripción no puede estar vacía.", nameof(nuevaDescripcion));
-
-            this.descripcion = nuevaDescripcion;
-        }
-
-        /// <summary>
-        /// Actualiza el nombre de archivo y el formato del material.
-        /// </summary>
-        /// <param name="nuevoNombreArchivo">Nuevo nombre de archivo del material.</param>
-        /// <param name="nuevoFormato">Nuevo formato de archivo permitido.</param>
-        /// <pre>nuevoNombreArchivo no debe ser nulo ni vacío.</pre>
-        /// <pos>El nombre de archivo y el formato quedan actualizados; si el nombre es inválido lanza ArgumentException.</pos>
-        public void ActualizarArchivo(string nuevoNombreArchivo, FormatoArchivo nuevoFormato)
-        {
-            if (string.IsNullOrWhiteSpace(nuevoNombreArchivo))
-                throw new ArgumentException("El nombre de archivo no puede estar vacío.", nameof(nuevoNombreArchivo));
-
-            this.nombreArchivo = nuevoNombreArchivo;
-            this.formato = nuevoFormato;
+            this.Descripcion = nuevaDescripcion;
         }
 
         /// <summary>
@@ -153,7 +130,7 @@ namespace MD
         /// Devuelve una representación en cadena de texto del material.
         /// </summary>
         /// <pre>La instancia de Material debe estar inicializada.</pre>
-        /// <pos>Devuelve una cadena con el formato "NombreArchivo [formato] (Disponible/No disponible)".</pos>
+        /// <pos>Devuelve una cadena con el formato "NombreArchivo [Formato] (Disponible/No disponible)".</pos>
         public override string ToString()
         {
             return string.Format("{0} [{1}] ({2})", this.nombreArchivo, this.formato, this.disponible ? "Disponible" : "No disponible");

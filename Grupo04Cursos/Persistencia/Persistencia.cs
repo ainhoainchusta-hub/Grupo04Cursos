@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using MD;
 
 namespace Persistencia
@@ -12,15 +13,15 @@ namespace Persistencia
         private readonly Transformadores transformadores = new Transformadores();
 
         /// <summary>
-        /// Inserta un nuevo empleado (Gestor o Profesor) en la tabla de trabajadores.
+        /// Inserta un nuevo empleado (Gestor o Profesor) en la tabla de empleados.
         /// </summary>
         /// <param name="e">Instancia de Empleado del modelo de dominio a almacenar.</param>
-        /// <pre>El parámetro e no debe ser null y su Login no debe existir previamente en BD.TablaTrabajadores.</pre>
-        /// <pos>El empleado queda transformado a TrabajadorDato y almacenado en BD.TablaTrabajadores.</pos>
+        /// <pre>El parámetro e no debe ser null y su Login no debe existir previamente en BD.TablaEmpleados.</pre>
+        /// <pos>El empleado queda transformado a EmpleadoDato y almacenado en BD.TablaEmpleados.</pos>
         public void Create(Empleado e)
         {
             if (e == null) throw new ArgumentNullException(nameof(e));
-            BD.TablaTrabajadores.Add(transformadores.ATrabajadorDato(e));
+            BD.TablaEmpleados.Add(transformadores.AEmpleadoDato(e));
         }
 
         /// <summary>
@@ -31,9 +32,9 @@ namespace Persistencia
         /// <pos>Devuelve la instancia de Gestor o Profesor correspondiente si existe; en caso contrario, devuelve null.</pos>
         public Empleado ReadEmpleado(string login)
         {
-            if (!BD.TablaTrabajadores.Contains(login))
+            if (string.IsNullOrWhiteSpace(login) || !BD.TablaEmpleados.Contains(login))
                 return null;
-            return transformadores.ATrabajador(BD.TablaTrabajadores[login]);
+            return transformadores.AEmpleado(BD.TablaEmpleados[login]);
         }
 
         /// <summary>
@@ -41,36 +42,35 @@ namespace Persistencia
         /// </summary>
         /// <param name="nss">Número de la Seguridad Social a buscar.</param>
         /// <pre>El parámetro nss debe estar inicializado.</pre>
-        /// <pos>Devuelve true si existe un profesor con ese NSS en BD.TablaTrabajadores; false en caso contrario.</pos>
+        /// <pos>Devuelve true si existe un profesor con ese NSS en BD.TablaEmpleados; false en caso contrario.</pos>
         public bool ExisteProfesorPorNss(string nss)
         {
-            foreach (EmpleadoDato td in BD.TablaTrabajadores)
-            {
-                ProfesorDato pd = td as ProfesorDato;
-                if (pd != null && pd.Nss == nss)
-                    return true;
-            }
-            return false;
+            if (string.IsNullOrWhiteSpace(nss))
+                return false;
+
+            return BD.TablaEmpleados
+                     .OfType<ProfesorDato>()
+                     .Any(pd => pd.Nss == nss);
         }
 
         /// <summary>
         /// Actualiza los datos modificables de un empleado existente en la base de datos.
         /// </summary>
         /// <param name="e">Instancia de Empleado con los datos actualizados.</param>
-        /// <pre>El parámetro e no debe ser null y debe existir previamente un registro con e.Login en BD.TablaTrabajadores.</pre>
-        /// <pos>El nombre, la contraseña y, si es Profesor, la especialidad quedan actualizados en BD.TablaTrabajadores.</pos>
+        /// <pre>El parámetro e no debe ser null y debe existir previamente un registro con e.Login en BD.TablaEmpleados.</pre>
+        /// <pos>El nombre, la contraseña y, si es Profesor, la especialidad quedan actualizados en BD.TablaEmpleados.</pos>
         public void Update(Empleado e)
         {
             if (e == null) throw new ArgumentNullException(nameof(e));
-            if (!BD.TablaTrabajadores.Contains(e.Login))
+            if (!BD.TablaEmpleados.Contains(e.Login))
                 throw new InvalidOperationException("El empleado no existe.");
 
-            EmpleadoDato td = BD.TablaTrabajadores[e.Login];
-            td.Nombre = e.Nombre;
-            td.Psw = e.Contrasena;
+            EmpleadoDato ed = BD.TablaEmpleados[e.Login];
+            ed.Nombre = e.Nombre;
+            ed.Psw = e.Contrasena;
 
-            if (td is ProfesorDato && e is Profesor)
-                ((ProfesorDato)td).Especialidad = ((Profesor)e).Especialidad;
+            if (ed is ProfesorDato && e is Profesor)
+                ((ProfesorDato)ed).Especialidad = ((Profesor)e).Especialidad;
         }
 
         /// <summary>
@@ -78,9 +78,12 @@ namespace Persistencia
         /// </summary>
         /// <param name="login">Identificador único del empleado a eliminar.</param>
         /// <pre>El parámetro login debe estar inicializado.</pre>
-        /// <pos>El empleado es eliminado de BD.TablaTrabajadores y sus registros asociados son eliminados de BD.TablaImparte.</pos>
+        /// <pos>El empleado es eliminado de BD.TablaEmpleados y sus registros asociados son eliminados de BD.TablaImparte.</pos>
         public void DeleteEmpleado(string login)
         {
+            if (string.IsNullOrWhiteSpace(login))
+                return;
+
             List<string> clavesImparte = new List<string>();
             foreach (ImparteDato imp in BD.TablaImparte)
             {
@@ -90,7 +93,8 @@ namespace Persistencia
             foreach (string clave in clavesImparte)
                 BD.TablaImparte.Remove(clave);
 
-            BD.TablaTrabajadores.Remove(login);
+            if (BD.TablaEmpleados.Contains(login))
+                BD.TablaEmpleados.Remove(login);
         }
 
         /// <summary>
@@ -100,25 +104,22 @@ namespace Persistencia
         /// <pos>Devuelve una lista con todas las instancias de Profesor existentes (vacía si no hay ninguno).</pos>
         public List<Profesor> ReadAllProfesores()
         {
-            List<Profesor> lista = new List<Profesor>();
-            foreach (EmpleadoDato td in BD.TablaTrabajadores)
-            {
-                if (td is ProfesorDato)
-                    lista.Add((Profesor)transformadores.ATrabajador(td));
-            }
-            return lista;
+            return BD.TablaEmpleados
+                     .OfType<ProfesorDato>()
+                     .Select(pd => (Profesor)transformadores.AEmpleado(pd))
+                     .ToList();
         }
 
         /// <summary>
         /// Inserta un nuevo alumno en la tabla de alumnos.
         /// </summary>
         /// <param name="a">Instancia de Alumno del modelo de dominio que se desea almacenar.</param>
-        /// <pre>El parámetro a no debe ser null y su CodigoAlumno no debe existir previamente en BD.TablaAlumno.</pre>
-        /// <pos>El alumno queda transformado a AlumnoDato y almacenado en BD.TablaAlumno.</pos>
+        /// <pre>El parámetro a no debe ser null y su CodigoAlumno no debe existir previamente en BD.TablaAlumnos.</pre>
+        /// <pos>El alumno queda transformado a AlumnoDato y almacenado en BD.TablaAlumnos.</pos>
         public void Create(Alumno a)
         {
             if (a == null) throw new ArgumentNullException(nameof(a));
-            BD.TablaAlumno.Add(transformadores.AAlumnoDato(a));
+            BD.TablaAlumnos.Add(transformadores.AAlumnoDato(a));
         }
 
         /// <summary>
@@ -129,9 +130,9 @@ namespace Persistencia
         /// <pos>Devuelve la instancia de Alumno correspondiente si existe; en caso contrario, devuelve null.</pos>
         public Alumno ReadAlumno(string codigoAlumno)
         {
-            if (!BD.TablaAlumno.Contains(codigoAlumno))
+            if (string.IsNullOrWhiteSpace(codigoAlumno) || !BD.TablaAlumnos.Contains(codigoAlumno))
                 return null;
-            return transformadores.AAlumno(BD.TablaAlumno[codigoAlumno]);
+            return transformadores.AAlumno(BD.TablaAlumnos[codigoAlumno]);
         }
 
         /// <summary>
@@ -139,32 +140,29 @@ namespace Persistencia
         /// </summary>
         /// <param name="dni">Documento Nacional de Identidad a buscar.</param>
         /// <pre>El parámetro dni debe estar inicializado.</pre>
-        /// <pos>Devuelve true si existe un alumno con ese DNI en BD.TablaAlumno; false en caso contrario.</pos>
+        /// <pos>Devuelve true si existe un alumno con ese DNI en BD.TablaAlumnos; false en caso contrario.</pos>
         public bool ExisteAlumnoPorDni(string dni)
         {
-            foreach (AlumnoDato ad in BD.TablaAlumno)
-            {
-                if (ad.Dni == dni)
-                    return true;
-            }
-            return false;
+            if (string.IsNullOrWhiteSpace(dni))
+                return false;
+
+            return BD.TablaAlumnos.Any(ad => ad.Dni == dni);
         }
 
         /// <summary>
-        /// Actualiza los datos de un alumno existente en la base de datos.
+        /// Actualiza los datos mutables de un alumno existente en la base de datos, manteniendo inmutables su código y DNI.
         /// </summary>
         /// <param name="a">Instancia de Alumno con los datos modificados.</param>
-        /// <pre>El parámetro a no debe ser null y debe existir previamente un registro con a.CodigoAlumno en BD.TablaAlumno.</pre>
-        /// <pos>El nombre y el DNI del alumno quedan actualizados en BD.TablaAlumno.</pos>
+        /// <pre>El parámetro a no debe ser null y debe existir previamente un registro con a.CodigoAlumno en BD.TablaAlumnos.</pre>
+        /// <pos>El nombre del alumno queda actualizado en BD.TablaAlumnos.</pos>
         public void Update(Alumno a)
         {
             if (a == null) throw new ArgumentNullException(nameof(a));
-            if (!BD.TablaAlumno.Contains(a.CodigoAlumno))
+            if (!BD.TablaAlumnos.Contains(a.CodigoAlumno))
                 throw new InvalidOperationException("El alumno no existe.");
 
-            AlumnoDato ad = BD.TablaAlumno[a.CodigoAlumno];
+            AlumnoDato ad = BD.TablaAlumnos[a.CodigoAlumno];
             ad.Nombre = a.Nombre;
-            ad.Dni = a.Dni;
         }
 
         /// <summary>
@@ -172,9 +170,12 @@ namespace Persistencia
         /// </summary>
         /// <param name="codigoAlumno">Código único del alumno a eliminar.</param>
         /// <pre>El parámetro codigoAlumno debe estar inicializado.</pre>
-        /// <pos>El alumno queda eliminado de BD.TablaAlumno y sus matrículas son eliminadas de BD.TablaMatriculado.</pos>
+        /// <pos>El alumno queda eliminado de BD.TablaAlumnos y sus matrículas son eliminadas de BD.TablaMatriculado.</pos>
         public void DeleteAlumno(string codigoAlumno)
         {
+            if (string.IsNullOrWhiteSpace(codigoAlumno))
+                return;
+
             List<string> clavesMatricula = new List<string>();
             foreach (MatriculadoDato mat in BD.TablaMatriculado)
             {
@@ -184,7 +185,8 @@ namespace Persistencia
             foreach (string clave in clavesMatricula)
                 BD.TablaMatriculado.Remove(clave);
 
-            BD.TablaAlumno.Remove(codigoAlumno);
+            if (BD.TablaAlumnos.Contains(codigoAlumno))
+                BD.TablaAlumnos.Remove(codigoAlumno);
         }
 
         /// <summary>
@@ -195,7 +197,7 @@ namespace Persistencia
         public List<Alumno> ReadAllAlumnos()
         {
             List<Alumno> lista = new List<Alumno>();
-            foreach (AlumnoDato ad in BD.TablaAlumno)
+            foreach (AlumnoDato ad in BD.TablaAlumnos)
                 lista.Add(transformadores.AAlumno(ad));
             return lista;
         }
@@ -224,7 +226,7 @@ namespace Persistencia
         /// <pos>Devuelve el objeto Curso completamente cargado si existe; en caso contrario, devuelve null.</pos>
         public Curso ReadCurso(string codigoCurso)
         {
-            if (!BD.TablaCursos.Contains(codigoCurso))
+            if (string.IsNullOrWhiteSpace(codigoCurso) || !BD.TablaCursos.Contains(codigoCurso))
                 return null;
 
             CursoDato cd = BD.TablaCursos[codigoCurso];
@@ -234,15 +236,10 @@ namespace Persistencia
             if (gestor == null || profesores.Count == 0)
                 throw new InvalidOperationException("Inconsistencia de datos: el curso no tiene gestor o profesor inicial.");
 
-            Curso curso = new Curso(cd.Id, cd.Titulo, cd.NumeroHoras, Convert.ToDouble(cd.Precio), gestor, profesores[0]);
+            Curso curso = new Curso(cd.Id, cd.Titulo, cd.NumeroHoras, cd.Precio, gestor, profesores[0], cd.Habilitado);
 
             for (int i = 1; i < profesores.Count; i++)
                 curso.AsignarProfesor(profesores[i]);
-
-            if (cd.Habilitado && !curso.Habilitado)
-                curso.Habilitar(gestor);
-            else if (!cd.Habilitado && curso.Habilitado)
-                curso.Deshabilitar(gestor);
 
             foreach (Alumno alumno in ReadAlumnosDeCurso(codigoCurso))
                 curso.MatricularAlumno(alumno);
@@ -268,7 +265,7 @@ namespace Persistencia
             CursoDato cd = BD.TablaCursos[c.Codigo];
             cd.Titulo = c.Titulo;
             cd.NumeroHoras = c.NumeroHoras;
-            cd.Precio = Convert.ToDecimal(c.Precio);
+            cd.Precio = c.Precio;
             cd.Habilitado = c.Habilitado;
         }
 
@@ -280,6 +277,9 @@ namespace Persistencia
         /// <pos>El curso y todos sus registros dependientes quedan borrados de las tablas correspondientes.</pos>
         public void DeleteCurso(string codigoCurso)
         {
+            if (string.IsNullOrWhiteSpace(codigoCurso))
+                return;
+
             List<string> clavesMat = new List<string>();
             foreach (MaterialDato md in BD.TablaMateriales)
                 if (md.CodigoCurso == codigoCurso) clavesMat.Add(md.Id);
@@ -300,7 +300,8 @@ namespace Persistencia
                 if (mat.CodigoCurso == codigoCurso) clavesMatric.Add(mat.Id);
             foreach (string clave in clavesMatric) BD.TablaMatriculado.Remove(clave);
 
-            BD.TablaCursos.Remove(codigoCurso);
+            if (BD.TablaCursos.Contains(codigoCurso))
+                BD.TablaCursos.Remove(codigoCurso);
         }
 
         /// <summary>
@@ -340,7 +341,8 @@ namespace Persistencia
         public void DesasignarProfesorDeCurso(string loginProfesor, string codigoCurso)
         {
             string clave = ImparteDato.GenerarClave(loginProfesor, codigoCurso);
-            BD.TablaImparte.Remove(clave);
+            if (BD.TablaImparte.Contains(clave))
+                BD.TablaImparte.Remove(clave);
         }
 
         /// <summary>
@@ -352,6 +354,9 @@ namespace Persistencia
         public List<Curso> ReadCursosDeProfesor(string loginProfesor)
         {
             List<Curso> lista = new List<Curso>();
+            if (string.IsNullOrWhiteSpace(loginProfesor))
+                return lista;
+
             foreach (ImparteDato imp in BD.TablaImparte)
             {
                 if (imp.LoginProfesor == loginProfesor)
@@ -387,7 +392,8 @@ namespace Persistencia
         public void DesmatricularAlumnoDeCurso(string codigoAlumno, string codigoCurso)
         {
             string clave = MatriculadoDato.GenerarClave(codigoAlumno, codigoCurso);
-            BD.TablaMatriculado.Remove(clave);
+            if (BD.TablaMatriculado.Contains(clave))
+                BD.TablaMatriculado.Remove(clave);
         }
 
         /// <summary>
@@ -399,6 +405,9 @@ namespace Persistencia
         public List<Curso> ReadCursosDeAlumno(string codigoAlumno)
         {
             List<Curso> lista = new List<Curso>();
+            if (string.IsNullOrWhiteSpace(codigoAlumno))
+                return lista;
+
             foreach (MatriculadoDato mat in BD.TablaMatriculado)
             {
                 if (mat.CodigoAlumno == codigoAlumno)
@@ -410,148 +419,52 @@ namespace Persistencia
             return lista;
         }
 
-        /// <summary>
-        /// Inserta un nuevo capítulo asociado a un curso en la tabla de capítulos.
-        /// </summary>
-        /// <param name="codigoCurso">Código del curso al que pertenece el capítulo.</param>
-        /// <param name="cap">Instancia de Capitulo que se desea almacenar.</param>
-        /// <pre>El curso debe existir, cap no debe ser null y la clave compuesta (codigoCurso#cap.Numero) no debe existir en BD.TablaCapitulos.</pre>
-        /// <pos>El capítulo queda transformado a CapituloDato y almacenado en BD.TablaCapitulos.</pos>
         public void CreateCapitulo(string codigoCurso, Capitulo cap)
         {
-            if (cap == null) throw new ArgumentNullException(nameof(cap));
-            BD.TablaCapitulos.Add(transformadores.ACapituloDato(codigoCurso, cap));
+            throw new NotImplementedException();
+        }
+
+        public List<Capitulo> ReadCapitulosDeCurso(string codigoCurso)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void UpdateCapitulo(string codigoCurso, Capitulo cap)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void DeleteCapitulo(string codigoCurso, int numeroCapitulo)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void CreateMaterial(string codigoCurso, int numeroCapitulo, Material m)
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<Material> ReadMaterialesDeCapitulo(string codigoCurso, int numeroCapitulo)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void UpdateMaterial(string codigoCurso, int numeroCapitulo, Material m)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void DeleteMaterial(string codigoCurso, int numeroCapitulo, string nombreArchivo)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>
-        /// Recupera todos los capítulos de un curso ordenados por su número, incluyendo sus materiales asociados.
+        /// Recupera todos los profesores asignados a un curso concreto a partir de la relación Imparte.
         /// </summary>
         /// <param name="codigoCurso">Código identificador del curso.</param>
         /// <pre>El parámetro codigoCurso debe estar inicializado.</pre>
-        /// <pos>Devuelve la lista ordenada de objetos Capitulo pertenecientes al curso con sus materiales cargados.</pos>
-        public List<Capitulo> ReadCapitulosDeCurso(string codigoCurso)
-        {
-            List<Capitulo> lista = new List<Capitulo>();
-            foreach (CapituloDato cd in BD.TablaCapitulos)
-            {
-                if (cd.CodigoCurso == codigoCurso)
-                {
-                    Capitulo cap = transformadores.ACapitulo(cd);
-                    foreach (Material m in ReadMaterialesDeCapitulo(codigoCurso, cap.Numero))
-                        cap.AgregarMaterial(m);
-                    lista.Add(cap);
-                }
-            }
-            lista.Sort();
-            return lista;
-        }
-
-        /// <summary>
-        /// Actualiza el título de un capítulo existente perteneciente a un curso.
-        /// </summary>
-        /// <param name="codigoCurso">Código del curso al que pertenece el capítulo.</param>
-        /// <param name="cap">Instancia de Capitulo con los datos actualizados.</param>
-        /// <pre>cap no debe ser null y el capítulo debe existir previamente en BD.TablaCapitulos.</pre>
-        /// <pos>El título del capítulo queda actualizado en BD.TablaCapitulos.</pos>
-        public void UpdateCapitulo(string codigoCurso, Capitulo cap)
-        {
-            if (cap == null) throw new ArgumentNullException(nameof(cap));
-            string clave = CapituloDato.GenerarClave(codigoCurso, cap.Numero);
-            if (!BD.TablaCapitulos.Contains(clave))
-                throw new InvalidOperationException("El capítulo no existe.");
-
-            BD.TablaCapitulos[clave].Titulo = cap.Titulo;
-        }
-
-        /// <summary>
-        /// Elimina un capítulo y todos sus materiales asociados de un curso.
-        /// </summary>
-        /// <param name="codigoCurso">Código del curso al que pertenece el capítulo.</param>
-        /// <param name="numeroCapitulo">Número identificador del capítulo a eliminar.</param>
-        /// <pre>codigoCurso debe estar inicializado y numeroCapitulo debe corresponder al capítulo a borrar.</pre>
-        /// <pos>El capítulo queda eliminado de BD.TablaCapitulos y sus materiales asociados de BD.TablaMateriales.</pos>
-        public void DeleteCapitulo(string codigoCurso, int numeroCapitulo)
-        {
-            List<string> clavesMat = new List<string>();
-            foreach (MaterialDato md in BD.TablaMateriales)
-            {
-                if (md.CodigoCurso == codigoCurso && md.NumeroCapitulo == numeroCapitulo)
-                    clavesMat.Add(md.Id);
-            }
-            foreach (string clave in clavesMat)
-                BD.TablaMateriales.Remove(clave);
-
-            string claveCap = CapituloDato.GenerarClave(codigoCurso, numeroCapitulo);
-            BD.TablaCapitulos.Remove(claveCap);
-        }
-
-        /// <summary>
-        /// Inserta un nuevo material didáctico asociado a un capítulo de un curso.
-        /// </summary>
-        /// <param name="codigoCurso">Código del curso al que pertenece el capítulo.</param>
-        /// <param name="numeroCapitulo">Número del capítulo destino.</param>
-        /// <param name="m">Instancia de Material a almacenar.</param>
-        /// <pre>El capítulo debe existir, m no debe ser null y la clave compuesta (codigoCurso#numeroCapitulo#m.NombreArchivo) no debe existir previamente.</pre>
-        /// <pos>El material queda transformado a MaterialDato y almacenado en BD.TablaMateriales.</pos>
-        public void CreateMaterial(string codigoCurso, int numeroCapitulo, Material m)
-        {
-            if (m == null) throw new ArgumentNullException(nameof(m));
-            BD.TablaMateriales.Add(transformadores.AMaterialDato(codigoCurso, numeroCapitulo, m));
-        }
-
-        /// <summary>
-        /// Recupera todos los materiales asociados a un capítulo concreto de un curso.
-        /// </summary>
-        /// <param name="codigoCurso">Código del curso.</param>
-        /// <param name="numeroCapitulo">Número del capítulo.</param>
-        /// <pre>codigoCurso debe estar inicializado.</pre>
-        /// <pos>Devuelve la lista de objetos Material pertenecientes al capítulo indicado.</pos>
-        public List<Material> ReadMaterialesDeCapitulo(string codigoCurso, int numeroCapitulo)
-        {
-            List<Material> lista = new List<Material>();
-            foreach (MaterialDato md in BD.TablaMateriales)
-            {
-                if (md.CodigoCurso == codigoCurso && md.NumeroCapitulo == numeroCapitulo)
-                    lista.Add(transformadores.AMaterial(md));
-            }
-            return lista;
-        }
-
-        /// <summary>
-        /// Actualiza los atributos de un material existente identificado por su clave compuesta.
-        /// </summary>
-        /// <param name="codigoCurso">Código del curso al que pertenece el material.</param>
-        /// <param name="numeroCapitulo">Número del capítulo al que pertenece el material.</param>
-        /// <param name="m">Instancia de Material con los datos modificados.</param>
-        /// <pre>m no debe ser null y el material debe existir previamente en BD.TablaMateriales.</pre>
-        /// <pos>La descripción, la disponibilidad y el formato del material quedan actualizados en BD.TablaMateriales.</pos>
-        public void UpdateMaterial(string codigoCurso, int numeroCapitulo, Material m)
-        {
-            if (m == null) throw new ArgumentNullException(nameof(m));
-            string clave = MaterialDato.GenerarClave(codigoCurso, numeroCapitulo, m.NombreArchivo);
-            if (!BD.TablaMateriales.Contains(clave))
-                throw new InvalidOperationException("El material no existe.");
-
-            MaterialDato md = BD.TablaMateriales[clave];
-            md.Descripcion = m.Descripcion;
-            md.Disponible = m.Disponible;
-            md.Formato = m.Formato;
-        }
-
-        /// <summary>
-        /// Elimina un material didáctico de un capítulo mediante su clave compuesta.
-        /// </summary>
-        /// <param name="codigoCurso">Código del curso al que pertenece el material.</param>
-        /// <param name="numeroCapitulo">Número del capítulo al que pertenece el material.</param>
-        /// <param name="nombreArchivo">Nombre del archivo del material a eliminar.</param>
-        /// <pre>codigoCurso y nombreArchivo deben estar inicializados.</pre>
-        /// <pos>El material queda eliminado de BD.TablaMateriales.</pos>
-        public void DeleteMaterial(string codigoCurso, int numeroCapitulo, string nombreArchivo)
-        {
-            string clave = MaterialDato.GenerarClave(codigoCurso, numeroCapitulo, nombreArchivo);
-            BD.TablaMateriales.Remove(clave);
-        }
-
+        /// <pos>Devuelve una lista con las instancias de Profesor que imparten el curso indicado.</pos>
         private List<Profesor> ReadProfesoresDeCurso(string codigoCurso)
         {
             List<Profesor> lista = new List<Profesor>();
@@ -566,6 +479,12 @@ namespace Persistencia
             return lista;
         }
 
+        /// <summary>
+        /// Recupera todos los alumnos matriculados en un curso concreto a partir de la relación Matriculado.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador del curso.</param>
+        /// <pre>El parámetro codigoCurso debe estar inicializado.</pre>
+        /// <pos>Devuelve una lista con las instancias de Alumno matriculadas en el curso indicado.</pos>
         private List<Alumno> ReadAlumnosDeCurso(string codigoCurso)
         {
             List<Alumno> lista = new List<Alumno>();
@@ -581,3 +500,5 @@ namespace Persistencia
         }
     }
 }
+
+      

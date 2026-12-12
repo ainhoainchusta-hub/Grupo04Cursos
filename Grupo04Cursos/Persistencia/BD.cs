@@ -5,8 +5,8 @@
     /// </summary>
     internal class BD
     {
-        private static Tabla<string, EmpleadoDato> tablaTrabajadores;
-        private static Tabla<string, AlumnoDato> tablaAlumno;
+        private static Tabla<string, EmpleadoDato> tablaEmpleados;
+        private static Tabla<string, AlumnoDato> tablaAlumnos;
         private static Tabla<string, CursoDato> tablaCursos;
         private static Tabla<string, CapituloDato> tablaCapitulos;
         private static Tabla<string, MaterialDato> tablaMateriales;
@@ -14,19 +14,17 @@
         private static Tabla<string, MatriculadoDato> tablaMatriculado;
 
         /// <summary>
-        /// Obtiene la tabla en memoria que almacena los trabajadores (gestores y profesores) indexados por su login.
+        /// Obtiene la tabla en memoria que almacena los empleados (gestores y profesores) indexados por su login.
         /// </summary>
         /// <pre>Ninguna; si la tabla no ha sido creada todavía, se inicializa automáticamente al acceder a la propiedad.</pre>
-        /// <pos>Devuelve la instancia única de Tabla&lt;string, TrabajadorDato&gt; inicializada y no nula.</pos>
-        internal static Tabla<string, EmpleadoDato> TablaTrabajadores
+        /// <pos>Devuelve la instancia única de Tabla&lt;string, EmpleadoDato&gt; inicializada y no nula.</pos>
+        internal static Tabla<string, EmpleadoDato> TablaEmpleados
         {
             get
             {
-                if (tablaTrabajadores == null)
-                {
-                    tablaTrabajadores = new Tabla<string, EmpleadoDato>();
-                }
-                return tablaTrabajadores;
+                if (tablaEmpleados == null)
+                    tablaEmpleados = new Tabla<string, EmpleadoDato>();
+                return tablaEmpleados;
             }
         }
 
@@ -35,15 +33,13 @@
         /// </summary>
         /// <pre>Ninguna; si la tabla no ha sido creada todavía, se inicializa automáticamente al acceder a la propiedad.</pre>
         /// <pos>Devuelve la instancia única de Tabla&lt;string, AlumnoDato&gt; inicializada y no nula.</pos>
-        internal static Tabla<string, AlumnoDato> TablaAlumno
+        internal static Tabla<string, AlumnoDato> TablaAlumnos
         {
             get
             {
-                if (tablaAlumno == null)
-                {
-                    tablaAlumno = new Tabla<string, AlumnoDato>();
-                }
-                return tablaAlumno;
+                if (tablaAlumnos == null)
+                    tablaAlumnos = new Tabla<string, AlumnoDato>();
+                return tablaAlumnos;
             }
         }
 
@@ -57,9 +53,7 @@
             get
             {
                 if (tablaCursos == null)
-                {
                     tablaCursos = new Tabla<string, CursoDato>();
-                }
                 return tablaCursos;
             }
         }
@@ -74,9 +68,7 @@
             get
             {
                 if (tablaCapitulos == null)
-                {
                     tablaCapitulos = new Tabla<string, CapituloDato>();
-                }
                 return tablaCapitulos;
             }
         }
@@ -91,9 +83,7 @@
             get
             {
                 if (tablaMateriales == null)
-                {
                     tablaMateriales = new Tabla<string, MaterialDato>();
-                }
                 return tablaMateriales;
             }
         }
@@ -108,9 +98,7 @@
             get
             {
                 if (tablaImparte == null)
-                {
                     tablaImparte = new Tabla<string, ImparteDato>();
-                }
                 return tablaImparte;
             }
         }
@@ -125,9 +113,7 @@
             get
             {
                 if (tablaMatriculado == null)
-                {
                     tablaMatriculado = new Tabla<string, MatriculadoDato>();
-                }
                 return tablaMatriculado;
             }
         }

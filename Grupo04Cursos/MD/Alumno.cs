@@ -44,8 +44,17 @@ namespace MD
         /// Obtiene o establece el nombre completo del alumno.
         /// </summary>
         /// <pre>Al asignar un nuevo valor, este debe estar inicializado y no ser vacío.</pre>
-        /// <pos>Devuelve o actualiza el nombre del alumno.</pos>
-        public string Nombre { get { return this.nombre; } set { this.nombre = value; } }
+        /// <pos>Devuelve o actualiza el nombre del alumno; si es nulo o vacío lanza ArgumentException.</pos>
+        public string Nombre
+        {
+            get { return this.nombre; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("El nombre del alumno no puede estar vacío.", nameof(value));
+                this.nombre = value;
+            }
+        }
 
         /// <summary>
         /// Obtiene el Documento Nacional de Identidad del alumno.

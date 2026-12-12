@@ -46,53 +46,53 @@ namespace Persistencia
         }
 
         /// <summary>
-        /// Convierte un objeto Trabajador (Gestor o Profesor) del Modelo de Dominio en su entidad TrabajadorDato correspondiente.
+        /// Convierte un objeto Empleado (Gestor o Profesor) del Modelo de Dominio en su entidad EmpleadoDato correspondiente.
         /// </summary>
-        /// <param name="t">Instancia de Trabajador (Gestor o Profesor) a transformar.</param>
-        /// <pre>El parámetro t debe ser null, o bien una instancia concreta de Gestor o Profesor.</pre>
-        /// <pos>Devuelve ProfesorDato o GestorDato según el tipo de t, o null si t es null; lanza InvalidOperationException si el subtipo no está soportado.</pos>
-        internal EmpleadoDato ATrabajadorDato(Empleado t)
+        /// <param name="e">Instancia de Empleado (Gestor o Profesor) a transformar.</param>
+        /// <pre>El parámetro e debe ser null, o bien una instancia concreta de Gestor o Profesor.</pre>
+        /// <pos>Devuelve ProfesorDato o GestorDato según el tipo de e, o null si e es null; lanza InvalidOperationException si el subtipo no está soportado.</pos>
+        internal EmpleadoDato AEmpleadoDato(Empleado e)
         {
-            if (t == null)
+            if (e == null)
                 return null;
 
-            if (t is Profesor)
+            if (e is Profesor)
             {
-                Profesor p = (Profesor)t;
+                Profesor p = (Profesor)e;
                 return new ProfesorDato(p.Login, p.Contrasena, p.Nombre, p.Nss, p.Especialidad);
             }
-            if (t is Gestor)
+            if (e is Gestor)
             {
-                Gestor g = (Gestor)t;
+                Gestor g = (Gestor)e;
                 return new GestorDato(g.Login, g.Contrasena, g.Nombre);
             }
 
-            throw new InvalidOperationException("Tipo de trabajador no soportado.");
+            throw new InvalidOperationException("Tipo de empleado no soportado.");
         }
 
         /// <summary>
-        /// Convierte una entidad TrabajadorDato (GestorDato o ProfesorDato) en su objeto Trabajador del Modelo de Dominio.
+        /// Convierte una entidad EmpleadoDato (GestorDato o ProfesorDato) en su objeto Empleado del Modelo de Dominio.
         /// </summary>
-        /// <param name="td">Instancia de TrabajadorDato a transformar.</param>
-        /// <pre>El parámetro td debe ser null, o bien una instancia concreta de GestorDato o ProfesorDato.</pre>
-        /// <pos>Devuelve Profesor o Gestor según el tipo de td, o null si td es null; lanza InvalidOperationException si el subtipo no está soportado.</pos>
-        internal Empleado ATrabajador(EmpleadoDato td)
+        /// <param name="ed">Instancia de EmpleadoDato a transformar.</param>
+        /// <pre>El parámetro ed debe ser null, o bien una instancia concreta de GestorDato o ProfesorDato.</pre>
+        /// <pos>Devuelve Profesor o Gestor según el tipo de ed, o null si ed es null; lanza InvalidOperationException si el subtipo no está soportado.</pos>
+        internal Empleado AEmpleado(EmpleadoDato ed)
         {
-            if (td == null)
+            if (ed == null)
                 return null;
 
-            if (td is ProfesorDato)
+            if (ed is ProfesorDato)
             {
-                ProfesorDato pd = (ProfesorDato)td;
+                ProfesorDato pd = (ProfesorDato)ed;
                 return new Profesor(pd.Id, pd.Psw, pd.Nombre, pd.Nss, pd.Especialidad);
             }
-            if (td is GestorDato)
+            if (ed is GestorDato)
             {
-                GestorDato gd = (GestorDato)td;
+                GestorDato gd = (GestorDato)ed;
                 return new Gestor(gd.Id, gd.Psw, gd.Nombre);
             }
 
-            throw new InvalidOperationException("Tipo de trabajador dato no soportado.");
+            throw new InvalidOperationException("Tipo de empleado dato no soportado.");
         }
 
         /// <summary>
@@ -110,7 +110,7 @@ namespace Persistencia
                 c.Codigo,
                 c.Titulo,
                 c.NumeroHoras,
-                Convert.ToDecimal(c.Precio),
+                c.Precio,
                 c.Habilitado,
                 c.GestorResponsable.Login);
         }

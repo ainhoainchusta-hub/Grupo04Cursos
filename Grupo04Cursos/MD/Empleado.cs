@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Runtime.CompilerServices;
+
+[assembly: InternalsVisibleTo("Persistencia")]
 
 namespace MD
 {
@@ -41,18 +44,27 @@ namespace MD
         public string Login { get { return this.login; } }
 
         /// <summary>
-        /// Obtiene o establece la contraseña de acceso del empleado.
+        /// Obtiene de forma interna la contraseña del empleado exclusivamente para la capa de Persistencia.
         /// </summary>
-        /// <pre>Al asignar un nuevo valor, este debe estar inicializado y no ser vacío.</pre>
-        /// <pos>Devuelve o actualiza la contraseña almacenada del empleado.</pos>
-        public string Contrasena { get { return this.contrasena; } set { this.contrasena = value; } }
+        /// <pre>La instancia de Empleado debe estar inicializada.</pre>
+        /// <pos>Devuelve la contraseña almacenada del empleado.</pos>
+        internal string Contrasena { get { return this.contrasena; } }
 
         /// <summary>
         /// Obtiene o establece el nombre completo del empleado.
         /// </summary>
         /// <pre>Al asignar un nuevo valor, este debe estar inicializado y no ser vacío.</pre>
-        /// <pos>Devuelve o actualiza el nombre del empleado.</pos>
-        public string Nombre { get { return this.nombre; } set { this.nombre = value; } }
+        /// <pos>Devuelve o actualiza el nombre del empleado; si es nulo o vacío lanza ArgumentException.</pos>
+        public string Nombre
+        {
+            get { return this.nombre; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("El nombre no puede estar vacío.", nameof(value));
+                this.nombre = value;
+            }
+        }
 
         /// <summary>
         /// Comprueba si la contraseña proporcionada coincide con la contraseña del empleado.
