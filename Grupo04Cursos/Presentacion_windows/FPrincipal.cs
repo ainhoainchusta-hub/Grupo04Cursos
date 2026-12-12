@@ -70,9 +70,15 @@ namespace Presentacion_windows
             CambioUsuarioSolicitado = true;
             this.Close();
         }
+
+        public bool CambioUsuarioSolicitado
+        {
+            get;
+            private set;
+        }
         protected void anadirOpcionAlumno(string nombre)
         {
-            alumnoToolStripMenuItem.DropDownItems.Add(new ToolStripMenuItem(nombre, null, manejador));
+            alumnoToolStripMenuItem.DropDownItems.Add(new ToolStripMenuItem(nombre));
         }
 
         protected void anadirOpcionCursos(string nombre)

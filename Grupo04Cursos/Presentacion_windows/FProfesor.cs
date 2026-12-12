@@ -6,9 +6,9 @@ namespace Presentacion_windows
 {
     public partial class FProfesor : FPrincipal
     {
-        public FProfesor() : this(null)
+        public FProfesor() 
         {
-            
+            InitializeComponent();
         }
 
         public FProfesor(LNP ln) : base(ln)

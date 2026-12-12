@@ -43,14 +43,23 @@ namespace Presentacion_windows
                 empleadoA = ln.autenticar(textBox1.Text, textBox2.Text);
                 if (radioButton1.Checked && empleadoA is Gestor)
                 {
-                    
+                    FGestor formulario = new FGestor((LNG)ln);
+                    this.Hide();
+                    formulario.ShowDialog();
+                    this.Show();
                 } else if (radioButton2.Checked && empleadoA is Profesor)
                 {
-                    
+                    FProfesor formulario = new FProfesor((LNP)ln);
+                    this.Hide();
+                    formulario.ShowDialog();
+                    this.Show();
                 }
                 else
                 {
-                    
+                    MessageBox.Show("El usuario no corresponde con el tipo seleccionado.",
+                        "Error de autenticación",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
                 }
             } catch (InvalidOperationException ex) {
                 MessageBox.Show(ex.Message, "Error de autenticación");

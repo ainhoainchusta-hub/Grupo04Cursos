@@ -100,16 +100,12 @@
     <Compile Include="FSeleccionCombo.Designer.cs">
       <DependentUpon>FSeleccionCombo.cs</DependentUpon>
     </Compile>
-    <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="FAlumno.resx">
       <DependentUpon>FAlumno.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FClave.resx">
       <DependentUpon>FClave.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FGestor.resx">
-      <DependentUpon>FGestor.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FListadoOrdenadoAlumnos.resx">
       <DependentUpon>FListadoOrdenadoAlumnos.cs</DependentUpon>
@@ -160,10 +156,6 @@
     <ProjectReference Include="..\MD\MD.csproj">
       <Project>{180fb007-d49a-4a2d-af7c-92824ae4986d}</Project>
       <Name>MD</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Persistencia\Persistencia.csproj">
-      <Project>{6afda4b3-7977-4e69-b35f-7c329305074d}</Project>
-      <Name>Persistencia</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
