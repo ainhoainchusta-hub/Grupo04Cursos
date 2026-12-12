@@ -46,6 +46,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FClave.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FClave.Designer.cs">
+      <DependentUpon>FClave.cs</DependentUpon>
+    </Compile>
     <Compile Include="FGestor.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -72,6 +78,9 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="FClave.resx">
+      <DependentUpon>FClave.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FGestor.resx">
       <DependentUpon>FGestor.cs</DependentUpon>
     </EmbeddedResource>
@@ -104,6 +113,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\ILN\ILN.csproj">
+      <Project>{a58a939c-0e71-4c8c-b32f-131ebf023d20}</Project>
+      <Name>ILN</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LN\LN.csproj">
       <Project>{51cfec98-0ef0-49ac-91a9-b11b386b3cc2}</Project>
       <Name>LN</Name>
@@ -111,6 +124,10 @@
     <ProjectReference Include="..\MD\MD.csproj">
       <Project>{180fb007-d49a-4a2d-af7c-92824ae4986d}</Project>
       <Name>MD</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Persistencia\Persistencia.csproj">
+      <Project>{6afda4b3-7977-4e69-b35f-7c329305074d}</Project>
+      <Name>Persistencia</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

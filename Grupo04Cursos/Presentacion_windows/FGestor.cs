@@ -6,9 +6,9 @@ namespace Presentacion_windows
 {
     public partial class FGestor : FPrincipal
     {
-        public FGestor() : this(null)
+        public FGestor()
         {
-            
+            InitializeComponent();
         }
 
         public FGestor(LNG ln) : base(ln)

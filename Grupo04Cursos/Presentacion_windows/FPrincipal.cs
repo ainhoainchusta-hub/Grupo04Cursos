@@ -67,16 +67,17 @@ namespace Presentacion_windows
 
         private void cambioDeUsuarioToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            CambioUsuarioSolicitado = true;
+            this.Close();
         }
         protected void anadirOpcionAlumno(string nombre)
         {
-            alumnoToolStripMenuItem.DropDownItems.Add(nombre);
+            alumnoToolStripMenuItem.DropDownItems.Add(new ToolStripMenuItem(nombre, null, manejador));
         }
 
         protected void anadirOpcionCursos(string nombre)
         {
-            cursosToolStripMenuItem.DropDownItems.Add(nombre);
+            cursosToolStripMenuItem.DropDownItems.Add(new ToolStripMenuItem(nombre));
         }
         protected void anadirMenu(ToolStripMenuItem menu)
         {
