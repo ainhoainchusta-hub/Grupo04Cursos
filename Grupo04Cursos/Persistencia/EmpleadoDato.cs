@@ -6,12 +6,12 @@ using System.Threading.Tasks;
 
 namespace Persistencia
 {
-    internal class TrabajadorDato : Entity<String>
+    internal class EmpleadoDato : Entity<String>
     {
         String psw;
         String nombre;
 
-        public TrabajadorDato(String login, String psw, String nombre) : base(login)
+        public EmpleadoDato(String login, String psw, String nombre) : base(login)
         {
             this.psw = psw;
             this.nombre = nombre;

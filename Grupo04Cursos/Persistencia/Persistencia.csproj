@@ -55,7 +55,7 @@
     <Compile Include="ProfesorDato.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tabla.cs" />
-    <Compile Include="TrabajadorDato.cs" />
+    <Compile Include="EmpleadoDato.cs" />
     <Compile Include="Transformadores.cs" />
   </ItemGroup>
   <ItemGroup>

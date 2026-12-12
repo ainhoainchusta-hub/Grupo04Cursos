@@ -5,7 +5,7 @@
     /// </summary>
     internal class BD
     {
-        private static Tabla<string, TrabajadorDato> tablaTrabajadores;
+        private static Tabla<string, EmpleadoDato> tablaTrabajadores;
         private static Tabla<string, AlumnoDato> tablaAlumno;
         private static Tabla<string, CursoDato> tablaCursos;
         private static Tabla<string, CapituloDato> tablaCapitulos;
@@ -18,13 +18,13 @@
         /// </summary>
         /// <pre>Ninguna; si la tabla no ha sido creada todavía, se inicializa automáticamente al acceder a la propiedad.</pre>
         /// <pos>Devuelve la instancia única de Tabla&lt;string, TrabajadorDato&gt; inicializada y no nula.</pos>
-        internal static Tabla<string, TrabajadorDato> TablaTrabajadores
+        internal static Tabla<string, EmpleadoDato> TablaTrabajadores
         {
             get
             {
                 if (tablaTrabajadores == null)
                 {
-                    tablaTrabajadores = new Tabla<string, TrabajadorDato>();
+                    tablaTrabajadores = new Tabla<string, EmpleadoDato>();
                 }
                 return tablaTrabajadores;
             }

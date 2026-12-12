@@ -5,7 +5,7 @@ namespace Persistencia
     /// <summary>
     /// Representa la entidad de persistencia correspondiente a un Gestor, derivada de TrabajadorDato.
     /// </summary>
-    internal class GestorDato : TrabajadorDato
+    internal class GestorDato : EmpleadoDato
     {
         /// <summary>
         /// Inicializa una nueva instancia de GestorDato con sus datos básicos de acceso e identificación.

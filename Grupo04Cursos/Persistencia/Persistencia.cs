@@ -44,7 +44,7 @@ namespace Persistencia
         /// <pos>Devuelve true si existe un profesor con ese NSS en BD.TablaTrabajadores; false en caso contrario.</pos>
         public bool ExisteProfesorPorNss(string nss)
         {
-            foreach (TrabajadorDato td in BD.TablaTrabajadores)
+            foreach (EmpleadoDato td in BD.TablaTrabajadores)
             {
                 ProfesorDato pd = td as ProfesorDato;
                 if (pd != null && pd.Nss == nss)
@@ -65,7 +65,7 @@ namespace Persistencia
             if (!BD.TablaTrabajadores.Contains(e.Login))
                 throw new InvalidOperationException("El empleado no existe.");
 
-            TrabajadorDato td = BD.TablaTrabajadores[e.Login];
+            EmpleadoDato td = BD.TablaTrabajadores[e.Login];
             td.Nombre = e.Nombre;
             td.Psw = e.Contrasena;
 
@@ -101,7 +101,7 @@ namespace Persistencia
         public List<Profesor> ReadAllProfesores()
         {
             List<Profesor> lista = new List<Profesor>();
-            foreach (TrabajadorDato td in BD.TablaTrabajadores)
+            foreach (EmpleadoDato td in BD.TablaTrabajadores)
             {
                 if (td is ProfesorDato)
                     lista.Add((Profesor)transformadores.ATrabajador(td));

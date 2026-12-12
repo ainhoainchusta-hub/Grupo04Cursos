@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Persistencia
 {
-    internal class ProfesorDato : TrabajadorDato
+    internal class ProfesorDato : EmpleadoDato
     {
         String nss; //es numerico pero asi no se omite los ceros del principio
         String especialidad;

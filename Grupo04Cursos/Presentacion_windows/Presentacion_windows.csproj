@@ -46,6 +46,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FGestor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FGestor.Designer.cs">
+      <DependentUpon>FGestor.cs</DependentUpon>
+    </Compile>
     <Compile Include="FLogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -57,6 +63,12 @@
     </Compile>
     <Compile Include="FPrincipal.Designer.cs">
       <DependentUpon>FPrincipal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FProfesor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FProfesor.Designer.cs">
+      <DependentUpon>FProfesor.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

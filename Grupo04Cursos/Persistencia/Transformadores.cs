@@ -51,7 +51,7 @@ namespace Persistencia
         /// <param name="t">Instancia de Trabajador (Gestor o Profesor) a transformar.</param>
         /// <pre>El parámetro t debe ser null, o bien una instancia concreta de Gestor o Profesor.</pre>
         /// <pos>Devuelve ProfesorDato o GestorDato según el tipo de t, o null si t es null; lanza InvalidOperationException si el subtipo no está soportado.</pos>
-        internal TrabajadorDato ATrabajadorDato(Empleado t)
+        internal EmpleadoDato ATrabajadorDato(Empleado t)
         {
             if (t == null)
                 return null;
@@ -76,7 +76,7 @@ namespace Persistencia
         /// <param name="td">Instancia de TrabajadorDato a transformar.</param>
         /// <pre>El parámetro td debe ser null, o bien una instancia concreta de GestorDato o ProfesorDato.</pre>
         /// <pos>Devuelve Profesor o Gestor según el tipo de td, o null si td es null; lanza InvalidOperationException si el subtipo no está soportado.</pos>
-        internal Empleado ATrabajador(TrabajadorDato td)
+        internal Empleado ATrabajador(EmpleadoDato td)
         {
             if (td == null)
                 return null;
