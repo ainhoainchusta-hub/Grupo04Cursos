@@ -13,20 +13,15 @@ namespace Presentacion_windows
         private readonly List<Profesor> profesoresSeleccionados = new List<Profesor>();
 
         public Curso CursoDatos { get; private set; }
-        public List<Profesor> ProfesoresSeleccionados
-        {
-            get { return new List<Profesor>(profesoresSeleccionados); }
-        }
-        public bool HabilitadoSeleccionado
-        {
-            get { return rbSi.Checked; }
-        }
+        public List<Profesor> ProfesoresSeleccionados => new List<Profesor>(profesoresSeleccionados);
+        public bool HabilitadoSeleccionado => rbSi.Checked;
 
         public FCurso()
         {
             InitializeComponent();
         }
 
+        // Constructor para ALTA (recibe el código ya validado y la lista de profesores del sistema)
         public FCurso(string codigoCurso, IEnumerable<Profesor> profesoresSistema) : this()
         {
             this.Text = "Alta de curso";
@@ -38,6 +33,7 @@ namespace Presentacion_windows
             this.CancelButton = this.btnCancelar;
         }
 
+        // Constructor para BAJA (esBaja = true) o CONSULTA (esBaja = false)
         public FCurso(Curso curso, bool esBaja) : this()
         {
             this.cursoExistente = curso ?? throw new ArgumentNullException(nameof(curso));
@@ -95,7 +91,7 @@ namespace Presentacion_windows
                 "Nombre:",
                 pendientes.Cast<object>(),
                 "Login",
-                obj => ((Profesor)obj).Nombre + " (" + ((Profesor)obj).Especialidad + ")",
+                obj => $"{((Profesor)obj).Nombre} ({((Profesor)obj).Especialidad})",
                 true))
             {
                 if (fSel.ShowDialog() == DialogResult.OK && fSel.ElementoSeleccionado is Profesor prof)

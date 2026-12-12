@@ -1,12 +1,6 @@
 ﻿using MD;
-using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Presentacion_windows
@@ -22,9 +16,14 @@ namespace Presentacion_windows
 
         public FRecorridoAlumnos(IEnumerable<Alumno> listaAlumnos) : this()
         {
-            this.Text = "Alumnos";
+            this.Text = "Recorrido de Alumnos";
+            this.CancelButton = this.btnCerrar;
+
             bsAlumnos.DataSource = listaAlumnos.ToList();
             bindingNavigator1.BindingSource = bsAlumnos;
+
+            if (bindingNavigator1.AddNewItem != null) bindingNavigator1.AddNewItem.Visible = false;
+            if (bindingNavigator1.DeleteItem != null) bindingNavigator1.DeleteItem.Visible = false;
 
             tbCodigo.DataBindings.Add(new Binding("Text", bsAlumnos, "CodigoAlumno"));
             tbDni.DataBindings.Add(new Binding("Text", bsAlumnos, "Dni"));

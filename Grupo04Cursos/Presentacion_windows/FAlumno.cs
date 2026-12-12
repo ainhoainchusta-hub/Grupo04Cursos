@@ -1,12 +1,5 @@
 ﻿using MD;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Presentacion_windows
@@ -16,6 +9,13 @@ namespace Presentacion_windows
         private readonly Alumno alumnoExistente;
 
         public Alumno AlumnoDatos { get; private set; }
+
+        public FAlumno()
+        {
+            InitializeComponent();
+        }
+
+        // Constructor para ALTA (recibe el código previamente comprobado)
         public FAlumno(string codigoAlumno) : this()
         {
             this.Text = "Alta de alumno";
@@ -25,6 +25,7 @@ namespace Presentacion_windows
             this.CancelButton = this.btnCancelar;
         }
 
+        // Constructor para BAJA (esBaja = true) o CONSULTA (esBaja = false)
         public FAlumno(Alumno alumno, bool esBaja) : this()
         {
             this.alumnoExistente = alumno ?? throw new ArgumentNullException(nameof(alumno));
@@ -51,10 +52,6 @@ namespace Presentacion_windows
                 this.btnAceptar.Visible = false;
                 this.btnCancelar.Text = "Cerrar";
             }
-        }
-        public FAlumno()
-        {
-            InitializeComponent();
         }
 
         private void btnAceptar_Click(object sender, EventArgs e)

@@ -1,11 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Presentacion_windows
@@ -16,6 +9,7 @@ namespace Presentacion_windows
         {
             get { return this.tbClave.Text.Trim(); }
         }
+
         public FClave()
         {
             InitializeComponent();

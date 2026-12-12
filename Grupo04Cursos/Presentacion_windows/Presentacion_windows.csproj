@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -58,12 +58,6 @@
     <Compile Include="FAnadirMaterial.Designer.cs">
       <DependentUpon>FAnadirMaterial.cs</DependentUpon>
     </Compile>
-    <Compile Include="FAsignarProfesorCurso.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FAsignarProfesorCurso.Designer.cs">
-      <DependentUpon>FAsignarProfesorCurso.cs</DependentUpon>
-    </Compile>
     <Compile Include="FClave.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -82,12 +76,6 @@
     <Compile Include="FCurso.Designer.cs">
       <DependentUpon>FCurso.cs</DependentUpon>
     </Compile>
-    <Compile Include="FDatosProfesor.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FDatosProfesor.Designer.cs">
-      <DependentUpon>FDatosProfesor.cs</DependentUpon>
-    </Compile>
     <Compile Include="FFiltrarCursos.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -105,12 +93,6 @@
     </Compile>
     <Compile Include="FListadoOrdenadoAlumnos.Designer.cs">
       <DependentUpon>FListadoOrdenadoAlumnos.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FListadoOrdenadoProfesores.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FListadoOrdenadoProfesores.Designer.cs">
-      <DependentUpon>FListadoOrdenadoProfesores.cs</DependentUpon>
     </Compile>
     <Compile Include="FLogin.cs">
       <SubType>Form</SubType>
@@ -148,12 +130,6 @@
     <Compile Include="FRecorridoAlumnos.Designer.cs">
       <DependentUpon>FRecorridoAlumnos.cs</DependentUpon>
     </Compile>
-    <Compile Include="FRecorridoProfesores.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRecorridoProfesores.Designer.cs">
-      <DependentUpon>FRecorridoProfesores.cs</DependentUpon>
-    </Compile>
     <Compile Include="FSeleccionCombo.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -166,9 +142,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FClave.resx">
       <DependentUpon>FClave.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FCurso.resx">
-      <DependentUpon>FCurso.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FListadoOrdenadoAlumnos.resx">
       <DependentUpon>FListadoOrdenadoAlumnos.cs</DependentUpon>

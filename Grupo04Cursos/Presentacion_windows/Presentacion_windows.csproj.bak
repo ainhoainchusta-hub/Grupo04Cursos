@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{677EB5D8-6CBE-4E03-82A7-C49640C4F74E}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Presentacion_windows</RootNamespace>
+    <AssemblyName>Presentacion_windows</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="FAlumno.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FAlumno.Designer.cs">
+      <DependentUpon>FAlumno.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FAnadirMaterial.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FAnadirMaterial.Designer.cs">
+      <DependentUpon>FAnadirMaterial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FClave.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FClave.Designer.cs">
+      <DependentUpon>FClave.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FConfigurarCapitulo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FConfigurarCapitulo.Designer.cs">
+      <DependentUpon>FConfigurarCapitulo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FCurso.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FCurso.Designer.cs">
+      <DependentUpon>FCurso.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FFiltrarCursos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FFiltrarCursos.Designer.cs">
+      <DependentUpon>FFiltrarCursos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FGestor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FGestor.Designer.cs">
+      <DependentUpon>FGestor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FListadoOrdenadoAlumnos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FListadoOrdenadoAlumnos.Designer.cs">
+      <DependentUpon>FListadoOrdenadoAlumnos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FLogin.Designer.cs">
+      <DependentUpon>FLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FMaestroDetalleCursos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FMaestroDetalleCursos.Designer.cs">
+      <DependentUpon>FMaestroDetalleCursos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FMatricula.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FMatricula.Designer.cs">
+      <DependentUpon>FMatricula.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FPrincipal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FPrincipal.Designer.cs">
+      <DependentUpon>FPrincipal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FProfesor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FProfesor.Designer.cs">
+      <DependentUpon>FProfesor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRecorridoAlumnos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRecorridoAlumnos.Designer.cs">
+      <DependentUpon>FRecorridoAlumnos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FSeleccionCombo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FSeleccionCombo.Designer.cs">
+      <DependentUpon>FSeleccionCombo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="FAlumno.resx">
+      <DependentUpon>FAlumno.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FClave.resx">
+      <DependentUpon>FClave.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FListadoOrdenadoAlumnos.resx">
+      <DependentUpon>FListadoOrdenadoAlumnos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FLogin.resx">
+      <DependentUpon>FLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FPrincipal.resx">
+      <DependentUpon>FPrincipal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRecorridoAlumnos.resx">
+      <DependentUpon>FRecorridoAlumnos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FSeleccionCombo.resx">
+      <DependentUpon>FSeleccionCombo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ILN\ILN.csproj">
+      <Project>{a58a939c-0e71-4c8c-b32f-131ebf023d20}</Project>
+      <Name>ILN</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LN\LN.csproj">
+      <Project>{51cfec98-0ef0-49ac-91a9-b11b386b3cc2}</Project>
+      <Name>LN</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MD\MD.csproj">
+      <Project>{180fb007-d49a-4a2d-af7c-92824ae4986d}</Project>
+      <Name>MD</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,19 +1,15 @@
 ﻿using MD;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Presentacion_windows
 {
     public partial class FListadoOrdenadoAlumnos : Form
     {
-        private List<Alumno> alumnos;
+        private readonly List<Alumno> alumnos;
+        private bool sincronizando;
 
         public FListadoOrdenadoAlumnos()
         {
@@ -24,6 +20,7 @@ namespace Presentacion_windows
         {
             this.Text = titulo;
             this.alumnos = listaAlumnos.ToList();
+            this.CancelButton = this.btnCerrar;
             CargarListas(this.alumnos);
         }
 
@@ -39,6 +36,14 @@ namespace Presentacion_windows
             }
         }
 
+        private void Sincronizar(ListBox origen, ListBox destino)
+        {
+            if (sincronizando) return;
+            sincronizando = true;
+            destino.SelectedIndex = origen.SelectedIndex;
+            sincronizando = false;
+        }
+
         private void btnOrdenarDni_Click(object sender, EventArgs e)
         {
             CargarListas(alumnos.OrderBy(a => a.Dni));
@@ -51,8 +56,12 @@ namespace Presentacion_windows
 
         private void lbDni_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (lbDni.SelectedIndex >= 0 && lbDni.SelectedIndex < lbNombre.Items.Count)
-                lbNombre.SelectedIndex = lbDni.SelectedIndex;
+            Sincronizar(lbDni, lbNombre);
+        }
+
+        private void lbNombre_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Sincronizar(lbNombre, lbDni);
         }
     }
 }

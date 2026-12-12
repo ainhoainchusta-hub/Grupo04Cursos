@@ -2,15 +2,8 @@
 {
     partial class FClave
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,12 +13,8 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        #region Código generado por el Diseñador de Windows Forms
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.lblEtiqueta = new System.Windows.Forms.Label();
@@ -37,24 +26,24 @@
             // lblEtiqueta
             // 
             this.lblEtiqueta.AutoSize = true;
-            this.lblEtiqueta.Location = new System.Drawing.Point(220, 106);
+            this.lblEtiqueta.Location = new System.Drawing.Point(24, 27);
             this.lblEtiqueta.Name = "lblEtiqueta";
-            this.lblEtiqueta.Size = new System.Drawing.Size(34, 13);
-            this.lblEtiqueta.TabIndex = 0;
-            this.lblEtiqueta.Text = "Clave";
+            this.lblEtiqueta.Size = new System.Drawing.Size(37, 13);
+            this.lblEtiqueta.TabIndex = 1;
+            this.lblEtiqueta.Text = "Clave:";
             // 
             // tbClave
             // 
-            this.tbClave.Location = new System.Drawing.Point(350, 106);
+            this.tbClave.Location = new System.Drawing.Point(105, 24);
             this.tbClave.Name = "tbClave";
-            this.tbClave.Size = new System.Drawing.Size(100, 20);
+            this.tbClave.Size = new System.Drawing.Size(220, 20);
             this.tbClave.TabIndex = 0;
             // 
             // btnAceptar
             // 
-            this.btnAceptar.Location = new System.Drawing.Point(223, 173);
+            this.btnAceptar.Location = new System.Drawing.Point(145, 68);
             this.btnAceptar.Name = "btnAceptar";
-            this.btnAceptar.Size = new System.Drawing.Size(75, 23);
+            this.btnAceptar.Size = new System.Drawing.Size(85, 28);
             this.btnAceptar.TabIndex = 2;
             this.btnAceptar.Text = "Aceptar";
             this.btnAceptar.UseVisualStyleBackColor = true;
@@ -63,9 +52,9 @@
             // btnCancelar
             // 
             this.btnCancelar.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancelar.Location = new System.Drawing.Point(350, 172);
+            this.btnCancelar.Location = new System.Drawing.Point(240, 68);
             this.btnCancelar.Name = "btnCancelar";
-            this.btnCancelar.Size = new System.Drawing.Size(75, 23);
+            this.btnCancelar.Size = new System.Drawing.Size(85, 28);
             this.btnCancelar.TabIndex = 3;
             this.btnCancelar.Text = "Cancelar";
             this.btnCancelar.UseVisualStyleBackColor = true;
@@ -74,16 +63,19 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(354, 118);
             this.Controls.Add(this.btnCancelar);
             this.Controls.Add(this.btnAceptar);
             this.Controls.Add(this.tbClave);
             this.Controls.Add(this.lblEtiqueta);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "FClave";
-            this.Text = "FClave";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Introducir clave";
             this.ResumeLayout(false);
             this.PerformLayout();
-
         }
 
         #endregion

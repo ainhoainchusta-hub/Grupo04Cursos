@@ -13,17 +13,17 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        #region Código generado por el Diseñador de Windows Forms
 
         private void InitializeComponent()
         {
             this.lblCodigo = new System.Windows.Forms.Label();
-            this.tbCodigo = new System.Windows.Forms.TextBox();
             this.lblTitulo = new System.Windows.Forms.Label();
-            this.tbTitulo = new System.Windows.Forms.TextBox();
             this.lblHoras = new System.Windows.Forms.Label();
-            this.tbHoras = new System.Windows.Forms.TextBox();
             this.lblPrecio = new System.Windows.Forms.Label();
+            this.tbCodigo = new System.Windows.Forms.TextBox();
+            this.tbTitulo = new System.Windows.Forms.TextBox();
+            this.tbHoras = new System.Windows.Forms.TextBox();
             this.tbPrecio = new System.Windows.Forms.TextBox();
             this.gbHabilitado = new System.Windows.Forms.GroupBox();
             this.rbNo = new System.Windows.Forms.RadioButton();
@@ -40,74 +40,74 @@
             // lblCodigo
             // 
             this.lblCodigo.AutoSize = true;
-            this.lblCodigo.Location = new System.Drawing.Point(20, 20);
+            this.lblCodigo.Location = new System.Drawing.Point(24, 27);
             this.lblCodigo.Name = "lblCodigo";
-            this.lblCodigo.Size = new System.Drawing.Size(49, 15);
-            this.lblCodigo.TabIndex = 0;
+            this.lblCodigo.Size = new System.Drawing.Size(43, 13);
+            this.lblCodigo.TabIndex = 4;
             this.lblCodigo.Text = "Código:";
-            // 
-            // tbCodigo
-            // 
-            this.tbCodigo.Location = new System.Drawing.Point(20, 38);
-            this.tbCodigo.Name = "tbCodigo";
-            this.tbCodigo.Size = new System.Drawing.Size(140, 23);
-            this.tbCodigo.TabIndex = 1;
             // 
             // lblTitulo
             // 
             this.lblTitulo.AutoSize = true;
-            this.lblTitulo.Location = new System.Drawing.Point(180, 20);
+            this.lblTitulo.Location = new System.Drawing.Point(24, 62);
             this.lblTitulo.Name = "lblTitulo";
-            this.lblTitulo.Size = new System.Drawing.Size(40, 15);
-            this.lblTitulo.TabIndex = 2;
+            this.lblTitulo.Size = new System.Drawing.Size(36, 13);
+            this.lblTitulo.TabIndex = 5;
             this.lblTitulo.Text = "Título:";
-            // 
-            // tbTitulo
-            // 
-            this.tbTitulo.Location = new System.Drawing.Point(180, 38);
-            this.tbTitulo.Name = "tbTitulo";
-            this.tbTitulo.Size = new System.Drawing.Size(220, 23);
-            this.tbTitulo.TabIndex = 3;
             // 
             // lblHoras
             // 
             this.lblHoras.AutoSize = true;
-            this.lblHoras.Location = new System.Drawing.Point(20, 74);
+            this.lblHoras.Location = new System.Drawing.Point(24, 97);
             this.lblHoras.Name = "lblHoras";
-            this.lblHoras.Size = new System.Drawing.Size(41, 15);
-            this.lblHoras.TabIndex = 4;
+            this.lblHoras.Size = new System.Drawing.Size(38, 13);
+            this.lblHoras.TabIndex = 6;
             this.lblHoras.Text = "Horas:";
-            // 
-            // tbHoras
-            // 
-            this.tbHoras.Location = new System.Drawing.Point(20, 92);
-            this.tbHoras.Name = "tbHoras";
-            this.tbHoras.Size = new System.Drawing.Size(100, 23);
-            this.tbHoras.TabIndex = 5;
             // 
             // lblPrecio
             // 
             this.lblPrecio.AutoSize = true;
-            this.lblPrecio.Location = new System.Drawing.Point(140, 74);
+            this.lblPrecio.Location = new System.Drawing.Point(24, 132);
             this.lblPrecio.Name = "lblPrecio";
-            this.lblPrecio.Size = new System.Drawing.Size(43, 15);
-            this.lblPrecio.TabIndex = 6;
+            this.lblPrecio.Size = new System.Drawing.Size(40, 13);
+            this.lblPrecio.TabIndex = 7;
             this.lblPrecio.Text = "Precio:";
+            // 
+            // tbCodigo
+            // 
+            this.tbCodigo.Location = new System.Drawing.Point(85, 24);
+            this.tbCodigo.Name = "tbCodigo";
+            this.tbCodigo.Size = new System.Drawing.Size(270, 20);
+            this.tbCodigo.TabIndex = 0;
+            // 
+            // tbTitulo
+            // 
+            this.tbTitulo.Location = new System.Drawing.Point(85, 59);
+            this.tbTitulo.Name = "tbTitulo";
+            this.tbTitulo.Size = new System.Drawing.Size(270, 20);
+            this.tbTitulo.TabIndex = 1;
+            // 
+            // tbHoras
+            // 
+            this.tbHoras.Location = new System.Drawing.Point(85, 94);
+            this.tbHoras.Name = "tbHoras";
+            this.tbHoras.Size = new System.Drawing.Size(110, 20);
+            this.tbHoras.TabIndex = 2;
             // 
             // tbPrecio
             // 
-            this.tbPrecio.Location = new System.Drawing.Point(140, 92);
+            this.tbPrecio.Location = new System.Drawing.Point(85, 129);
             this.tbPrecio.Name = "tbPrecio";
-            this.tbPrecio.Size = new System.Drawing.Size(100, 23);
-            this.tbPrecio.TabIndex = 7;
+            this.tbPrecio.Size = new System.Drawing.Size(110, 20);
+            this.tbPrecio.TabIndex = 3;
             // 
             // gbHabilitado
             // 
             this.gbHabilitado.Controls.Add(this.rbNo);
             this.gbHabilitado.Controls.Add(this.rbSi);
-            this.gbHabilitado.Location = new System.Drawing.Point(260, 70);
+            this.gbHabilitado.Location = new System.Drawing.Point(220, 90);
             this.gbHabilitado.Name = "gbHabilitado";
-            this.gbHabilitado.Size = new System.Drawing.Size(140, 48);
+            this.gbHabilitado.Size = new System.Drawing.Size(135, 62);
             this.gbHabilitado.TabIndex = 8;
             this.gbHabilitado.TabStop = false;
             this.gbHabilitado.Text = "Habilitado";
@@ -115,9 +115,9 @@
             // rbNo
             // 
             this.rbNo.AutoSize = true;
-            this.rbNo.Location = new System.Drawing.Point(75, 20);
+            this.rbNo.Location = new System.Drawing.Point(75, 26);
             this.rbNo.Name = "rbNo";
-            this.rbNo.Size = new System.Drawing.Size(41, 19);
+            this.rbNo.Size = new System.Drawing.Size(39, 17);
             this.rbNo.TabIndex = 1;
             this.rbNo.Text = "No";
             this.rbNo.UseVisualStyleBackColor = true;
@@ -126,9 +126,9 @@
             // 
             this.rbSi.AutoSize = true;
             this.rbSi.Checked = true;
-            this.rbSi.Location = new System.Drawing.Point(15, 20);
+            this.rbSi.Location = new System.Drawing.Point(18, 26);
             this.rbSi.Name = "rbSi";
-            this.rbSi.Size = new System.Drawing.Size(34, 19);
+            this.rbSi.Size = new System.Drawing.Size(34, 17);
             this.rbSi.TabIndex = 0;
             this.rbSi.TabStop = true;
             this.rbSi.Text = "Sí";
@@ -137,9 +137,9 @@
             // gbProfesores
             // 
             this.gbProfesores.Controls.Add(this.lbProfesores);
-            this.gbProfesores.Location = new System.Drawing.Point(20, 130);
+            this.gbProfesores.Location = new System.Drawing.Point(24, 168);
             this.gbProfesores.Name = "gbProfesores";
-            this.gbProfesores.Size = new System.Drawing.Size(380, 135);
+            this.gbProfesores.Size = new System.Drawing.Size(331, 130);
             this.gbProfesores.TabIndex = 9;
             this.gbProfesores.TabStop = false;
             this.gbProfesores.Text = "Profesores";
@@ -147,17 +147,16 @@
             // lbProfesores
             // 
             this.lbProfesores.FormattingEnabled = true;
-            this.lbProfesores.ItemHeight = 15;
             this.lbProfesores.Location = new System.Drawing.Point(12, 22);
             this.lbProfesores.Name = "lbProfesores";
-            this.lbProfesores.Size = new System.Drawing.Size(356, 94);
+            this.lbProfesores.Size = new System.Drawing.Size(307, 95);
             this.lbProfesores.TabIndex = 0;
             // 
             // btnAnadirProfesor
             // 
-            this.btnAnadirProfesor.Location = new System.Drawing.Point(20, 280);
+            this.btnAnadirProfesor.Location = new System.Drawing.Point(24, 312);
             this.btnAnadirProfesor.Name = "btnAnadirProfesor";
-            this.btnAnadirProfesor.Size = new System.Drawing.Size(120, 28);
+            this.btnAnadirProfesor.Size = new System.Drawing.Size(115, 28);
             this.btnAnadirProfesor.TabIndex = 10;
             this.btnAnadirProfesor.Text = "Añadir profesor";
             this.btnAnadirProfesor.UseVisualStyleBackColor = true;
@@ -165,9 +164,9 @@
             // 
             // btnAceptar
             // 
-            this.btnAceptar.Location = new System.Drawing.Point(234, 280);
+            this.btnAceptar.Location = new System.Drawing.Point(175, 312);
             this.btnAceptar.Name = "btnAceptar";
-            this.btnAceptar.Size = new System.Drawing.Size(80, 28);
+            this.btnAceptar.Size = new System.Drawing.Size(85, 28);
             this.btnAceptar.TabIndex = 11;
             this.btnAceptar.Text = "Aceptar";
             this.btnAceptar.UseVisualStyleBackColor = true;
@@ -176,37 +175,37 @@
             // btnCancelar
             // 
             this.btnCancelar.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancelar.Location = new System.Drawing.Point(320, 280);
+            this.btnCancelar.Location = new System.Drawing.Point(270, 312);
             this.btnCancelar.Name = "btnCancelar";
-            this.btnCancelar.Size = new System.Drawing.Size(80, 28);
+            this.btnCancelar.Size = new System.Drawing.Size(85, 28);
             this.btnCancelar.TabIndex = 12;
             this.btnCancelar.Text = "Cancelar";
             this.btnCancelar.UseVisualStyleBackColor = true;
             // 
             // FCurso
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(422, 326);
+            this.ClientSize = new System.Drawing.Size(380, 358);
             this.Controls.Add(this.btnCancelar);
             this.Controls.Add(this.btnAceptar);
             this.Controls.Add(this.btnAnadirProfesor);
             this.Controls.Add(this.gbProfesores);
             this.Controls.Add(this.gbHabilitado);
             this.Controls.Add(this.tbPrecio);
-            this.Controls.Add(this.lblPrecio);
             this.Controls.Add(this.tbHoras);
-            this.Controls.Add(this.lblHoras);
             this.Controls.Add(this.tbTitulo);
-            this.Controls.Add(this.lblTitulo);
             this.Controls.Add(this.tbCodigo);
+            this.Controls.Add(this.lblPrecio);
+            this.Controls.Add(this.lblHoras);
+            this.Controls.Add(this.lblTitulo);
             this.Controls.Add(this.lblCodigo);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FCurso";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Curso";
+            this.Text = "Datos de curso";
             this.gbHabilitado.ResumeLayout(false);
             this.gbHabilitado.PerformLayout();
             this.gbProfesores.ResumeLayout(false);
@@ -217,12 +216,12 @@
         #endregion
 
         private System.Windows.Forms.Label lblCodigo;
-        private System.Windows.Forms.TextBox tbCodigo;
         private System.Windows.Forms.Label lblTitulo;
-        private System.Windows.Forms.TextBox tbTitulo;
         private System.Windows.Forms.Label lblHoras;
-        private System.Windows.Forms.TextBox tbHoras;
         private System.Windows.Forms.Label lblPrecio;
+        private System.Windows.Forms.TextBox tbCodigo;
+        private System.Windows.Forms.TextBox tbTitulo;
+        private System.Windows.Forms.TextBox tbHoras;
         private System.Windows.Forms.TextBox tbPrecio;
         private System.Windows.Forms.GroupBox gbHabilitado;
         private System.Windows.Forms.RadioButton rbNo;

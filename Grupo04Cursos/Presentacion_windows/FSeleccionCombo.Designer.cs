@@ -2,15 +2,8 @@
 {
     partial class FSeleccionCombo
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,12 +13,8 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        #region Código generado por el Diseñador de Windows Forms
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.lblClave = new System.Windows.Forms.Label();
@@ -39,44 +28,44 @@
             // lblClave
             // 
             this.lblClave.AutoSize = true;
-            this.lblClave.Location = new System.Drawing.Point(61, 54);
+            this.lblClave.Location = new System.Drawing.Point(24, 27);
             this.lblClave.Name = "lblClave";
-            this.lblClave.Size = new System.Drawing.Size(26, 13);
+            this.lblClave.Size = new System.Drawing.Size(29, 13);
             this.lblClave.TabIndex = 0;
-            this.lblClave.Text = "DNI";
+            this.lblClave.Text = "DNI:";
             // 
             // lblDetalle
             // 
             this.lblDetalle.AutoSize = true;
-            this.lblDetalle.Location = new System.Drawing.Point(61, 108);
+            this.lblDetalle.Location = new System.Drawing.Point(24, 62);
             this.lblDetalle.Name = "lblDetalle";
-            this.lblDetalle.Size = new System.Drawing.Size(44, 13);
+            this.lblDetalle.Size = new System.Drawing.Size(47, 13);
             this.lblDetalle.TabIndex = 1;
-            this.lblDetalle.Text = "Nombre";
+            this.lblDetalle.Text = "Nombre:";
             // 
             // cbClave
             // 
             this.cbClave.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbClave.FormattingEnabled = true;
-            this.cbClave.Location = new System.Drawing.Point(174, 46);
+            this.cbClave.Location = new System.Drawing.Point(95, 24);
             this.cbClave.Name = "cbClave";
-            this.cbClave.Size = new System.Drawing.Size(121, 21);
+            this.cbClave.Size = new System.Drawing.Size(260, 21);
             this.cbClave.TabIndex = 2;
             this.cbClave.SelectedIndexChanged += new System.EventHandler(this.cbClave_SelectedIndexChanged);
             // 
             // tbDetalle
             // 
-            this.tbDetalle.Location = new System.Drawing.Point(174, 105);
+            this.tbDetalle.Location = new System.Drawing.Point(95, 59);
             this.tbDetalle.Name = "tbDetalle";
             this.tbDetalle.ReadOnly = true;
-            this.tbDetalle.Size = new System.Drawing.Size(100, 20);
+            this.tbDetalle.Size = new System.Drawing.Size(260, 20);
             this.tbDetalle.TabIndex = 3;
             // 
             // btnAceptar
             // 
-            this.btnAceptar.Location = new System.Drawing.Point(45, 189);
+            this.btnAceptar.Location = new System.Drawing.Point(175, 102);
             this.btnAceptar.Name = "btnAceptar";
-            this.btnAceptar.Size = new System.Drawing.Size(75, 23);
+            this.btnAceptar.Size = new System.Drawing.Size(85, 28);
             this.btnAceptar.TabIndex = 4;
             this.btnAceptar.Text = "Seleccionar";
             this.btnAceptar.UseVisualStyleBackColor = true;
@@ -85,9 +74,9 @@
             // btnCancelar
             // 
             this.btnCancelar.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancelar.Location = new System.Drawing.Point(174, 189);
+            this.btnCancelar.Location = new System.Drawing.Point(270, 102);
             this.btnCancelar.Name = "btnCancelar";
-            this.btnCancelar.Size = new System.Drawing.Size(75, 23);
+            this.btnCancelar.Size = new System.Drawing.Size(85, 28);
             this.btnCancelar.TabIndex = 5;
             this.btnCancelar.Text = "Cerrar";
             this.btnCancelar.UseVisualStyleBackColor = true;
@@ -96,18 +85,21 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(573, 303);
+            this.ClientSize = new System.Drawing.Size(384, 150);
             this.Controls.Add(this.btnCancelar);
             this.Controls.Add(this.btnAceptar);
             this.Controls.Add(this.tbDetalle);
             this.Controls.Add(this.cbClave);
             this.Controls.Add(this.lblDetalle);
             this.Controls.Add(this.lblClave);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "FSeleccionCombo";
-            this.Text = "FSeleccionCombo";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Selección";
             this.ResumeLayout(false);
             this.PerformLayout();
-
         }
 
         #endregion
