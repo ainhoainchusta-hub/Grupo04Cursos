@@ -39,7 +39,7 @@
             // lblClave
             // 
             this.lblClave.AutoSize = true;
-            this.lblClave.Location = new System.Drawing.Point(214, 143);
+            this.lblClave.Location = new System.Drawing.Point(61, 54);
             this.lblClave.Name = "lblClave";
             this.lblClave.Size = new System.Drawing.Size(26, 13);
             this.lblClave.TabIndex = 0;
@@ -48,7 +48,7 @@
             // lblDetalle
             // 
             this.lblDetalle.AutoSize = true;
-            this.lblDetalle.Location = new System.Drawing.Point(217, 181);
+            this.lblDetalle.Location = new System.Drawing.Point(61, 108);
             this.lblDetalle.Name = "lblDetalle";
             this.lblDetalle.Size = new System.Drawing.Size(44, 13);
             this.lblDetalle.TabIndex = 1;
@@ -58,7 +58,7 @@
             // 
             this.cbClave.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbClave.FormattingEnabled = true;
-            this.cbClave.Location = new System.Drawing.Point(398, 143);
+            this.cbClave.Location = new System.Drawing.Point(174, 46);
             this.cbClave.Name = "cbClave";
             this.cbClave.Size = new System.Drawing.Size(121, 21);
             this.cbClave.TabIndex = 2;
@@ -66,7 +66,7 @@
             // 
             // tbDetalle
             // 
-            this.tbDetalle.Location = new System.Drawing.Point(398, 178);
+            this.tbDetalle.Location = new System.Drawing.Point(174, 105);
             this.tbDetalle.Name = "tbDetalle";
             this.tbDetalle.ReadOnly = true;
             this.tbDetalle.Size = new System.Drawing.Size(100, 20);
@@ -74,7 +74,7 @@
             // 
             // btnAceptar
             // 
-            this.btnAceptar.Location = new System.Drawing.Point(220, 275);
+            this.btnAceptar.Location = new System.Drawing.Point(45, 189);
             this.btnAceptar.Name = "btnAceptar";
             this.btnAceptar.Size = new System.Drawing.Size(75, 23);
             this.btnAceptar.TabIndex = 4;
@@ -85,7 +85,7 @@
             // btnCancelar
             // 
             this.btnCancelar.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancelar.Location = new System.Drawing.Point(372, 275);
+            this.btnCancelar.Location = new System.Drawing.Point(174, 189);
             this.btnCancelar.Name = "btnCancelar";
             this.btnCancelar.Size = new System.Drawing.Size(75, 23);
             this.btnCancelar.TabIndex = 5;
@@ -96,7 +96,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(573, 303);
             this.Controls.Add(this.btnCancelar);
             this.Controls.Add(this.btnAceptar);
             this.Controls.Add(this.tbDetalle);

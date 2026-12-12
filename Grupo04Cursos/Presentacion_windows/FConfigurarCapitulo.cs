@@ -17,7 +17,6 @@ namespace Presentacion_windows
             InitializeComponent();
         }
 
-        // Modo Creación de capítulo (permite ir añadiendo materiales antes de guardar)
         public FConfigurarCapitulo(string codigoCurso) : this()
         {
             this.Text = "Añadir capítulo a curso";
@@ -27,7 +26,6 @@ namespace Presentacion_windows
             this.CancelButton = this.btnCancelar;
         }
 
-        // Modo Configuración / Modificación de capítulo existente
         public FConfigurarCapitulo(string codigoCurso, Capitulo cap) : this()
         {
             this.Text = "Configurar capítulo";

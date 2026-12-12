@@ -27,7 +27,6 @@ namespace Presentacion_windows
             InitializeComponent();
         }
 
-        // Constructor para ALTA (recibe código comprobado y lista de profesores disponibles para asignar)
         public FCurso(string codigoCurso, IEnumerable<Profesor> profesoresSistema) : this()
         {
             this.Text = "Alta de curso";
@@ -39,7 +38,6 @@ namespace Presentacion_windows
             this.CancelButton = this.btnCancelar;
         }
 
-        // Constructor para BAJA (esBaja = true) o CONSULTA (esBaja = false)
         public FCurso(Curso curso, bool esBaja) : this()
         {
             this.cursoExistente = curso ?? throw new ArgumentNullException(nameof(curso));
@@ -139,7 +137,6 @@ namespace Presentacion_windows
                     return;
                 }
 
-                // Se crea un contenedor temporal con los datos validados; FGestor lo persistirá vía ILNG
                 this.CursoDatos = new Curso(
                     tbCodigo.Text.Trim(),
                     tbTitulo.Text.Trim(),

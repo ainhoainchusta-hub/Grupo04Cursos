@@ -76,7 +76,9 @@
     <Compile Include="FCurso.Designer.cs">
       <DependentUpon>FCurso.cs</DependentUpon>
     </Compile>
-    <Compile Include="FFiltrarCursos.cs" />
+    <Compile Include="FFiltrarCursos.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FFiltrarCursos.Designer.cs">
       <DependentUpon>FFiltrarCursos.cs</DependentUpon>
     </Compile>
@@ -98,13 +100,13 @@
     <Compile Include="FLogin.Designer.cs">
       <DependentUpon>FLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FMaestroDetalleCursos.cs" />
+    <Compile Include="FMaestroDetalleCursos.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FMaestroDetalleCursos.Designer.cs">
       <DependentUpon>FMaestroDetalleCursos.cs</DependentUpon>
     </Compile>
-    <Compile Include="FMatricula.cs">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="FMatricula.cs" />
     <Compile Include="FMatricula.Designer.cs">
       <DependentUpon>FMatricula.cs</DependentUpon>
     </Compile>

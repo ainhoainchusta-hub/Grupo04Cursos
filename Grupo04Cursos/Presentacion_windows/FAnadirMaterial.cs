@@ -25,7 +25,6 @@ namespace Presentacion_windows
             InitializeComponent();
         }
 
-        // Modo Alta de material
         public FAnadirMaterial(string codigoCurso, int numCapitulo) : this()
         {
             this.Text = "Añadir material a capítulo";
@@ -35,7 +34,6 @@ namespace Presentacion_windows
             this.CancelButton = this.btnCancelar;
         }
 
-        // Modo Modificación de material existente
         public FAnadirMaterial(string codigoCurso, int numCapitulo, Material materialExistente) : this(codigoCurso, numCapitulo)
         {
             this.Text = "Modificar material";

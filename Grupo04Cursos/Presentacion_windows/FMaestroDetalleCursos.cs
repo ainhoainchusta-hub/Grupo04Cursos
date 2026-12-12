@@ -18,8 +18,6 @@ namespace Presentacion_windows
             InitializeComponent();
         }
 
-        // Si dataMemberDetalle es null/vacío, muestra solo la tabla de cursos (listado simple/filtrado).
-        // Si es "Capitulos" o "Alumnos", enlaza el segundo DataGridView como maestro-detalle.
         public FMaestroDetalleCursos(IEnumerable<Curso> listaCursos, string titulo, string dataMemberDetalle = null) : this()
         {
             this.Text = titulo;
