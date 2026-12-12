@@ -52,11 +52,33 @@
     <Compile Include="FAlumno.Designer.cs">
       <DependentUpon>FAlumno.cs</DependentUpon>
     </Compile>
+    <Compile Include="FAnadirMaterial.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FAnadirMaterial.Designer.cs">
+      <DependentUpon>FAnadirMaterial.cs</DependentUpon>
+    </Compile>
     <Compile Include="FClave.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FClave.Designer.cs">
       <DependentUpon>FClave.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FConfigurarCapitulo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FConfigurarCapitulo.Designer.cs">
+      <DependentUpon>FConfigurarCapitulo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FCurso.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FCurso.Designer.cs">
+      <DependentUpon>FCurso.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FFiltrarCursos.cs" />
+    <Compile Include="FFiltrarCursos.Designer.cs">
+      <DependentUpon>FFiltrarCursos.cs</DependentUpon>
     </Compile>
     <Compile Include="FGestor.cs">
       <SubType>Form</SubType>
@@ -75,6 +97,16 @@
     </Compile>
     <Compile Include="FLogin.Designer.cs">
       <DependentUpon>FLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FMaestroDetalleCursos.cs" />
+    <Compile Include="FMaestroDetalleCursos.Designer.cs">
+      <DependentUpon>FMaestroDetalleCursos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FMatricula.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FMatricula.Designer.cs">
+      <DependentUpon>FMatricula.cs</DependentUpon>
     </Compile>
     <Compile Include="FPrincipal.cs">
       <SubType>Form</SubType>
@@ -106,6 +138,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FClave.resx">
       <DependentUpon>FClave.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FCurso.resx">
+      <DependentUpon>FCurso.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FListadoOrdenadoAlumnos.resx">
       <DependentUpon>FListadoOrdenadoAlumnos.cs</DependentUpon>
