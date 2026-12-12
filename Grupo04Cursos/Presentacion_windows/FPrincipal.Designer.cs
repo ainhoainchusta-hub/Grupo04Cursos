@@ -170,7 +170,6 @@
         #endregion
 
         protected System.Windows.Forms.MenuStrip menuStrip1;
-        private System.Windows.Forms.ToolStripMenuItem alumnoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem matricularAlumnoEnCursoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem consultarAlumnoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem consultarCursosDeUnAlumnoToolStripMenuItem;
@@ -182,5 +181,6 @@
         private System.Windows.Forms.ToolStripMenuItem cOnsultarEstadoDeCursoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem consultarMaterialesDisponiblesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem cambioDeUsuarioToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem alumnoToolStripMenuItem;
     }
 }

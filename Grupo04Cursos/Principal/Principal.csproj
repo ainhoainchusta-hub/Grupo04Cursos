@@ -70,5 +70,11 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Presentacion_windows\Presentacion_windows.csproj">
+      <Project>{677eb5d8-6cbe-4e03-82a7-c49640c4f74e}</Project>
+      <Name>Presentacion_windows</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

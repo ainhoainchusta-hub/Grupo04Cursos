@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LN;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,10 +13,16 @@ namespace Presentacion_windows
 {
     public partial class FPrincipal : Form
     {
-        protected ILNE ln;
+        protected LNE ln;
         public FPrincipal()
         {
             InitializeComponent();
+        }
+
+        public FPrincipal(LNE ln)
+        {
+            InitializeComponent();
+            this.ln = ln;
         }
 
         private void matricularAlumnoEnCursoToolStripMenuItem_Click(object sender, EventArgs e)
@@ -61,6 +68,19 @@ namespace Presentacion_windows
         private void cambioDeUsuarioToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
+        }
+        protected void anadirOpcionAlumno(string nombre)
+        {
+            alumnoToolStripMenuItem.DropDownItems.Add(nombre);
+        }
+
+        protected void anadirOpcionCursos(string nombre)
+        {
+            cursosToolStripMenuItem.DropDownItems.Add(nombre);
+        }
+        protected void anadirMenu(ToolStripMenuItem menu)
+        {
+            menuStrip1.Items.Add(menu);
         }
     }
 }
