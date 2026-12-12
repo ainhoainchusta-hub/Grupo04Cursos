@@ -46,6 +46,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FAlumno.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FAlumno.Designer.cs">
+      <DependentUpon>FAlumno.cs</DependentUpon>
+    </Compile>
     <Compile Include="FClave.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -78,6 +84,9 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="FAlumno.resx">
+      <DependentUpon>FAlumno.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FClave.resx">
       <DependentUpon>FClave.cs</DependentUpon>
     </EmbeddedResource>
