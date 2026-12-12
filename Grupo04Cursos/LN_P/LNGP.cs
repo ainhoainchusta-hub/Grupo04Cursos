@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using MD;
 using Persistencia;
 
@@ -69,13 +70,11 @@ namespace LN_P
             if (profesor == null)
                 throw new InvalidOperationException("No existe ningún profesor registrado con ese login.");
 
-            List<Curso> cursosImpartidos = persistencia.ReadCursosDeProfesor(loginProfesor);
-            foreach (Curso curso in cursosImpartidos)
-            {
-                if (curso.Profesores.Count <= 1)
-                    throw new InvalidOperationException(
-                        string.Format("No se puede dar de baja al profesor porque es el único docente asignado al curso '{0}'.", curso.Codigo));
-            }
+            Curso cursoUnico = persistencia.ReadCursosDeProfesor(loginProfesor)
+                                           .FirstOrDefault(c => c.Profesores.Count <= 1);
+            if (cursoUnico != null)
+                throw new InvalidOperationException(
+                    string.Format("No se puede dar de baja al profesor porque es el único docente asignado al curso '{0}'.", cursoUnico.Codigo));
 
             persistencia.DeleteEmpleado(loginProfesor);
         }
