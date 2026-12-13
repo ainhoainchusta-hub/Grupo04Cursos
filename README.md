@@ -43,8 +43,7 @@ Usuarios precargados en `Principal\DatosPrueba.cs` para acceder a la aplicación
 ---
 # Instrucciones de Ejecución
 1. Clonar el repositorio:
-   ```bash
-git clone [https://github.com/ainhoainchusta-hub/Grupo04Cursos.git](https://github.com/ainhoainchusta-hub/Grupo04Cursos.git)
+   ```bash git clone [https://github.com/ainhoainchusta-hub/Grupo04Cursos.git](https://github.com/ainhoainchusta-hub/Grupo04Cursos.git)
 2. Abrir la solución Grupo04Cursos/Grupo04Cursos.sln con Visual Studio. 
 3. Verificar que Principal figura como proyecto de inicio (en negrita en el Explorador de soluciones). 
 4. Pulsar F5 (o Iniciar) para compilar y ejecutar la aplicación.
