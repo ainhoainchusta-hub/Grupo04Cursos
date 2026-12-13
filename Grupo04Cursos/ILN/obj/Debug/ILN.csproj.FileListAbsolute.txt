@@ -7,3 +7,12 @@ C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\ILN\obj\Debug\ILN.csproj.Core
 C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\ILN\obj\Debug\ILN.csproj.Up2Date
 C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\ILN\obj\Debug\ILN.dll
 C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\ILN\obj\Debug\ILN.pdb
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\ILN\bin\Debug\ILN.dll
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\ILN\bin\Debug\ILN.pdb
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\ILN\bin\Debug\MD.dll
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\ILN\bin\Debug\MD.pdb
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\ILN\obj\Debug\ILN.csproj.AssemblyReference.cache
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\ILN\obj\Debug\ILN.csproj.CoreCompileInputs.cache
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\ILN\obj\Debug\ILN.csproj.Up2Date
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\ILN\obj\Debug\ILN.dll
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\ILN\obj\Debug\ILN.pdb

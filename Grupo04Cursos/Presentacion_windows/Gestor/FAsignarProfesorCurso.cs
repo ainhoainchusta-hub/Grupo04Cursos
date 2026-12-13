@@ -6,15 +6,29 @@ using System.Windows.Forms;
 
 namespace Presentacion_windows
 {
+    /// <summary>
+    /// Formulario modal para gestionar la asignación docente entre profesores y cursos, así como consultar los cursos impartidos por cada profesor.
+    /// </summary>
     public partial class FAsignarProfesorCurso : Form
     {
         private readonly ILNG lng;
 
+        /// <summary>
+        /// Inicializa una nueva instancia de <see cref="FAsignarProfesorCurso"/> y carga sus componentes visuales.
+        /// </summary>
+        /// <pre>Ninguna.</pre>
+        /// <post>Los controles gráficos del formulario quedan inicializados.</post>
         public FAsignarProfesorCurso()
         {
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Inicializa el formulario de asignación docente vinculándolo con la lógica de negocio del gestor y cargando los desplegables de profesores y cursos.
+        /// </summary>
+        /// <param name="lng">Interfaz de lógica de negocio específica del gestor (<see cref="ILNG"/>).</param>
+        /// <pre>El parámetro lng no debe ser null.</pre>
+        /// <post>Los desplegables de profesores y cursos quedan cargados y se muestran los cursos del profesor seleccionado inicialmente.</post>
         public FAsignarProfesorCurso(ILNG lng) : this()
         {
             this.lng = lng ?? throw new ArgumentNullException(nameof(lng));
@@ -80,6 +94,11 @@ namespace Presentacion_windows
                     MessageBox.Show(ex.Message, "Error al quitar profesor", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
+        }
+
+        private void FAsignarProfesorCurso_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

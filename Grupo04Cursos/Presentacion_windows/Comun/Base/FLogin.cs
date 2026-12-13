@@ -5,17 +5,31 @@ using System.Windows.Forms;
 
 namespace Presentacion_windows
 {
+    /// <summary>
+    /// Formulario de inicio de sesión que valida las credenciales del empleado y comprueba que coincida con el rol seleccionado.
+    /// </summary>
     public partial class FLogin : Form
     {
         private readonly ILNE ln;
         private Empleado empleadoA;
 
+        /// <summary>
+        /// Inicializa una nueva instancia de <see cref="FLogin"/> y establece el título por defecto de la ventana.
+        /// </summary>
+        /// <pre>Ninguna.</pre>
+        /// <post>Los controles visuales quedan inicializados y el título se establece en "Loguearse".</post>
         public FLogin()
         {
             InitializeComponent();
             this.Text = "Loguearse";
         }
 
+        /// <summary>
+        /// Inicializa el formulario de autenticación vinculándolo con la interfaz de lógica de negocio del empleado.
+        /// </summary>
+        /// <param name="ln">Instancia de la lógica de negocio general (<see cref="ILNE"/>).</param>
+        /// <pre>El parámetro ln no debe ser null.</pre>
+        /// <post>El formulario queda listo para autenticar usuarios y vincula la tecla Enter al botón de acceso.</post>
         public FLogin(ILNE ln) : this()
         {
             this.ln = ln ?? throw new ArgumentNullException(nameof(ln));
@@ -70,6 +84,11 @@ namespace Presentacion_windows
             }
         }
 
+        /// <summary>
+        /// Obtiene la instancia de <see cref="Empleado"/> (<see cref="Gestor"/> o <see cref="Profesor"/>) que superó la autenticación.
+        /// </summary>
+        /// <pre>Debe haberse completado una autenticación válida con coincidencia de rol.</pre>
+        /// <post>Devuelve el empleado autenticado o null si el inicio de sesión no se completó correctamente.</post>
         public Empleado empleadoAutenticado
         {
             get { return this.empleadoA; }

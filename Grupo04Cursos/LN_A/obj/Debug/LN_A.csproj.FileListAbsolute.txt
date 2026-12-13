@@ -9,3 +9,14 @@ C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\LN_A\obj\Debug\LN_A.csproj.Co
 C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\LN_A\obj\Debug\LN_A.csproj.Up2Date
 C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\LN_A\obj\Debug\LN_A.dll
 C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\LN_A\obj\Debug\LN_A.pdb
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\LN_A\bin\Debug\LN_A.dll
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\LN_A\bin\Debug\LN_A.pdb
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\LN_A\bin\Debug\MD.dll
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\LN_A\bin\Debug\Persistencia.dll
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\LN_A\bin\Debug\MD.pdb
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\LN_A\bin\Debug\Persistencia.pdb
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\LN_A\obj\Debug\LN_A.csproj.AssemblyReference.cache
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\LN_A\obj\Debug\LN_A.csproj.CoreCompileInputs.cache
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\LN_A\obj\Debug\LN_A.csproj.Up2Date
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\LN_A\obj\Debug\LN_A.dll
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\LN_A\obj\Debug\LN_A.pdb

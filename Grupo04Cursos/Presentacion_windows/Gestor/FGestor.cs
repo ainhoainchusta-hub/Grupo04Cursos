@@ -5,6 +5,9 @@ using System.Windows.Forms;
 
 namespace Presentacion_windows
 {
+    /// <summary>
+    /// Ventana principal específica para el rol Gestor, que amplía los menús comunes de <see cref="FPrincipal"/> con la gestión completa de alumnos, cursos y profesores.
+    /// </summary>
     public partial class FGestor : FPrincipal
     {
         private ILNG lng
@@ -12,11 +15,22 @@ namespace Presentacion_windows
             get { return (ILNG)ln; }
         }
 
+        /// <summary>
+        /// Inicializa una nueva instancia de <see cref="FGestor"/> y carga sus componentes visuales.
+        /// </summary>
+        /// <pre>Ninguna.</pre>
+        /// <post>Los controles base del formulario quedan inicializados.</post>
         public FGestor()
         {
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Inicializa la interfaz principal del gestor autenticado y construye las opciones específicas de sus menús desplegables.
+        /// </summary>
+        /// <param name="ln">Interfaz de lógica de negocio específica del gestor (<see cref="ILNG"/>).</param>
+        /// <pre>El parámetro ln no debe ser null y debe corresponder a una sesión de gestor autenticada.</pre>
+        /// <post>Configura la ventana heredada con el nombre del gestor y añade todas las operaciones de Alumnos, Cursos y Profesores.</post>
         public FGestor(ILNG ln) : base(ln)
         {
             configurarMenuGestor();
@@ -739,7 +753,7 @@ namespace Presentacion_windows
                 }
             }
         }
-    
+
         private void ModificarAlumno_Click(object sender, EventArgs e)
         {
             using (FClave fClave = new FClave("Modificar alumno", "Código del alumno:"))
@@ -804,5 +818,9 @@ namespace Presentacion_windows
             }
         }
 
-}
+        private void FGestor_Load(object sender, EventArgs e)
+        {
+
+        }
+    }
 }

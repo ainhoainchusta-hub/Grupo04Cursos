@@ -5,17 +5,48 @@ using System.Windows.Forms;
 
 namespace Presentacion_windows
 {
+    /// <summary>
+    /// Formulario modal para crear o modificar un capítulo de un curso y añadirle materiales didácticos asociados.
+    /// </summary>
     public partial class FConfigurarCapitulo : Form
     {
+        /// <summary>
+        /// Obtiene el número secuencial validado del capítulo.
+        /// </summary>
+        /// <pre>El usuario debe haber confirmado el formulario con un número de capítulo mayor que 0.</pre>
+        /// <post>Devuelve el número entero correspondiente al capítulo.</post>
         public int NumeroCapitulo { get; private set; }
+
+        /// <summary>
+        /// Obtiene el título del capítulo introducido o modificado sin espacios laterales.
+        /// </summary>
+        /// <pre>El control tbTitulo debe estar inicializado.</pre>
+        /// <post>Devuelve el título limpio mediante Trim().</post>
         public string TituloCapitulo => tbTitulo.Text.Trim();
+
+        /// <summary>
+        /// Obtiene la lista de materiales nuevos añadidos durante la sesión del diálogo.
+        /// </summary>
+        /// <pre>Ninguna.</pre>
+        /// <post>Devuelve la colección de objetos <see cref="Material"/> creados en el formulario.</post>
         public List<Material> MaterialesNuevos { get; } = new List<Material>();
 
+        /// <summary>
+        /// Inicializa una nueva instancia de <see cref="FConfigurarCapitulo"/> y carga sus componentes visuales.
+        /// </summary>
+        /// <pre>Ninguna.</pre>
+        /// <post>Los controles gráficos del formulario quedan inicializados.</post>
         public FConfigurarCapitulo()
         {
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Inicializa el formulario en modo creación de capítulo para el curso indicado.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador del curso destino.</param>
+        /// <pre>El parámetro codigoCurso no debe ser nulo ni vacío.</pre>
+        /// <post>Muestra el código del curso y deja editables el número, el título y la lista de materiales del nuevo capítulo.</post>
         public FConfigurarCapitulo(string codigoCurso) : this()
         {
             this.Text = "Añadir capítulo a curso";
@@ -24,6 +55,13 @@ namespace Presentacion_windows
             this.CancelButton = this.btnCancelar;
         }
 
+        /// <summary>
+        /// Inicializa el formulario en modo edición para modificar el título o añadir materiales a un capítulo existente.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador del curso.</param>
+        /// <param name="cap">Instancia del <see cref="Capitulo"/> existente.</param>
+        /// <pre>El parámetro cap no debe ser null.</pre>
+        /// <post>Carga el número de capítulo como solo lectura, muestra su título y lista sus materiales actuales.</post>
         public FConfigurarCapitulo(string codigoCurso, Capitulo cap) : this()
         {
             this.Text = "Configurar capítulo";
@@ -78,6 +116,11 @@ namespace Presentacion_windows
             this.NumeroCapitulo = num;
             this.DialogResult = DialogResult.OK;
             this.Close();
+        }
+
+        private void FConfigurarCapitulo_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

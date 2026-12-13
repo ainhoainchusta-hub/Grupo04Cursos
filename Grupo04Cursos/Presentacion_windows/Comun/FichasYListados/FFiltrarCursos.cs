@@ -4,10 +4,23 @@ using System.Windows.Forms;
 
 namespace Presentacion_windows
 {
+    /// <summary>
+    /// Diálogo modal que permite configurar criterios combinables de filtrado sobre cursos y genera el predicado <see cref="Predicate{Curso}"/> correspondiente.
+    /// </summary>
     public partial class FFiltrarCursos : Form
     {
+        /// <summary>
+        /// Obtiene el predicado generado a partir de los filtros seleccionados por el usuario.
+        /// </summary>
+        /// <pre>El usuario debe haber confirmado el diálogo pulsando Aceptar con valores válidos.</pre>
+        /// <post>Devuelve un delegado <see cref="Predicate{Curso}"/> listo para pasarse a <c>ILNE.filtrarCursos</c>.</post>
         public Predicate<Curso> Criterio { get; private set; }
 
+        /// <summary>
+        /// Inicializa una nueva instancia de <see cref="FFiltrarCursos"/> y configura sus controles visuales y botones predeterminados.
+        /// </summary>
+        /// <pre>Ninguna.</pre>
+        /// <post>El formulario queda inicializado con el título "Filtrar cursos" y los botones Aceptar y Cancelar configurados.</post>
         public FFiltrarCursos()
         {
             InitializeComponent();

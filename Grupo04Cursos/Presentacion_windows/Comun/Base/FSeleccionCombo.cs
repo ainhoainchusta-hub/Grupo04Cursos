@@ -5,20 +5,45 @@ using System.Windows.Forms;
 
 namespace Presentacion_windows
 {
+    /// <summary>
+    /// Diálogo modal genérico para consultar elementos mediante un desplegable o seleccionar uno de ellos.
+    /// </summary>
     public partial class FSeleccionCombo : Form
     {
         private Func<object, string> obtenerDetalle;
 
+        /// <summary>
+        /// Obtiene el objeto actualmente seleccionado en el cuadro combinado.
+        /// </summary>
+        /// <pre>El control cbClave debe estar inicializado.</pre>
+        /// <post>Devuelve el elemento seleccionado o null si no hay selección activa.</post>
         public object ElementoSeleccionado
         {
             get { return this.cbClave.SelectedItem; }
         }
 
+        /// <summary>
+        /// Inicializa una nueva instancia de <see cref="FSeleccionCombo"/> con sus controles visuales.
+        /// </summary>
+        /// <pre>Ninguna.</pre>
+        /// <post>Los componentes gráficos del formulario quedan inicializados.</post>
         public FSeleccionCombo()
         {
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Inicializa el diálogo desplegable cargando una colección de elementos y configurando su modo de consulta o selección.
+        /// </summary>
+        /// <param name="tituloVentana">Título de la ventana modal.</param>
+        /// <param name="etiquetaClave">Texto descriptivo situado junto al desplegable.</param>
+        /// <param name="etiquetaDetalle">Texto descriptivo situado junto al cuadro de detalle.</param>
+        /// <param name="elementos">Colección de objetos que poblarán el desplegable.</param>
+        /// <param name="propiedadMostrar">Nombre de la propiedad pública de cada elemento que se mostrará en el desplegable.</param>
+        /// <param name="extractorDetalle">Función delegada que genera el texto de detalle a partir del elemento seleccionado.</param>
+        /// <param name="modoSeleccion">Indica si el formulario permite confirmar una selección (true) o actúa solo como consulta (false).</param>
+        /// <pre>La colección elementos no debe ser null y propiedadMostrar debe corresponder a una propiedad válida de sus elementos.</pre>
+        /// <post>El desplegable queda cargado con los elementos, se muestra el detalle del primer ítem y los botones quedan ajustados al modo.</post>
         public FSeleccionCombo(
             string tituloVentana,
             string etiquetaClave,

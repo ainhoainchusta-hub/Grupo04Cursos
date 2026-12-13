@@ -7,3 +7,12 @@ C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\Persistencia\obj\Debug\Persis
 C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\Persistencia\obj\Debug\Persiste.7F7D6998.Up2Date
 C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\Persistencia\obj\Debug\Persistencia.dll
 C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\Persistencia\obj\Debug\Persistencia.pdb
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\Persistencia\bin\Debug\Persistencia.dll
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\Persistencia\bin\Debug\Persistencia.pdb
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\Persistencia\bin\Debug\MD.dll
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\Persistencia\bin\Debug\MD.pdb
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\Persistencia\obj\Debug\Persistencia.csproj.AssemblyReference.cache
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\Persistencia\obj\Debug\Persistencia.csproj.CoreCompileInputs.cache
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\Persistencia\obj\Debug\Persiste.7F7D6998.Up2Date
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\Persistencia\obj\Debug\Persistencia.dll
+C:\Users\Ainhoa\Desktop\Grupo04Cursos\Grupo04Cursos\Persistencia\obj\Debug\Persistencia.pdb

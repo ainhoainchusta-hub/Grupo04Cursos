@@ -5,6 +5,9 @@ using System.Windows.Forms;
 
 namespace Presentacion_windows
 {
+    /// <summary>
+    /// Ventana principal específica para el rol Profesor, que amplía los menús comunes de <see cref="FPrincipal"/> con la gestión de sus capítulos, materiales didácticos y consulta de datos personales.
+    /// </summary>
     public partial class FProfesor : FPrincipal
     {
         private ILNP lnp
@@ -12,11 +15,22 @@ namespace Presentacion_windows
             get { return (ILNP)ln; }
         }
 
+        /// <summary>
+        /// Inicializa una nueva instancia de <see cref="FProfesor"/> y carga sus componentes visuales.
+        /// </summary>
+        /// <pre>Ninguna.</pre>
+        /// <post>Los controles base del formulario quedan inicializados.</post>
         public FProfesor()
         {
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Inicializa la interfaz principal del profesor autenticado y construye las opciones específicas de sus menús desplegables.
+        /// </summary>
+        /// <param name="ln">Interfaz de lógica de negocio específica del profesor (<see cref="ILNP"/>).</param>
+        /// <pre>El parámetro ln no debe ser null y debe corresponder a una sesión de profesor autenticada.</pre>
+        /// <post>Configura la ventana heredada con el nombre del profesor y añade sus opciones de Alumnos, Cursos y Profesor.</post>
         public FProfesor(ILNP ln) : base(ln)
         {
             configurarMenuProfesor();
@@ -449,6 +463,11 @@ namespace Presentacion_windows
                     }
                 }
             }
+        }
+
+        private void FProfesor_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
