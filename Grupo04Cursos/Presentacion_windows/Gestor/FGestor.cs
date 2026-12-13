@@ -26,7 +26,6 @@ namespace Presentacion_windows
         {
             // --- Menú Alumnos ---
             anadirOpcionAlumno("Dar de alta alumno", AltaAlumno_Click);
-            anadirOpcionAlumno("Modificar alumno", ModificarAlumno_Click);
             anadirOpcionAlumno("Dar de baja alumno", BajaAlumno_Click);
             anadirOpcionAlumno("Búsqueda por DNI (Desplegable)", BusquedaAlumnoDni_Click);
             anadirOpcionAlumno("Obtener todos los alumnos (Ordenado)", ObtenerTodosAlumnos_Click);
@@ -48,7 +47,6 @@ namespace Presentacion_windows
             // --- Menú Profesores ---
             ToolStripMenuItem profesores = new ToolStripMenuItem("Profesores");
             profesores.DropDownItems.Add(new ToolStripMenuItem("Dar de alta profesor", null, AltaProfesor_Click));
-            profesores.DropDownItems.Add(new ToolStripMenuItem("Modificar profesor", null, ModificarProfesor_Click));
             profesores.DropDownItems.Add(new ToolStripMenuItem("Dar de baja profesor", null, BajaProfesor_Click));
             profesores.DropDownItems.Add(new ToolStripMenuItem("Consultar profesor (Clave)", null, BusquedaProfesorClave_Click));
             profesores.DropDownItems.Add(new ToolStripMenuItem("Búsqueda de profesor (Desplegable)", null, BusquedaProfesorCombo_Click));
@@ -739,70 +737,5 @@ namespace Presentacion_windows
                 }
             }
         }
-    
-        private void ModificarAlumno_Click(object sender, EventArgs e)
-        {
-            using (FClave fClave = new FClave("Modificar alumno", "Código del alumno:"))
-            {
-                if (fClave.ShowDialog() == DialogResult.OK)
-                {
-                    try
-                    {
-                        MD.Alumno alumno = lng.consultarAlumno(fClave.Clave);
-                        if (alumno == null)
-                        {
-                            MessageBox.Show("No existe ningún alumno con ese código.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            return;
-                        }
-
-                        using (FAlumno fAlumno = new FAlumno(alumno, false, true))
-                        {
-                            if (fAlumno.ShowDialog() == DialogResult.OK)
-                            {
-                                lng.modificarAlumno(alumno.CodigoAlumno, fAlumno.NombreAlumno);
-                                MessageBox.Show("Alumno modificado correctamente.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            }
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-                }
-            }
-        }
-
-        private void ModificarProfesor_Click(object sender, EventArgs e)
-        {
-            using (FClave fClave = new FClave("Modificar profesor", "Login del profesor:"))
-            {
-                if (fClave.ShowDialog() == DialogResult.OK)
-                {
-                    try
-                    {
-                        MD.Profesor prof = lng.consultarProfesor(fClave.Clave);
-                        if (prof == null)
-                        {
-                            MessageBox.Show("No existe ningún profesor con ese login.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            return;
-                        }
-
-                        using (FDatosProfesor fProf = new FDatosProfesor(prof, false, true))
-                        {
-                            if (fProf.ShowDialog() == DialogResult.OK)
-                            {
-                                lng.modificarProfesor(prof.Login, fProf.NombreProfesor, fProf.Especialidad);
-                                MessageBox.Show("Profesor modificado correctamente.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            }
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-                }
-            }
-        }
-
-}
+    }
 }

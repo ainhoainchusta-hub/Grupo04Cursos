@@ -238,39 +238,5 @@ namespace LN
         {
             return lnGestorCurso.CalcularRentabilidadCurso(codigoCurso);
         }
-    
-        public void modificarProfesor(string loginProfesor, string nuevoNombre, string nuevaEspecialidad)
-        {
-            if (string.IsNullOrWhiteSpace(loginProfesor))
-                throw new ArgumentException("El login del profesor no puede estar vacío.");
-            if (string.IsNullOrWhiteSpace(nuevoNombre))
-                throw new ArgumentException("El nuevo nombre no puede estar vacío.");
-            if (string.IsNullOrWhiteSpace(nuevaEspecialidad))
-                throw new ArgumentException("La nueva especialidad no puede estar vacía.");
-
-            Empleado emp = persistencia.ReadEmpleado(loginProfesor);
-            Profesor prof = emp as Profesor;
-            if (prof == null)
-                throw new InvalidOperationException("No existe ningún profesor con ese login.");
-
-            prof.Nombre = nuevoNombre.Trim();
-            prof.Especialidad = nuevaEspecialidad.Trim();
-            persistencia.Update(prof);
-        }
-
-        public void modificarAlumno(string codigoAlumno, string nuevoNombre)
-        {
-            if (string.IsNullOrWhiteSpace(codigoAlumno))
-                throw new ArgumentException("El código del alumno no puede estar vacío.");
-            if (string.IsNullOrWhiteSpace(nuevoNombre))
-                throw new ArgumentException("El nuevo nombre no puede estar vacío.");
-
-            Alumno alumno = persistencia.ReadAlumno(codigoAlumno);
-            if (alumno == null)
-                throw new InvalidOperationException("No existe ningún alumno con ese código.");
-
-            Alumno actualizado = new Alumno(alumno.CodigoAlumno, nuevoNombre.Trim(), alumno.Dni);
-            persistencia.Update(actualizado);
-        }
-}
+    }
 }

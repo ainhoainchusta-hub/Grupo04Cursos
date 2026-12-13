@@ -8,7 +8,6 @@ namespace Presentacion_windows
     public partial class FDatosProfesor : Form
     {
         private readonly Profesor profesor;
-        private readonly bool esModificacion;
 
         public string Login => tbLogin.Text.Trim();
         public string Contrasena => tbContrasena.Text;
@@ -23,7 +22,6 @@ namespace Presentacion_windows
             this.CancelButton = this.btnCancelar;
         }
 
-        // Constructor para ALTA
         public FDatosProfesor(string login) : this()
         {
             this.Text = "Alta de Profesor";
@@ -31,12 +29,9 @@ namespace Presentacion_windows
             this.tbLogin.ReadOnly = true;
         }
 
-        // Constructor para CONSULTA (false, false), BAJA (true, false) o MODIFICACIÓN (false, true)
-        public FDatosProfesor(Profesor p, bool esBaja = false, bool esModificacion = false) : this()
+        public FDatosProfesor(Profesor p, bool esBaja = false) : this()
         {
             this.profesor = p ?? throw new ArgumentNullException(nameof(p));
-            this.esModificacion = esModificacion;
-
             this.tbLogin.Text = p.Login;
             this.tbNombre.Text = p.Nombre;
             this.tbNss.Text = p.Nss;
@@ -46,16 +41,11 @@ namespace Presentacion_windows
             this.tbContrasena.Visible = false;
 
             this.tbLogin.ReadOnly = true;
+            this.tbNombre.ReadOnly = true;
             this.tbNss.ReadOnly = true;
-            this.tbNombre.ReadOnly = !esModificacion;
-            this.tbEspecialidad.ReadOnly = !esModificacion;
+            this.tbEspecialidad.ReadOnly = true;
 
-            if (esModificacion)
-            {
-                this.Text = "Modificar Profesor";
-                this.btnAceptar.Text = "Guardar";
-            }
-            else if (esBaja)
+            if (esBaja)
             {
                 this.Text = "Confirmar Baja de Profesor";
                 this.btnAceptar.Text = "Eliminar";
@@ -80,15 +70,6 @@ namespace Presentacion_windows
                     string.IsNullOrWhiteSpace(tbEspecialidad.Text))
                 {
                     MessageBox.Show("Debe rellenar todos los campos del profesor.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-            }
-            else if (this.esModificacion)
-            {
-                if (string.IsNullOrWhiteSpace(tbNombre.Text) ||
-                    string.IsNullOrWhiteSpace(tbEspecialidad.Text))
-                {
-                    MessageBox.Show("El nombre y la especialidad no pueden estar vacíos.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
             }
