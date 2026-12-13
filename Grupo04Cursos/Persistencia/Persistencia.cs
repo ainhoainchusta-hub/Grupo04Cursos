@@ -419,6 +419,13 @@ namespace Persistencia
             return lista;
         }
 
+        /// <summary>
+        /// Almacena un nuevo capítulo asociado a un curso junto con sus materiales iniciales si los tuviera.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador del curso propietario del capítulo.</param>
+        /// <param name="cap">Instancia de <see cref="Capitulo"/> a persistir.</param>
+        /// <pre>codigoCurso debe estar inicializado y cap no debe ser null.</pre>
+        /// <pos>El capítulo queda registrado en BD.TablaCapitulos junto con sus materiales asociados.</pos>
         public void CreateCapitulo(string codigoCurso, Capitulo cap)
         {
             if (string.IsNullOrWhiteSpace(codigoCurso))
@@ -435,6 +442,12 @@ namespace Persistencia
             }
         }
 
+        /// <summary>
+        /// Recupera todos los capítulos pertenecientes a un curso junto con sus materiales didácticos.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador del curso cuyos capítulos se desean consultar.</param>
+        /// <pre>codigoCurso debe estar inicializado.</pre>
+        /// <pos>Devuelve una lista con los objetos <see cref="Capitulo"/> reconstruidos del curso.</pos>
         public List<Capitulo> ReadCapitulosDeCurso(string codigoCurso)
         {
             List<Capitulo> lista = new List<Capitulo>();
@@ -454,6 +467,13 @@ namespace Persistencia
             return lista;
         }
 
+        /// <summary>
+        /// Actualiza el título de un capítulo existente en la tabla de capítulos.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador del curso al que pertenece el capítulo.</param>
+        /// <param name="cap">Instancia de <see cref="Capitulo"/> con los datos actualizados.</param>
+        /// <pre>cap no debe ser null y el capítulo debe existir previamente en BD.TablaCapitulos.</pre>
+        /// <pos>El título del capítulo queda actualizado en persistencia.</pos>
         public void UpdateCapitulo(string codigoCurso, Capitulo cap)
         {
             if (cap == null)
@@ -466,6 +486,13 @@ namespace Persistencia
             BD.TablaCapitulos[clave].Titulo = cap.Titulo;
         }
 
+        /// <summary>
+        /// Elimina un capítulo de un curso y borra en cascada todos sus materiales asociados.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador del curso.</param>
+        /// <param name="numeroCapitulo">Número del capítulo a eliminar.</param>
+        /// <pre>codigoCurso debe estar inicializado y numeroCapitulo debe ser mayor que 0.</pre>
+        /// <pos>El capítulo y sus materiales asociados quedan eliminados de las tablas de persistencia.</pos>
         public void DeleteCapitulo(string codigoCurso, int numeroCapitulo)
         {
             if (string.IsNullOrWhiteSpace(codigoCurso))
@@ -485,6 +512,14 @@ namespace Persistencia
                 BD.TablaCapitulos.Remove(clave);
         }
 
+        /// <summary>
+        /// Registra un nuevo material didáctico dentro de un capítulo específico de un curso.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador del curso.</param>
+        /// <param name="numeroCapitulo">Número del capítulo destino.</param>
+        /// <param name="m">Instancia de <see cref="Material"/> a almacenar.</param>
+        /// <pre>codigoCurso debe estar inicializado, numeroCapitulo debe ser válido y m no debe ser null.</pre>
+        /// <pos>El material queda añadido en BD.TablaMateriales con clave compuesta.</pos>
         public void CreateMaterial(string codigoCurso, int numeroCapitulo, Material m)
         {
             if (string.IsNullOrWhiteSpace(codigoCurso))
@@ -495,6 +530,13 @@ namespace Persistencia
             BD.TablaMateriales.Add(transformadores.AMaterialDato(codigoCurso, numeroCapitulo, m));
         }
 
+        /// <summary>
+        /// Obtiene todos los materiales didácticos asociados a un capítulo concreto de un curso.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador del curso.</param>
+        /// <param name="numeroCapitulo">Número del capítulo a consultar.</param>
+        /// <pre>codigoCurso debe estar inicializado y numeroCapitulo debe ser mayor que 0.</pre>
+        /// <pos>Devuelve la lista de objetos <see cref="Material"/> pertenecientes al capítulo indicado.</pos>
         public List<Material> ReadMaterialesDeCapitulo(string codigoCurso, int numeroCapitulo)
         {
             List<Material> lista = new List<Material>();
@@ -509,6 +551,14 @@ namespace Persistencia
             return lista;
         }
 
+        /// <summary>
+        /// Actualiza la descripción y el estado de disponibilidad de un material existente.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador del curso.</param>
+        /// <param name="numeroCapitulo">Número del capítulo que contiene el material.</param>
+        /// <param name="m">Instancia de <see cref="Material"/> con los nuevos valores.</param>
+        /// <pre>m no debe ser null y el material debe existir en BD.TablaMateriales.</pre>
+        /// <pos>La descripción y disponibilidad del material quedan actualizadas en persistencia.</pos>
         public void UpdateMaterial(string codigoCurso, int numeroCapitulo, Material m)
         {
             if (m == null)
@@ -523,6 +573,14 @@ namespace Persistencia
             md.Disponible = m.Disponible;
         }
 
+        /// <summary>
+        /// Elimina un material didáctico concreto de un capítulo de un curso.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador del curso.</param>
+        /// <param name="numeroCapitulo">Número del capítulo propietario.</param>
+        /// <param name="nombreArchivo">Nombre del archivo del material a eliminar.</param>
+        /// <pre>codigoCurso y nombreArchivo deben estar inicializados y numeroCapitulo debe ser válido.</pre>
+        /// <pos>El registro del material queda eliminado de BD.TablaMateriales si existía.</pos>
         public void DeleteMaterial(string codigoCurso, int numeroCapitulo, string nombreArchivo)
         {
             if (string.IsNullOrWhiteSpace(codigoCurso) || string.IsNullOrWhiteSpace(nombreArchivo))

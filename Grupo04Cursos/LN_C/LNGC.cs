@@ -150,6 +150,13 @@ namespace LN_C
             return curso.CalcularRentabilidad();
         }
 
+        /// <summary>
+        /// Recupera un curso por su código y verifica que exista y que el gestor activo sea su responsable.
+        /// </summary>
+        /// <param name="codigoCurso">Código identificador del curso a validar.</param>
+        /// <param name="gestor">Instancia del <see cref="Gestor"/> que solicita la operación.</param>
+        /// <pre>codigoCurso debe estar inicializado y gestor no debe ser null.</pre>
+        /// <pos>Devuelve el objeto <see cref="Curso"/> si existe y pertenece al gestor; en caso contrario lanza <see cref="InvalidOperationException"/>.</pos>
         private Curso ObtenerCursoValidandoGestor(string codigoCurso, Gestor gestor)
         {
             if (string.IsNullOrWhiteSpace(codigoCurso))

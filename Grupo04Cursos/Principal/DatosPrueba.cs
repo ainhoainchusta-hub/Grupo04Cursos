@@ -5,8 +5,17 @@ using Persistencia;
 
 namespace Principal
 {
+    /// <summary>
+    /// Clase auxiliar encargada de inicializar la persistencia con un juego de datos de prueba coherente para gestores, profesores, alumnos, cursos, capítulos y materiales.
+    /// </summary>
     public static class DatosPrueba
     {
+        /// <summary>
+        /// Carga de forma idempotente los registros iniciales de prueba en la capa de persistencia.
+        /// </summary>
+        /// <param name="p">Instancia de <see cref="IPersistencia"/> donde se almacenarán los datos iniciales.</param>
+        /// <pre>El parámetro p no debe ser null.</pre>
+        /// <pos>La base de datos en memoria queda poblada con empleados, alumnos, cursos, matrículas, capítulos y materiales de ejemplo.</pos>
         public static void Poblar(IPersistencia p)
         {
             if (p.ReadEmpleado("diego") != null) return;

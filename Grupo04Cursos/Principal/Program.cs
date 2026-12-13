@@ -8,6 +8,9 @@ using System.Windows.Forms;
 
 namespace Principal
 {
+    /// <summary>
+    /// Clase principal de arranque de la aplicación Windows Forms.
+    /// </summary>
     static class Program
     {
         [STAThread]

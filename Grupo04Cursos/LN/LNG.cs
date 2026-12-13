@@ -41,6 +41,12 @@ namespace LN
         {
         }
 
+        /// <summary>
+        /// Constructor privado auxiliar que inicializa los servicios de negocio del gestor con una persistencia ya validada.
+        /// </summary>
+        /// <param name="persistencia">Instancia validada de <see cref="IPersistencia"/>.</param>
+        /// <pre>El parámetro persistencia no debe ser null.</pre>
+        /// <pos>Inicializa las fachadas internas de lógica de negocio para alumnos, cursos y profesores.</pos>
         private LNG(IPersistencia persistencia, Gestor gestor, LNGA lnGA, LNGP lnGP, LNGC lnGC)
             : base(persistencia, gestor, lnGA, lnGP, lnGC)
         {
@@ -239,6 +245,14 @@ namespace LN
             return lnGestorCurso.CalcularRentabilidadCurso(codigoCurso);
         }
     
+        /// <summary>
+        /// Modifica el nombre y la especialidad de un profesor existente en el sistema.
+        /// </summary>
+        /// <param name="loginProfesor">Login identificador del profesor a modificar.</param>
+        /// <param name="nuevoNombre">Nuevo nombre completo del profesor.</param>
+        /// <param name="nuevaEspecialidad">Nueva especialidad docente del profesor.</param>
+        /// <pre>El gestor debe estar autenticado y los parámetros loginProfesor, nuevoNombre y nuevaEspecialidad no deben ser nulos ni vacíos.</pre>
+        /// <pos>Actualiza los datos del profesor en la persistencia o lanza excepción si no existe.</pos>
         public void modificarProfesor(string loginProfesor, string nuevoNombre, string nuevaEspecialidad)
         {
             if (string.IsNullOrWhiteSpace(loginProfesor))
@@ -258,6 +272,13 @@ namespace LN
             persistencia.Update(prof);
         }
 
+        /// <summary>
+        /// Modifica el nombre de un alumno registrado en el sistema manteniendo su código y DNI.
+        /// </summary>
+        /// <param name="codigoAlumno">Código identificador único del alumno a modificar.</param>
+        /// <param name="nuevoNombre">Nuevo nombre completo asignado al alumno.</param>
+        /// <pre>El gestor debe estar autenticado y tanto codigoAlumno como nuevoNombre deben ser válidos y no vacíos.</pre>
+        /// <pos>Actualiza el nombre del alumno en la persistencia o lanza excepción si no existe.</pos>
         public void modificarAlumno(string codigoAlumno, string nuevoNombre)
         {
             if (string.IsNullOrWhiteSpace(codigoAlumno))

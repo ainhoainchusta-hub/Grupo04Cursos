@@ -41,6 +41,12 @@ namespace LN
         {
         }
 
+        /// <summary>
+        /// Constructor privado auxiliar que inicializa los servicios de negocio del profesor con una persistencia ya validada.
+        /// </summary>
+        /// <param name="persistencia">Instancia validada de <see cref="IPersistencia"/>.</param>
+        /// <pre>El parámetro persistencia no debe ser null.</pre>
+        /// <pos>Inicializa las fachadas internas de lógica de negocio específicas del rol profesor.</pos>
         private LNP(IPersistencia persistencia, Profesor profesor, LNPA lnPA, LNPP lnPP, LNPC lnPC)
             : base(persistencia, profesor, lnPA, lnPP, lnPC)
         {

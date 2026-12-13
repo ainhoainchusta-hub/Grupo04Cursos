@@ -187,6 +187,11 @@ namespace LN
             return lnCurso.ConsultarMaterialesDisponibles(codigoCurso, this.EmpleadoActual);
         }
 
+        /// <summary>
+        /// Comprueba que exista un empleado autenticado en la sesión actual antes de ejecutar una operación de negocio.
+        /// </summary>
+        /// <pre>La instancia de LNE debe estar inicializada.</pre>
+        /// <pos>Permite continuar la ejecución si hay un empleado autenticado; en caso contrario, lanza <see cref="InvalidOperationException"/>.</pos>
         protected void ValidarSesionActiva()
         {
             if (this.EmpleadoActual == null)
