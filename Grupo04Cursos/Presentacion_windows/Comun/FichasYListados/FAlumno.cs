@@ -7,15 +7,17 @@ namespace Presentacion_windows
     public partial class FAlumno : Form
     {
         private readonly Alumno alumnoExistente;
+        private readonly bool esModificacion;
 
         public Alumno AlumnoDatos { get; private set; }
+        public string NombreAlumno => tbNombre.Text.Trim();
 
         public FAlumno()
         {
             InitializeComponent();
         }
 
-        // Constructor para ALTA (recibe el código previamente comprobado)
+        // Constructor para ALTA
         public FAlumno(string codigoAlumno) : this()
         {
             this.Text = "Alta de alumno";
@@ -25,10 +27,11 @@ namespace Presentacion_windows
             this.CancelButton = this.btnCancelar;
         }
 
-        // Constructor para BAJA (esBaja = true) o CONSULTA (esBaja = false)
-        public FAlumno(Alumno alumno, bool esBaja) : this()
+        // Constructor para BAJA (esBaja = true), CONSULTA (false, false) o MODIFICACIÓN (false, true)
+        public FAlumno(Alumno alumno, bool esBaja, bool esModificacion = false) : this()
         {
             this.alumnoExistente = alumno ?? throw new ArgumentNullException(nameof(alumno));
+            this.esModificacion = esModificacion;
             this.AlumnoDatos = alumno;
 
             this.tbCodigo.Text = alumno.CodigoAlumno;
@@ -37,11 +40,17 @@ namespace Presentacion_windows
 
             this.tbCodigo.ReadOnly = true;
             this.tbDni.ReadOnly = true;
-            this.tbNombre.ReadOnly = true;
+            this.tbNombre.ReadOnly = !esModificacion;
 
             this.CancelButton = this.btnCancelar;
 
-            if (esBaja)
+            if (esModificacion)
+            {
+                this.Text = "Modificar alumno";
+                this.btnAceptar.Text = "Guardar";
+                this.AcceptButton = this.btnAceptar;
+            }
+            else if (esBaja)
             {
                 this.Text = "Baja de alumno";
                 this.AcceptButton = this.btnAceptar;
@@ -77,6 +86,15 @@ namespace Presentacion_windows
                     this.tbNombre.Text.Trim(),
                     this.tbDni.Text.Trim()
                 );
+            }
+            else if (esModificacion)
+            {
+                if (string.IsNullOrWhiteSpace(this.tbNombre.Text))
+                {
+                    MessageBox.Show("El nombre del alumno no puede estar vacío.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    this.tbNombre.Focus();
+                    return;
+                }
             }
 
             this.DialogResult = DialogResult.OK;

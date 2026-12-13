@@ -146,5 +146,8 @@ namespace ILN
         /// <pre>El curso debe existir en el sistema.</pre>
         /// <pos>Retorna un valor double que representa la rentabilidad económica calculada del curso.</pos>
         double calcularRentabilidadCurso(string codigoCurso);
-    }
+    
+        void modificarProfesor(string loginProfesor, string nuevoNombre, string nuevaEspecialidad);
+        void modificarAlumno(string codigoAlumno, string nuevoNombre);
+}
 }

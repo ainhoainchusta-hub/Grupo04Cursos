@@ -1,0 +1,6 @@
+C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\MD\bin\Debug\MD.dll
+C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\MD\bin\Debug\MD.pdb
+C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\MD\obj\Debug\MD.csproj.AssemblyReference.cache
+C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\MD\obj\Debug\MD.csproj.CoreCompileInputs.cache
+C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\MD\obj\Debug\MD.dll
+C:\Users\Ainhoa\Desktop\Grup04Cursos\Grupo04Cursos\MD\obj\Debug\MD.pdb
