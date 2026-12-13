@@ -16,11 +16,9 @@ namespace Principal
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            // 1. Instanciar Persistencia y poblar datos iniciales
             IPersistencia persistencia = new Persistencia.Persistencia();
             DatosPrueba.Poblar(persistencia);
 
-            // 2. Arrancar flujo de Login -> Menú principal (con soporte para Cambio de usuario)
             bool continuar = true;
             while (continuar)
             {
