@@ -3,6 +3,8 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36511.14
 MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Principal", "Principal\Principal.csproj", "{807C5C5F-8D1D-4EA9-BC8C-6AD73C66CB3F}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MD", "MD\MD.csproj", "{180FB007-D49A-4A2D-AF7C-92824AE4986D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Persistencia", "Persistencia\Persistencia.csproj", "{6AFDA4B3-7977-4E69-B35F-7C329305074D}"
@@ -16,8 +18,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LN_C", "LN_C\LN_C.csproj", "{863F04B8-E5CB-4786-ADE1-75EFA9CA5E9D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LN_P", "LN_P\LN_P.csproj", "{3BB16F32-7299-4312-B329-9C371264E7CA}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Principal", "Principal\Principal.csproj", "{807C5C5F-8D1D-4EA9-BC8C-6AD73C66CB3F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Presentacion_windows", "Presentacion_windows\Presentacion_windows.csproj", "{677EB5D8-6CBE-4E03-82A7-C49640C4F74E}"
 EndProject
